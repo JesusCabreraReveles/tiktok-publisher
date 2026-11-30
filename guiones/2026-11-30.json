@@ -1,0 +1,15 @@
+{
+  "lang": "es",
+  "tag": "LIDERAZGO · LUNES",
+  "brand": "geminislabs.com",
+  "caption": "Solo el 6% de los líderes cree que su dirección está lista para liderar la IA. Tres cosas para no dejar solos a tus gerentes.",
+  "hashtags": ["#ia", "#liderazgo", "#gestiondeequipos", "#techtok"],
+  "slides": [
+    {"screen": "Solo 6% está listo", "say": "Korn Ferry encuestó a más de mil trescientos líderes. Solo seis por ciento cree que su dirección está lista para guiar el cambio con IA.", "photo": "executive boardroom meeting"},
+    {"screen": "Tus gerentes absorben el golpe", "say": "Y tus gerentes terminan como amortiguadores, defendiendo decisiones que no tomaron. Así se pierde la confianza.", "photo": "stressed manager office"},
+    {"screen": "1. Aprende tú primero", "say": "Uno: aprende tú primero la herramienta. Si no la usas, no puedes explicar qué cambia y qué no.", "photo": "person learning laptop"},
+    {"screen": "2. Explica el porqué antes", "say": "Dos: explícale a tus gerentes el porqué de cada decisión antes de que llegue a sus equipos.", "photo": "manager talking team"},
+    {"screen": "3. No esperes el plan perfecto", "say": "Tres: comparte lo que sabes, lo que todavía no sabes y hacia dónde vas.", "photo": "roadmap whiteboard planning"},
+    {"screen": "Dales un sistema, no órdenes", "say": "Tus gerentes pueden aguantar el cambio, pero necesitan un sistema detrás. Sígueme para más.", "photo": "team working together office"}
+  ]
+}
