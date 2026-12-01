@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="format" content="gif">
+<meta name="duration" content="3">
+<meta name="size" content="1080x1350">
+<title>Serie 2026-12-01: 4 Caching Strategies (1/2)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:#fbfaf7;font-family:Inter,sans-serif;color:#111827;position:relative;overflow:hidden}
+.tag{position:absolute;left:40px;top:30px;font-size:20px;font-weight:800;letter-spacing:3px;color:#ea580c}
+h1{position:absolute;left:0;right:0;top:62px;text-align:center;font-size:60px;font-weight:900;letter-spacing:-1.5px}
+h1 .hl{background:#2563eb;color:#fff;padding:0 14px;border-radius:6px}
+.chip{position:absolute;left:50%;transform:translateX(-50%);top:150px;display:flex;align-items:center;gap:10px;background:#1e3a8a;color:#fff;border-radius:30px;padding:5px 18px 5px 5px}
+.chip img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#dbeafe}
+.chip b{font-size:18px;display:block;line-height:1.1}
+.chip span{font-size:14px;color:#bfdbfe}
+.row{position:absolute;left:40px;width:1000px;height:252px;border:2px solid #e5e7eb;border-radius:16px;background:#fff}
+.left{position:absolute;left:0;top:0;bottom:0;width:230px;border-radius:14px 0 0 14px;padding:16px 18px}
+.num{font-size:30px;font-weight:900;color:rgba(17,24,39,.35)}
+.ico{position:absolute;right:16px;top:14px;width:64px;height:64px}
+.name{margin-top:52px;font-size:28px;font-weight:900;line-height:1.05}
+.desc{margin-top:8px;font-size:18px;line-height:1.25;color:#374151}
+.right{position:absolute;right:0;top:0;bottom:0;width:270px;border-left:2px dashed #e5e7eb;padding:16px 18px;background:#f6fbf7;border-radius:0 14px 14px 0}
+.best{font-size:20px;font-weight:800}
+.pill{display:inline-block;margin-top:8px;background:#111827;color:#fff;font-size:19px;font-weight:800;padding:5px 14px;border-radius:8px}
+.formula{margin-top:10px;font-family:"DejaVu Sans Mono",monospace;font-size:17px;border:2px solid #d1d5db;background:#fff;border-radius:8px;padding:6px 8px;text-align:center}
+.note{margin-top:9px;font-size:17px;line-height:1.25;color:#374151}
+svg.d{position:absolute;left:240px;top:0;width:480px;height:248px;overflow:visible}
+svg text{font-family:Inter,sans-serif}
+.lbl{font-size:18px;font-weight:700;fill:#111827}
+.sm{font-size:16px;font-weight:600;fill:#4b5563}
+.mono{font-family:"DejaVu Sans Mono",monospace;font-size:16px;fill:#111827}
+.box{fill:#fff;stroke:#111827;stroke-width:2.5}
+.flow{fill:none;stroke:#9ca3af;stroke-width:2.5;stroke-dasharray:7 7;animation:dash 3s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-42}}
+.dot{offset-rotate:0deg;animation:move 3s linear infinite}
+@keyframes move{0%{offset-distance:0%}100%{offset-distance:100%}}
+.blink{animation:blink 3s steps(1) infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.25}}
+.foot{position:absolute;left:40px;right:40px;bottom:26px;display:flex;justify-content:space-between;font-size:18px;color:#6b7280;font-weight:600}
+</style></head><body>
+<div class="tag">SERIES · CACHING · 1/2</div>
+<h1>4 <span class="hl">Caching</span> Strategies</h1>
+<div class="chip"><img src="../avatar/panda_saluda.png" alt=""><div><b>Jesús Cabrera</b><span>geminislabs.com</span></div></div>
+
+<!-- 01 CACHE-ASIDE -->
+<div class="row" style="top:215px">
+  <div class="left" style="background:#dff6f8">
+    <div class="num">01</div>
+    <svg class="ico" viewBox="0 0 64 64"><rect x="6" y="20" width="26" height="26" rx="4" fill="#fff" stroke="#0e7490" stroke-width="3"/><rect x="38" y="8" width="20" height="18" rx="3" fill="#a5f3fc" stroke="#0e7490" stroke-width="3"/><ellipse cx="48" cy="44" rx="10" ry="4" fill="#fff" stroke="#0e7490" stroke-width="3"/><path d="M38 44v10c0 2 4 4 10 4s10-2 10-4V44" fill="#fff" stroke="#0e7490" stroke-width="3"/><path d="M32 30h4M32 38h4" stroke="#0e7490" stroke-width="3"/></svg>
+    <div class="name">Cache-<br>Aside</div>
+    <div class="desc">App reads the DB on a miss, then fills the cache.</div>
+  </div>
+  <svg class="d" viewBox="0 0 480 248">
+    <rect x="20" y="99" width="110" height="50" rx="8" class="box"/><text class="lbl" x="57" y="131">app</text>
+    <rect x="330" y="20" width="130" height="50" rx="8" fill="#ecfeff" stroke="#0e7490" stroke-width="2.5"/><text class="lbl" x="368" y="52">cache</text>
+    <rect x="330" y="178" width="130" height="50" rx="8" class="box"/><text class="lbl" x="355" y="210">database</text>
+    <text class="sm" x="236" y="32">1 get · miss</text>
+    <path class="flow" d="M130 112 H230 V45 H330"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M130 112 H230 V45 H330')"/>
+    <circle r="7" fill="#dc2626" class="dot" style="offset-path:path('M130 112 H230 V45 H330');animation-delay:-1.5s"/>
+    <path class="flow" d="M130 136 H230 V203 H330"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M130 136 H230 V203 H330');animation-delay:-1s"/>
+    <text class="sm" x="240" y="242">2 read DB</text>
+    <path class="flow" d="M395 178 V70"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M395 178 V70');animation-delay:-2s"/>
+    <text class="sm" x="405" y="130">3 SET</text>
+    <text class="sm" x="20" y="180">app owns</text>
+    <text class="sm" x="20" y="200">the logic</text>
+  </svg>
+  <div class="right"><div class="best">Best for:</div><div class="pill">Read-heavy</div><div class="formula">miss → DB → SET key</div><div class="note">Caches only what's read. Cache down means slower, not broken.</div></div>
+</div>
+
+<!-- 02 READ-THROUGH -->
+<div class="row" style="top:483px">
+  <div class="left" style="background:#fde7ea">
+    <div class="num">02</div>
+    <svg class="ico" viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="36" rx="6" fill="#fff" stroke="#be123c" stroke-width="3"/><path d="M4 32h28" stroke="#be123c" stroke-width="3"/><path d="M26 26l8 6-8 6" fill="none" stroke="#be123c" stroke-width="3"/><circle cx="44" cy="32" r="6" fill="#fecdd3" stroke="#be123c" stroke-width="3"/></svg>
+    <div class="name">Read-<br>Through</div>
+    <div class="desc">The cache itself loads from the DB on a miss.</div>
+  </div>
+  <svg class="d" viewBox="0 0 480 248">
+    <rect x="10" y="100" width="90" height="50" rx="8" class="box"/><text class="lbl" x="37" y="132">app</text>
+    <rect x="175" y="85" width="140" height="80" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="2.5"/>
+    <text class="lbl" x="218" y="117">cache</text><text class="mono" x="198" y="145">loader()</text>
+    <rect x="380" y="100" width="90" height="50" rx="8" class="box"/><text class="lbl" x="405" y="132">DB</text>
+    <text class="sm" x="108" y="100">get(k)</text>
+    <path class="flow" d="M100 115 H175"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M100 115 H175')"/>
+    <path class="flow" d="M175 140 H100"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M175 140 H100');animation-delay:-1.5s"/>
+    <text class="sm" x="112" y="175">value</text>
+    <text class="sm" x="325" y="100">miss</text>
+    <path class="flow" d="M315 115 H380"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M315 115 H380');animation-delay:-.75s"/>
+    <path class="flow" d="M380 140 H315"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M380 140 H315');animation-delay:-2.25s"/>
+    <text class="sm" x="322" y="175">row</text>
+    <text class="sm" x="120" y="228">the app never queries the DB</text>
+  </svg>
+  <div class="right"><div class="best">Best for:</div><div class="pill">Simple app code</div><div class="formula">get(k) → loader(k)</div><div class="note">One place owns the query, so every service reads the same way.</div></div>
+</div>
+
+<!-- 03 WRITE-THROUGH -->
+<div class="row" style="top:751px">
+  <div class="left" style="background:#ece7fa">
+    <div class="num">03</div>
+    <svg class="ico" viewBox="0 0 64 64"><rect x="4" y="22" width="22" height="20" rx="4" fill="#fff" stroke="#6d28d9" stroke-width="3"/><rect x="38" y="22" width="22" height="20" rx="4" fill="#c4b5fd" stroke="#6d28d9" stroke-width="3"/><path d="M26 32h12" stroke="#6d28d9" stroke-width="3"/><path d="M15 42v10h34V42" fill="none" stroke="#16a34a" stroke-width="3"/></svg>
+    <div class="name">Write-<br>Through</div>
+    <div class="desc">Write the cache and DB together, then ack.</div>
+  </div>
+  <svg class="d" viewBox="0 0 480 248">
+    <rect x="10" y="60" width="90" height="50" rx="8" class="box"/><text class="lbl" x="37" y="92">app</text>
+    <rect x="190" y="60" width="110" height="50" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2.5"/><text class="lbl" x="220" y="92">cache</text>
+    <rect x="380" y="60" width="90" height="50" rx="8" class="box"/><text class="lbl" x="405" y="92">DB</text>
+    <text class="sm" x="118" y="48">write</text>
+    <path class="flow" d="M100 85 H190"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M100 85 H190')"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M100 85 H190');animation-delay:-1.5s"/>
+    <text class="sm" x="314" y="48">sync</text>
+    <path class="flow" d="M300 85 H380"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M300 85 H380');animation-delay:-.75s"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M300 85 H380');animation-delay:-2.25s"/>
+    <path class="flow" d="M425 110 V160 H55 V110"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M425 110 V160 H55 V110');animation-delay:-1s"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M425 110 V160 H55 V110');animation-delay:-2.5s"/>
+    <text class="lbl" x="150" y="190" fill="#15803d">ack only after both</text>
+    <text class="mono" x="100" y="230">latency = cache + DB</text>
+  </svg>
+  <div class="right"><div class="best">Best for:</div><div class="pill">Fresh reads</div><div class="formula">ack after cache + DB</div><div class="note">Reads are never stale, but every write pays both latencies.</div></div>
+</div>
+
+<!-- 04 WRITE-BEHIND -->
+<div class="row" style="top:1019px">
+  <div class="left" style="background:#e3f5e8">
+    <div class="num">04</div>
+    <svg class="ico" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#fff" stroke="#15803d" stroke-width="3"/><path d="M32 18v14l10 6" fill="none" stroke="#15803d" stroke-width="3"/><circle cx="32" cy="32" r="3" fill="#f59e0b"/></svg>
+    <div class="name">Write-<br>Behind</div>
+    <div class="desc">Ack the write now, flush to the DB later.</div>
+  </div>
+  <svg class="d" viewBox="0 0 480 248">
+    <rect x="10" y="40" width="90" height="50" rx="8" class="box"/><text class="lbl" x="37" y="72">app</text>
+    <rect x="190" y="40" width="110" height="50" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2.5"/><text class="lbl" x="220" y="72">cache</text>
+    <text class="sm" x="122" y="30">write</text>
+    <path class="flow" d="M100 55 H190"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M100 55 H190')"/>
+    <path class="flow" d="M190 78 H100"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M190 78 H100');animation-delay:-1.5s"/>
+    <text class="sm" x="112" y="112">ack now</text>
+    <path class="flow" d="M245 90 V140"/>
+    <circle r="7" fill="#f59e0b" class="dot" style="offset-path:path('M245 90 V140');animation-delay:-.5s"/>
+    <rect x="190" y="140" width="110" height="40" rx="8" class="box"/>
+    <rect x="200" y="150" width="20" height="20" rx="3" fill="#fde68a"/><rect x="225" y="150" width="20" height="20" rx="3" fill="#fde68a"/><rect x="250" y="150" width="20" height="20" rx="3" fill="#fde68a"/><rect x="275" y="150" width="18" height="20" rx="3" fill="#e5e7eb"/>
+    <text class="sm" x="306" y="140">batched</text>
+    <path class="flow" d="M300 160 H380"/>
+    <circle r="7" fill="#f59e0b" class="dot" style="offset-path:path('M300 160 H380');animation-delay:-1s"/>
+    <circle r="7" fill="#f59e0b" class="dot" style="offset-path:path('M300 160 H380');animation-delay:-2.5s"/>
+    <rect x="380" y="135" width="90" height="50" rx="8" class="box"/><text class="lbl" x="405" y="167">DB</text>
+    <text class="lbl blink" x="140" y="228" fill="#b91c1c">crash before flush = lost</text>
+  </svg>
+  <div class="right"><div class="best">Best for:</div><div class="pill">Write-heavy</div><div class="formula">ack now, flush later</div><div class="note">Fastest writes and fewer DB hits. Pending writes die with the node.</div></div>
+</div>
+
+<div class="foot"><span>geminislabs.com</span><span>Part 2 on Thursday: when a hot key expires</span></div>
+</body></html>

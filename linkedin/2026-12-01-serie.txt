@@ -1,0 +1,16 @@
+Every caching strategy answers two questions: who loads the data on a miss, and when does the database see a write?
+
+Four answers you'll meet in real systems:
+
+→ Cache-aside (lazy loading): the app checks the cache, reads the database on a miss, then fills the cache. Only data someone asked for gets cached, and if the cache dies you get slower, not broken.
+→ Read-through: same flow, but the cache owns the loader. App code just calls get(key) and never queries the database.
+→ Write-through: every write goes to the cache and the database before the ack. Reads stay fresh; every write pays both latencies.
+→ Write-behind: the cache acks the write and flushes to the database later, often in batches. Fastest writes, but a crash before the flush loses them.
+
+The non-obvious part: with cache-aside, on a write, delete the key instead of setting the new value. Two concurrent writers that both SET can finish in the wrong order and leave the older value cached until the TTL runs out. A delete just makes the next read fetch the truth. And set a TTL on everything, even with write-through. It's the safety net for the bugs you haven't found yet.
+
+Part 1 of 2 — Thursday: what really happens when a hot key expires and thousands of requests miss at the same moment.
+
+Which one do you run in production, and what made you pick it?
+
+#Caching #SystemDesign #DistributedSystems #Redis #SoftwareArchitecture
