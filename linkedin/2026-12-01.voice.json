@@ -1,0 +1,8 @@
+{
+  "voice": "am_michael",
+  "segments": [
+    {"at": 0.4, "say": "Your model never read your docs. So it guesses, confidently."},
+    {"at": 6.05, "say": "Rag: chunk, embed, search, re-rank, then answer from your docs."},
+    {"at": 12.0, "say": "Bad retrieval in, confident nonsense out."}
+  ]
+}

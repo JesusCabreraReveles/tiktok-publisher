@@ -1,0 +1,27 @@
+Most RAG failures aren't model failures. They're retrieval failures that the model then explains with total confidence.
+
+What actually happens between the question and the answer:
+
+→ Chunk: documents are split into passages, offline. Chunk boundaries decide what can ever be found.
+→ Embed: every chunk becomes a vector. At request time, so does the query.
+→ Search: the index returns the top-k nearest chunks. Nearest means similar, not necessarily relevant.
+→ Re-rank: a cross-encoder reads query and chunk together and keeps the few that actually answer it.
+→ Generate: those chunks go into the prompt, and the LLM answers from them, with sources.
+
+Where it breaks in practice:
+
+Embeddings are weak on exact tokens. Ask about error code E4012 or a part number and pure vector search happily returns chunks that merely look similar. Hybrid search (BM25 + vectors) is the boring default that works.
+
+A chunk cut out of its document loses context. "Revenue grew 3%" — whose revenue, which quarter? Anthropic's Contextual Retrieval prepends a short document-aware summary to each chunk before indexing for exactly this reason.
+
+And more context isn't free: "Lost in the Middle" (Liu et al.) showed models use information buried mid-prompt worse than at the start or end.
+
+So measure retrieval separately from generation. If the right chunk isn't in the top-k, no prompt will save you.
+
+What's the retrieval bug that cost you the most time?
+
+#RAG #LLM #VectorSearch #AIEngineering #SoftwareArchitecture
+—
+Geminislabs: https://geminislabs.com/
+Clash of Egos: https://clashofegos.lol/
+My book: https://www.amazon.com.mx/dp/B0HFC397XX

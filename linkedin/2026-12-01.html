@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="duration" content="16">
+<meta name="size" content="1080x1350">
+<title>How RAG works</title>
+<style>
+  :root {
+    --bg: #120d22; --panel: #1c1534; --line: #3d2f6b;
+    --violet: #8b5cf6; --violet-l: #a78bfa; --teal: #2dd4bf; --text: #ffffff; --muted: #b4a9d8; --red: #ff5a5f;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1350px; background: var(--bg); overflow: hidden; }
+  body { font-family: "Inter", "DejaVu Sans", sans-serif; color: var(--text); position: relative; }
+  .grid { position: absolute; inset: 0;
+    background-image: radial-gradient(circle, #251b45 2px, transparent 2.5px);
+    background-size: 44px 44px; opacity: .55; }
+  .tag { position: absolute; left: 80px; top: 70px; font-size: 28px; font-weight: 700;
+    letter-spacing: 4px; color: var(--teal); animation: in .5s ease-out 0s both; }
+  .title { position: absolute; left: 80px; top: 120px; width: 920px; font-size: 72px;
+    font-weight: 800; line-height: 1.05; letter-spacing: -1px; }
+  .t1 { animation: in .5s ease-out .1s both, out .4s ease-in 5.6s forwards; }
+  .t2 { animation: in .5s ease-out 6.05s both; }
+  .t1 span, .t2 span { color: var(--teal); }
+  .bottom { position: absolute; left: 80px; right: 80px; top: 1215px; font-size: 40px;
+    font-weight: 700; text-align: center; animation: in .6s ease-out 12s both; }
+  .bottom span { color: var(--teal); }
+  .brand { position: absolute; left: 80px; bottom: 34px; font-size: 22px; color: var(--muted);
+    animation: in .5s 0s both; }
+  .step { position: absolute; right: 80px; bottom: 34px; font-size: 22px; color: var(--muted); }
+  .s1 { animation: in .3s 0s both, out .3s 5.6s forwards; }
+  .s2 { animation: in .3s 6.05s both; }
+  svg { position: absolute; left: 0; top: 0; }
+  svg text { font-family: "Inter", "DejaVu Sans", sans-serif; fill: var(--text); }
+
+  .box rect { fill: var(--panel); stroke: var(--line); stroke-width: 3; }
+  .box .name { font-size: 32px; font-weight: 700; }
+  .box .sub { font-size: 22px; fill: var(--muted); }
+  .lbl { font-size: 22px; font-weight: 700; letter-spacing: 3px; fill: var(--violet-l); }
+
+  .draw { fill: none; stroke: var(--violet); stroke-width: 6; stroke-linecap: round;
+    stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .flow { fill: none; stroke: var(--teal); stroke-width: 6; stroke-linecap: round;
+    stroke-dasharray: .03 .05; opacity: 0; }
+
+  /* ---- step 1: the problem ---- */
+  .p-q    { animation: pop .5s ease-out .5s both, out .3s 5.6s forwards; }
+  .p-a1   { animation: draw .5s ease-in-out 1.1s forwards, out .3s 5.6s forwards; }
+  .p-llm  { animation: pop .5s ease-out 1.5s both, out .3s 5.6s forwards; }
+  .p-a2   { stroke: var(--red); animation: draw .5s ease-in-out 2.3s forwards, out .3s 5.6s forwards; }
+  .p-bad  { animation: pop .4s ease-out 2.8s both, out .3s 5.6s forwards; }
+  .p-note { animation: in .4s 3.3s both, out .3s 5.6s forwards; }
+
+  /* ---- step 2: how it works ---- */
+  .l-idx  { animation: in .4s 6.2s both; }
+  .b-doc  { animation: pop .5s ease-out 6.3s both; }
+  .a1     { animation: draw .4s ease-in-out 6.7s forwards; }
+  .b-chk  { animation: pop .5s ease-out 7.0s both; }
+  .a2     { animation: draw .4s ease-in-out 7.4s forwards; }
+  .b-vdb  { animation: pop .5s ease-out 7.7s both; }
+  .l-qry  { animation: in .4s 8.1s both; }
+  .b-qry  { animation: pop .5s ease-out 8.2s both; }
+  .b-src  { animation: pop .5s ease-out 8.5s both; }
+  .a3     { animation: draw .3s ease-in-out 8.8s forwards; }
+  .a4     { animation: draw .5s ease-in-out 9.1s forwards; }
+  .b-rr   { animation: pop .5s ease-out 9.6s both; }
+  .a5     { animation: draw .4s ease-in-out 9.9s forwards; }
+  .b-llm  { animation: pop .5s ease-out 10.3s both; }
+  .a6     { animation: draw .3s ease-in-out 10.6s forwards; }
+  .a7     { animation: draw .3s ease-in-out 10.9s forwards; }
+  .b-ans  { animation: pop .5s ease-out 11.2s both; }
+  .flow   { animation: in .3s 11.6s forwards, dash 1s linear 11.6s infinite; }
+
+  .pkt { offset-rotate: 0deg; opacity: 0; }
+  .pk0 { offset-path: path("M 540 530 L 540 640");
+         animation: in .1s 1.6s forwards, move .6s ease-in-out 1.6s forwards, out .1s 2.2s forwards; }
+  .pk1 { offset-path: path("M 890 492 L 890 680 L 712 680");
+         animation: in .2s 11.7s forwards, move 1.6s ease-in-out 11.7s infinite; }
+  .pk2 { offset-path: path("M 540 752 L 540 868");
+         animation: in .2s 12.0s forwards, move 1.2s ease-in-out 12.0s infinite; }
+
+  @keyframes in   { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes out  { to { opacity: 0; } }
+  @keyframes pop  { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes dash { to { stroke-dashoffset: -.08; } }
+  @keyframes move { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  g { transform-box: fill-box; transform-origin: center; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="tag">TECH DEEP DIVE · TUESDAY</div>
+  <div class="title t1">Your LLM never read<br><span>your docs.</span></div>
+  <div class="title t2">RAG: retrieve first,<br><span>then generate.</span></div>
+
+  <svg width="1080" height="1350" viewBox="0 0 1080 1350">
+    <!-- ===== step 1: the problem ===== -->
+    <path class="draw p-a1" pathLength="1" d="M 540 530 L 540 640"/>
+    <path class="draw p-a2" pathLength="1" d="M 540 760 L 540 870"/>
+    <g class="box p-q">
+      <rect x="140" y="390" width="800" height="140" rx="18"/>
+      <text class="sub" x="540" y="440" text-anchor="middle">customer asks</text>
+      <text class="name" x="540" y="490" text-anchor="middle">“What’s our EU refund window?”</text>
+    </g>
+    <g class="box p-llm">
+      <rect x="390" y="640" width="300" height="120" rx="18"/>
+      <text class="name" x="540" y="695" text-anchor="middle">LLM</text>
+      <text class="sub" x="540" y="732" text-anchor="middle">trained on the public web</text>
+    </g>
+    <g class="p-bad">
+      <rect x="140" y="870" width="800" height="120" rx="16" fill="#3a1424" stroke="var(--red)" stroke-width="3"/>
+      <text x="540" y="920" text-anchor="middle" font-size="30" font-weight="700">“30 days, no questions asked.”</text>
+      <text x="540" y="962" text-anchor="middle" font-size="24" font-weight="700" style="fill:#ffb3b5">confident · fluent · made up</text>
+    </g>
+    <text class="p-note" x="540" y="1070" text-anchor="middle" font-size="28" style="fill: var(--muted)">Your policy was never in its training data.</text>
+
+    <!-- ===== step 2: how it works ===== -->
+    <text class="lbl l-idx" x="80" y="345">INDEX · OFFLINE</text>
+    <text class="lbl l-qry" x="80" y="605">QUERY · EVERY REQUEST</text>
+
+    <!-- arrows (under the boxes) -->
+    <path class="draw a1" pathLength="1" d="M 300 430 L 380 430"/>
+    <path class="draw a2" pathLength="1" d="M 700 430 L 780 430"/>
+    <path class="draw a3" pathLength="1" d="M 300 680 L 380 680"/>
+    <path class="draw a4" pathLength="1" d="M 890 490 L 890 680 L 700 680"/>
+    <path class="draw a5" pathLength="1" d="M 540 740 L 540 880"/>
+    <path class="draw a6" pathLength="1" d="M 700 940 L 780 940"/>
+    <path class="draw a7" pathLength="1" d="M 890 1000 L 890 1070"/>
+    <path class="flow" pathLength="1" d="M 890 490 L 890 680 L 700 680"/>
+    <path class="flow" pathLength="1" d="M 540 740 L 540 880"/>
+    <path class="flow" pathLength="1" d="M 700 940 L 780 940"/>
+
+    <!-- row 1: index -->
+    <g class="box b-doc">
+      <rect x="80" y="370" width="220" height="120" rx="18"/>
+      <text class="name" x="190" y="424" text-anchor="middle">Docs</text>
+      <text class="sub" x="190" y="460" text-anchor="middle">wiki · PDFs</text>
+    </g>
+    <g class="box b-chk">
+      <rect x="380" y="370" width="320" height="120" rx="18"/>
+      <text class="name" x="540" y="424" text-anchor="middle">Chunk + embed</text>
+      <text class="sub" x="540" y="460" text-anchor="middle">passages → vectors</text>
+    </g>
+    <g class="box b-vdb">
+      <rect x="780" y="370" width="220" height="120" rx="18"/>
+      <text class="name" x="890" y="424" text-anchor="middle">Vector DB</text>
+      <text class="sub" x="890" y="460" text-anchor="middle">ANN index</text>
+    </g>
+
+    <!-- row 2: query -->
+    <g class="box b-qry">
+      <rect x="80" y="620" width="220" height="120" rx="18"/>
+      <text class="name" x="190" y="674" text-anchor="middle">Query</text>
+      <text class="sub" x="190" y="710" text-anchor="middle">embedded too</text>
+    </g>
+    <g class="box b-src">
+      <rect x="380" y="620" width="320" height="120" rx="18"/>
+      <text class="name" x="540" y="674" text-anchor="middle">Search top-k</text>
+      <text class="sub" x="540" y="710" text-anchor="middle">hybrid: vectors + BM25</text>
+    </g>
+
+    <!-- row 3: re-rank + generate -->
+    <g class="box b-rr">
+      <rect x="380" y="880" width="320" height="120" rx="18"/>
+      <text class="name" x="540" y="934" text-anchor="middle">Re-rank</text>
+      <text class="sub" x="540" y="970" text-anchor="middle">cross-encoder scoring</text>
+    </g>
+    <g class="box b-llm">
+      <rect x="780" y="880" width="220" height="120" rx="18" style="stroke: var(--violet-l)"/>
+      <text class="name" x="890" y="934" text-anchor="middle">LLM</text>
+      <text class="sub" x="890" y="970" text-anchor="middle">query + chunks</text>
+    </g>
+    <g class="b-ans">
+      <rect x="560" y="1070" width="440" height="80" rx="16" fill="#0f2f2c" stroke="var(--teal)" stroke-width="3"/>
+      <text x="780" y="1120" text-anchor="middle" font-size="26" font-weight="700" style="fill: var(--teal)">grounded answer + sources</text>
+    </g>
+
+    <!-- moving packets -->
+    <circle class="pkt pk0" r="12" fill="var(--teal)"/>
+    <circle class="pkt pk1" r="12" fill="var(--teal)"/>
+    <circle class="pkt pk2" r="12" fill="var(--teal)"/>
+  </svg>
+
+  <div class="bottom">Bad retrieval in, <span>confident nonsense out.</span></div>
+  <div class="brand">geminislabs.com</div>
+  <div class="step s1">1 / 2 · the problem</div>
+  <div class="step s2">2 / 2 · how it works</div>
+</body>
+</html>
