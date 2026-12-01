@@ -1,0 +1,15 @@
+{
+  "lang": "es",
+  "tag": "TÉCNICO · MARTES",
+  "brand": "geminislabs.com",
+  "caption": "Cómo funciona RAG por dentro en 4 pasos, y por qué casi siempre falla en la búsqueda.",
+  "hashtags": ["#programacion", "#ia", "#techtok"],
+  "slides": [
+    {"screen": "¿Cómo funciona RAG por dentro?", "say": "Todos dicen que usan RAG. ¿Qué pasa realmente cuando le preguntas algo?", "photo": "server room"},
+    {"screen": "1. Cortar documentos en pedazos", "say": "Paso uno, chunking: cortas tus documentos en pedazos pequeños, de unos cuantos párrafos.", "photo": "stack of paper documents"},
+    {"screen": "2. Convertir texto en números", "say": "Paso dos, embeddings: cada pedazo se convierte en una lista de números que representa su significado.", "photo": "computer code screen"},
+    {"screen": "3. Buscar los más parecidos", "say": "Paso tres: tu pregunta también se vuelve números y se buscan los pedazos más cercanos. Luego un re-ranking, un segundo filtro, elige los mejores.", "photo": "library bookshelves"},
+    {"screen": "4. Pegarlos en el prompt", "say": "Paso cuatro: esos pedazos se pegan en el prompt, las instrucciones del modelo, y el modelo responde con ese contexto.", "photo": "data center"},
+    {"screen": "Si falla la búsqueda, falla todo", "say": "Muchas fallas nacen en la búsqueda: si el pedazo correcto no llega, el modelo no puede responder bien. Sígueme para más.", "photo": "magnifying glass desk"}
+  ]
+}
