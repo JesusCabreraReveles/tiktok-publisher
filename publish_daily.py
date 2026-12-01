@@ -43,9 +43,16 @@ GitHub Pages: if a video is not live after 8 minutes (a deploy stuck "Queued" ha
 empty commit is pushed to start a new Pages deploy, and it waits 10 more minutes. A cron
 retry does the same, so a stuck deploy no longer blocks the drafts.
 
+Broken videos (1 dic 2026): the Pi rebooted while encoding at 9:15, left a truncated MP4, and
+the 10:15 retry reused it and published it; SocialBee answered 500 and Make turned the scenario
+off. Now every render goes to "<name>.part.<ext>" and is renamed to its final name only after
+ffmpeg reads it end to end and it lasts at least 1 s. An existing video is reused only if it passes the
+same check; a broken one is rendered again (same name, so a Make retry of the same URL gets the
+good file). A video that still comes out broken is held and the run ends with an error.
+
 Safe to re-run (cron can run it twice as a retry):
   - the video name includes a hash of its script, so an edited script makes a new video;
-  - an existing video is reused; nothing is committed twice;
+  - an existing video is reused only if it is complete; nothing is committed twice;
   - a script already sent to Make is skipped (marker in logs/sent/).
 
 Resource check: a script that asks for a "cover" (book videos) is NOT published if the
@@ -102,6 +109,67 @@ def render(cmd, cfg):
             prefix += ["taskset", "-c", ",".join(str(i) for i in range(cores))]
         cmd = prefix + cmd
     run(cmd, env=env)
+
+
+def part_path(final):
+    """Temporary name for a render in progress: docs/videos/x.mp4 -> docs/videos/x.part.mp4
+    (keeps the extension, so render_diagram.py still knows to write a GIF)."""
+    root, ext = os.path.splitext(final)
+    return f"{root}.part{ext}"
+
+
+def media_ok(path, min_seconds=1.0):
+    """True if the whole file can be read and it lasts at least min_seconds.
+    A render cut by a reboot can leave an MP4 whose header looks fine (ffprobe reports the full
+    duration) but whose data stops halfway. So besides the duration, ffmpeg reads every packet
+    (-c copy: no decoding, a few seconds on the Pi) and -xerror makes any damage fail."""
+    if not os.path.isfile(path) or os.path.getsize(path) == 0:
+        return False
+    if not shutil.which("ffprobe") or not shutil.which("ffmpeg"):
+        log(f"WARNING: ffmpeg/ffprobe not installed; can't check {os.path.basename(path)}.")
+        return True
+    try:
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                            "-of", "default=noprint_wrappers=1:nokey=1", path],
+                           capture_output=True, text=True, timeout=60)
+        if r.returncode != 0 or float(r.stdout.split()[0]) < min_seconds:
+            return False
+        r = subprocess.run(["ffmpeg", "-v", "error", "-xerror", "-i", path,
+                            "-map", "0", "-c", "copy", "-f", "null", "-"],
+                           capture_output=True, text=True, timeout=120)
+        if r.returncode != 0:
+            log(f"  ffmpeg: {(r.stderr.strip().splitlines() or ['?'])[-1][:200]}")
+        return r.returncode == 0
+    except (subprocess.TimeoutExpired, OSError, ValueError, IndexError):
+        return False
+
+
+def remove(*paths):
+    for p in paths:
+        if os.path.exists(p):
+            os.remove(p)
+
+
+def reusable(path, rel, force):
+    """An existing, complete video is reused. A broken one is deleted so it gets rendered again."""
+    if not os.path.exists(path) or force:
+        return False
+    if media_ok(path):
+        log(f"Already exists, reusing it: {rel}")
+        return True
+    log(f"WARNING: {rel} exists but is broken (a render cut by a reboot?). Rendering it again.")
+    remove(path)
+    return False
+
+
+def finish_render(part, final, rel):
+    """Give the render its final name only if it is complete. Returns False (and deletes it) if not."""
+    if not media_ok(part):
+        log(f"ERROR: the render of {rel} came out broken (incomplete or unreadable). Held.")
+        remove(part)
+        return False
+    os.replace(part, final)
+    return True
 
 
 def redeploy_pages(date):
@@ -220,10 +288,18 @@ def main():
         rel_video = f"docs/videos/{name}.mp4"
         video = os.path.join(HERE, rel_video)
         os.makedirs(os.path.dirname(video), exist_ok=True)
-        if os.path.exists(video) and not args.force:
-            log(f"Video already exists, reusing it: {rel_video}")
-        else:
-            render([PY, "make_video.py", script, "-o", video], cfg)
+        if not reusable(video, rel_video, args.force):
+            part = part_path(video)
+            try:
+                render([PY, "make_video.py", script, "-o", part], cfg)
+            except subprocess.CalledProcessError as e:
+                log(f"ERROR rendering {stem}: {e}. Held.")
+                remove(part)
+                held.append(stem)
+                continue
+            if not finish_render(part, video, rel_video):
+                held.append(stem)
+                continue
         jobs.append({"kind": "tiktok", "script": script, "sc": sc, "name": name,
                      "rel_video": rel_video})
 
@@ -264,15 +340,16 @@ def main():
             rel_video = f"docs/videos/{name}.gif"
             gif = os.path.join(HERE, rel_video)
             os.makedirs(os.path.dirname(gif), exist_ok=True)
-            if os.path.exists(gif) and not args.force:
-                log(f"GIF already exists, reusing it: {rel_video}")
-            else:
+            if not reusable(gif, rel_video, args.force):
+                part = part_path(gif)
                 try:
-                    render([PY, "render_diagram.py", html_path, "-o", gif], cfg)
+                    render([PY, "render_diagram.py", html_path, "-o", part], cfg)
                 except subprocess.CalledProcessError as e:
                     log(f"ERROR rendering linkedin/{stem} as GIF: {e}. Held.")
-                    if os.path.exists(gif):
-                        os.remove(gif)
+                    remove(part)
+                    held.append(f"linkedin/{stem}")
+                    continue
+                if not finish_render(part, gif, rel_video):
                     held.append(f"linkedin/{stem}")
                     continue
             if os.path.getsize(gif) > 5_000_000:
@@ -303,28 +380,34 @@ def main():
         rel_video = f"docs/videos/{name}.mp4"
         video = os.path.join(HERE, rel_video)
         os.makedirs(os.path.dirname(video), exist_ok=True)
-        if os.path.exists(video) and not args.force:
-            log(f"Video already exists, reusing it: {rel_video}")
-        else:
+        if not reusable(video, rel_video, args.force):
             silent = video[:-4] + ".silent.mp4"
+            part = part_path(video)
             try:
                 render([PY, "render_diagram.py", html_path, "-o", silent], cfg)
             except subprocess.CalledProcessError as e:
                 log(f"ERROR rendering linkedin/{stem}: {e}. Held.")
-                for p in (silent, video):
-                    if os.path.exists(p):
-                        os.remove(p)
+                remove(silent, part)
+                held.append(f"linkedin/{stem}")
+                continue
+            if not media_ok(silent):
+                log(f"ERROR: the render of linkedin/{stem} came out broken. Held.")
+                remove(silent, part)
                 held.append(f"linkedin/{stem}")
                 continue
             seed = int(hashlib.sha1(stem.encode()).hexdigest()[:6], 16)
-            cmd = [PY, "add_audio.py", silent, "-o", video, "--seed", str(seed)]
+            cmd = [PY, "add_audio.py", silent, "-o", part, "--seed", str(seed)]
             if raw_voice:
                 cmd += ["--voice", voice_path]
             try:
                 render(cmd, cfg)
-                os.remove(silent)
+                if not media_ok(part):
+                    raise subprocess.CalledProcessError(1, "add_audio.py (broken output)")
+                os.replace(part, video)
+                remove(silent)
             except subprocess.CalledProcessError as e:
                 log(f"WARNING: could not add sound to linkedin/{stem} ({e}). Sending it silent.")
+                remove(part)
                 os.replace(silent, video)
         jobs.append({"kind": "linkedin", "text": text, "name": name, "rel_video": rel_video})
 
