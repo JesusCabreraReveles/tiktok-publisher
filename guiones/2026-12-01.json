@@ -2,7 +2,7 @@
   "lang": "es",
   "tag": "TÉCNICO · MARTES",
   "brand": "geminislabs.com",
-  "caption": "Cómo funciona RAG por dentro en 4 pasos, y por qué casi siempre falla en la búsqueda.",
+  "caption": "Cómo funciona RAG por dentro en 4 pasos, y por qué muchas fallas nacen en la búsqueda.",
   "hashtags": ["#programacion", "#ia", "#techtok"],
   "slides": [
     {"screen": "¿Cómo funciona RAG por dentro?", "say": "Todos dicen que usan RAG. ¿Qué pasa realmente cuando le preguntas algo?", "photo": "server room"},
