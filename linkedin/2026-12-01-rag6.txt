@@ -1,0 +1,21 @@
+Most RAG "upgrades" are patches for one specific failure. Name the failure before you pick the patch.
+
+Six architectures, one support bot, and the question that breaks the design before it:
+
+→ Naive RAG: embed, search the nearest chunks, answer. Fine for "How do I reset my password?"
+→ Hybrid: "What does error E-4012 mean?" Embeddings blur exact codes. BM25 keyword search catches them, and rank fusion merges both result lists.
+→ GraphRAG: "What are users complaining about this month?" No single chunk holds that answer. Microsoft's GraphRAG extracts an entity graph and pre-summarizes clusters of it, so big-picture questions have something to read.
+→ Corrective RAG: "Does v5.2 support SSO?" when the docs are thin or stale. A lightweight evaluator grades what came back; weak results trigger a rewritten query and a web search.
+→ Agentic RAG: "Why was I charged twice?" The answer is spread across billing, the account and the refund policy. An agent plans, calls tools and loops until it has enough.
+→ Multimodal RAG: "What does the blinking red light mean?" The answer is a diagram in a PDF. Retrieve page images instead of parsed text.
+
+The practical part: keep a list of real questions your bot got wrong and label why. Wrong chunk, missing code, no single source, stale doc, needs live data, visual answer. That label tells you the next architecture. Without it, you're adding complexity on a hunch.
+
+Which failure showed up first in your system?
+
+#RAG #LLM #AIEngineering #InformationRetrieval #GenAI
+
+—
+Geminislabs: https://geminislabs.com/
+Clash of Egos: https://clashofegos.lol/
+My book: https://www.amazon.com.mx/dp/B0HGVQWRYW

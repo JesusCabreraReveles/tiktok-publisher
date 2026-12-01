@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="format" content="gif">
+<meta name="duration" content="3">
+<meta name="size" content="1080x1350">
+<title>2026-12-01: 6 RAG Architectures (and the failure each one fixes)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:#fbfaf7;font-family:Inter,sans-serif;color:#111827;position:relative;overflow:hidden}
+.tag{position:absolute;left:40px;top:30px;font-size:20px;font-weight:800;letter-spacing:3px;color:#ea580c}
+h1{position:absolute;left:0;right:0;top:62px;text-align:center;font-size:60px;font-weight:900;letter-spacing:-1.5px}
+h1 .hl{background:#2563eb;color:#fff;padding:0 14px;border-radius:6px}
+.chip{position:absolute;left:50%;transform:translateX(-50%);top:150px;display:flex;align-items:center;gap:10px;background:#1e3a8a;color:#fff;border-radius:30px;padding:5px 18px 5px 5px}
+.chip img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#dbeafe}
+.chip b{font-size:18px;display:block;line-height:1.1}
+.chip span{font-size:14px;color:#bfdbfe}
+.row{position:absolute;left:40px;width:1000px;height:166px;border:2px solid #e5e7eb;border-radius:16px;background:#fff}
+.left{position:absolute;left:0;top:0;bottom:0;width:250px;border-radius:14px 0 0 14px;padding:12px 16px}
+.num{font-size:24px;font-weight:900;color:rgba(17,24,39,.35)}
+.ico{position:absolute;right:14px;top:10px;width:46px;height:46px}
+.name{margin-top:12px;font-size:25px;font-weight:900;line-height:1.05}
+.desc{margin-top:6px;font-size:17px;line-height:1.22;color:#374151}
+.right{position:absolute;right:0;top:0;bottom:0;width:270px;border-left:2px dashed #e5e7eb;padding:12px 16px;background:#f6fbf7;border-radius:0 14px 14px 0}
+.best{font-size:17px;font-weight:800;color:#374151}
+.pill{display:inline-block;margin-top:5px;background:#111827;color:#fff;font-size:18px;font-weight:800;padding:4px 12px;border-radius:8px}
+.q{margin-top:9px;font-size:17px;line-height:1.25;color:#1f2937;font-style:italic}
+svg.d{position:absolute;left:256px;top:3px;width:470px;height:156px;overflow:visible}
+svg text{font-family:Inter,sans-serif}
+.lbl{font-size:17px;font-weight:700;fill:#111827}
+.sm{font-size:16px;font-weight:600;fill:#4b5563}
+.mono{font-family:"DejaVu Sans Mono",monospace;font-size:16px;fill:#111827}
+.box{fill:#fff;stroke:#111827;stroke-width:2.5}
+.flow{fill:none;stroke:#9ca3af;stroke-width:2.5;stroke-dasharray:7 7;animation:dash 3s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-42}}
+.dot{offset-rotate:0deg;animation:move 3s linear infinite}
+@keyframes move{0%{offset-distance:0%}100%{offset-distance:100%}}
+.blink{animation:blink 3s steps(1) infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.25}}
+.foot{position:absolute;left:40px;right:40px;bottom:26px;display:flex;justify-content:space-between;font-size:18px;color:#6b7280;font-weight:600}
+</style></head><body>
+<div class="tag">DEEP DIVE · RAG</div>
+<h1>6 <span class="hl">RAG</span> Architectures</h1>
+<div class="chip"><img src="../avatar/panda_saluda.png" alt=""><div><b>Jesús Cabrera</b><span>geminislabs.com</span></div></div>
+
+<!-- 01 NAIVE -->
+<div class="row" style="top:215px">
+  <div class="left" style="background:#dff6f8">
+    <div class="num">01</div>
+    <svg class="ico" viewBox="0 0 64 64"><circle cx="26" cy="26" r="16" fill="#fff" stroke="#0e7490" stroke-width="4"/><path d="M38 38l16 16" stroke="#0e7490" stroke-width="5" stroke-linecap="round"/><circle cx="26" cy="26" r="5" fill="#a5f3fc"/></svg>
+    <div class="name">Naive RAG</div>
+    <div class="desc">Embed, find the nearest chunks, answer.</div>
+  </div>
+  <svg class="d" viewBox="0 0 470 156">
+    <circle cx="28" cy="78" r="18" class="box"/><text class="lbl" x="22" y="84">?</text>
+    <rect x="70" y="58" width="80" height="40" rx="8" class="box"/><text class="lbl" x="82" y="84">embed</text>
+    <rect x="180" y="58" width="96" height="40" rx="8" fill="#ecfeff" stroke="#0e7490" stroke-width="2.5"/><text class="lbl" x="190" y="84">vector DB</text>
+    <rect x="306" y="58" width="62" height="40" rx="8" class="box"/><text class="lbl" x="314" y="84">top-k</text>
+    <rect x="398" y="58" width="62" height="40" rx="8" class="box"/><text class="lbl" x="413" y="84">LLM</text>
+    <path class="flow" d="M46 78 H70"/>
+    <circle r="6" fill="#2563eb" class="dot" style="offset-path:path('M46 78 H70')"/>
+    <path class="flow" d="M150 78 H180"/>
+    <circle r="6" fill="#2563eb" class="dot" style="offset-path:path('M150 78 H180');animation-delay:-.75s"/>
+    <path class="flow" d="M276 78 H306"/>
+    <circle r="6" fill="#2563eb" class="dot" style="offset-path:path('M276 78 H306');animation-delay:-1.5s"/>
+    <path class="flow" d="M368 78 H398"/>
+    <circle r="6" fill="#16a34a" class="dot" style="offset-path:path('M368 78 H398');animation-delay:-2.25s"/>
+    <text class="sm" x="70" y="38">meaning only</text>
+    <text class="sm" x="180" y="134">one search, one pass</text>
+  </svg>
+  <div class="right"><div class="best">Use when:</div><div class="pill">Clean FAQs</div><div class="q">“How do I reset my password?”</div></div>
+</div>
+
+<!-- 02 HYBRID -->
+<div class="row" style="top:390px">
+  <div class="left" style="background:#fde7ea">
+    <div class="num">02</div>
+    <svg class="ico" viewBox="0 0 64 64"><path d="M8 18h20M8 30h14M8 42h20" stroke="#be123c" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="22" r="5" fill="#fecdd3" stroke="#be123c" stroke-width="3"/><circle cx="40" cy="42" r="5" fill="#fecdd3" stroke="#be123c" stroke-width="3"/><circle cx="54" cy="44" r="5" fill="#fecdd3" stroke="#be123c" stroke-width="3"/></svg>
+    <div class="name">Hybrid RAG</div>
+    <div class="desc">Keyword + vector search, ranks fused.</div>
+  </div>
+  <svg class="d" viewBox="0 0 470 156">
+    <circle cx="26" cy="78" r="18" class="box"/><text class="lbl" x="20" y="84">?</text>
+    <rect x="80" y="20" width="100" height="40" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="2.5"/><text class="lbl" x="105" y="46">BM25</text>
+    <rect x="80" y="96" width="100" height="40" rx="8" class="box"/><text class="lbl" x="94" y="122">vectors</text>
+    <rect x="240" y="58" width="70" height="40" rx="8" class="box"/><text class="lbl" x="256" y="84">RRF</text>
+    <rect x="380" y="58" width="70" height="40" rx="8" class="box"/><text class="lbl" x="399" y="84">LLM</text>
+    <path class="flow" d="M44 78 H60 V40 H80"/>
+    <circle r="6" fill="#2563eb" class="dot" style="offset-path:path('M44 78 H60 V40 H80')"/>
+    <path class="flow" d="M44 78 H60 V116 H80"/>
+    <circle r="6" fill="#2563eb" class="dot" style="offset-path:path('M44 78 H60 V116 H80');animation-delay:-1.5s"/>
+    <path class="flow" d="M180 40 H210 V70 H240"/>
+    <circle r="6" fill="#f59e0b" class="dot" style="offset-path:path('M180 40 H210 V70 H240');animation-delay:-.75s"/>
+    <path class="flow" d="M180 116 H210 V86 H240"/>
+    <circle r="6" fill="#f59e0b" class="dot" style="offset-path:path('M180 116 H210 V86 H240');animation-delay:-2.25s"/>
+    <path class="flow" d="M310 78 H380"/>
+    <circle r="6" fill="#16a34a" class="dot" style="offset-path:path('M310 78 H380');animation-delay:-1s"/>
+    <circle r="6" fill="#16a34a" class="dot" style="offset-path:path('M310 78 H380');animation-delay:-2.5s"/>
+    <text class="mono" x="200" y="30">exact: E-4012</text>
+    <text class="sm" x="232" y="128">rank fusion</text>
+  </svg>
+  <div class="right"><div class="best">Use when:</div><div class="pill">Codes &amp; names</div><div class="q">“What does error E-4012 mean?”</div></div>
+</div>
+
+<!-- 03 GRAPHRAG -->
+<div class="row" style="top:565px">
+  <div class="left" style="background:#ece7fa">
+    <div class="num">03</div>
+    <svg class="ico" viewBox="0 0 64 64"><path d="M14 16L46 22M14 16L22 48M46 22L22 48M46 22L52 50" stroke="#6d28d9" stroke-width="3"/><circle cx="14" cy="16" r="7" fill="#c4b5fd" stroke="#6d28d9" stroke-width="3"/><circle cx="46" cy="22" r="7" fill="#fff" stroke="#6d28d9" stroke-width="3"/><circle cx="22" cy="48" r="7" fill="#fff" stroke="#6d28d9" stroke-width="3"/><circle cx="52" cy="50" r="6" fill="#c4b5fd" stroke="#6d28d9" stroke-width="3"/></svg>
+    <div class="name">GraphRAG</div>
+    <div class="desc">Entity graph, clusters summarized ahead.</div>
+  </div>
+  <svg class="d" viewBox="0 0 470 156">
+    <rect x="4" y="58" width="60" height="40" rx="8" class="box"/><text class="lbl" x="12" y="84">docs</text>
+    <circle cx="128" cy="70" r="44" fill="#ede9fe"/>
+    <circle cx="208" cy="92" r="40" fill="#e0e7ff"/>
+    <path class="flow" d="M108 42 L152 58"/>
+    <path class="flow" d="M152 58 L118 100"/>
+    <path class="flow" d="M108 42 L118 100"/>
+    <path class="flow" d="M152 58 L192 70"/>
+    <path class="flow" d="M192 70 L228 112"/>
+    <path class="flow" d="M192 70 L196 124"/>
+    <circle r="5" fill="#f59e0b" class="dot" style="offset-path:path('M108 42 L152 58 L192 70 L228 112')"/>
+    <circle r="5" fill="#f59e0b" class="dot" style="offset-path:path('M118 100 L152 58 L192 70 L196 124');animation-delay:-1.5s"/>
+    <circle cx="108" cy="42" r="9" fill="#c4b5fd" stroke="#6d28d9" stroke-width="2.5"/>
+    <circle cx="152" cy="58" r="9" fill="#fff" stroke="#6d28d9" stroke-width="2.5"/>
+    <circle cx="118" cy="100" r="9" fill="#fff" stroke="#6d28d9" stroke-width="2.5"/>
+    <circle cx="192" cy="70" r="9" fill="#a5b4fc" stroke="#3730a3" stroke-width="2.5"/>
+    <circle cx="228" cy="112" r="9" fill="#fff" stroke="#3730a3" stroke-width="2.5"/>
+    <circle cx="196" cy="124" r="8" fill="#fff" stroke="#3730a3" stroke-width="2.5"/>
+    <rect x="270" y="58" width="104" height="40" rx="8" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2.5"/><text class="lbl" x="281" y="84">summaries</text>
+    <rect x="398" y="58" width="62" height="40" rx="8" class="box"/><text class="lbl" x="413" y="84">LLM</text>
+    <path class="flow" d="M64 78 H84"/>
+    <circle r="6" fill="#2563eb" class="dot" style="offset-path:path('M64 78 H84')"/>
+    <path class="flow" d="M248 78 H270"/>
+    <circle r="6" fill="#2563eb" class="dot" style="offset-path:path('M248 78 H270');animation-delay:-1s"/>
+    <path class="flow" d="M374 78 H398"/>
+    <circle r="6" fill="#16a34a" class="dot" style="offset-path:path('M374 78 H398');animation-delay:-2s"/>
+    <text class="sm" x="272" y="38">per cluster</text>
+    <text class="sm" x="272" y="134">built at index time</text>
+  </svg>
+  <div class="right"><div class="best">Use when:</div><div class="pill">Big-picture Qs</div><div class="q">“What are users complaining about this month?”</div></div>
+</div>
+
+<!-- 04 CORRECTIVE -->
+<div class="row" style="top:740px">
+  <div class="left" style="background:#e3f5e8">
+    <div class="num">04</div>
+    <svg class="ico" viewBox="0 0 64 64"><path d="M32 6L56 32L32 58L8 32Z" fill="#fff" stroke="#15803d" stroke-width="3.5"/><path d="M22 32l7 7 13-14" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/></svg>
+    <div class="name">Corrective RAG</div>
+    <div class="desc">Grades results, retries if weak.</div>
+  </div>
+  <svg class="d" viewBox="0 0 470 156">
+    <rect x="4" y="58" width="90" height="40" rx="8" class="box"/><text class="lbl" x="14" y="84">retrieve</text>
+    <path d="M118 78 L160 40 L202 78 L160 116 Z" fill="#f0fdf4" stroke="#15803d" stroke-width="2.5"/><text class="lbl" x="136" y="84">good?</text>
+    <rect x="380" y="58" width="70" height="40" rx="8" class="box"/><text class="lbl" x="399" y="84">LLM</text>
+    <rect x="224" y="118" width="204" height="34" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="2.5"/><text class="lbl" x="238" y="141">rewrite + web search</text>
+    <path class="flow" d="M94 78 H118"/>
+    <circle r="6" fill="#2563eb" class="dot" style="offset-path:path('M94 78 H118')"/>
+    <path class="flow" d="M202 78 H380"/>
+    <circle r="6" fill="#16a34a" class="dot" style="offset-path:path('M202 78 H380');animation-delay:-.5s"/>
+    <circle r="6" fill="#16a34a" class="dot" style="offset-path:path('M202 78 H380');animation-delay:-2s"/>
+    <path class="flow" d="M160 116 V135 H224"/>
+    <circle r="6" fill="#dc2626" class="dot" style="offset-path:path('M160 116 V135 H224');animation-delay:-1s"/>
+    <path class="flow" d="M415 118 V98"/>
+    <circle r="6" fill="#2563eb" class="dot" style="offset-path:path('M415 118 V98');animation-delay:-2.5s"/>
+    <text class="sm" x="270" y="66">yes: relevant</text>
+    <text class="sm" x="100" y="150" fill="#b91c1c">weak</text>
+    <text class="sm" x="220" y="30">a light evaluator grades</text>
+  </svg>
+  <div class="right"><div class="best">Use when:</div><div class="pill">Shaky retrieval</div><div class="q">“Does v5.2 support SSO?” (docs are stale)</div></div>
+</div>
+
+<!-- 05 AGENTIC -->
+<div class="row" style="top:915px">
+  <div class="left" style="background:#fff4d6">
+    <div class="num">05</div>
+    <svg class="ico" viewBox="0 0 64 64"><rect x="12" y="18" width="40" height="32" rx="8" fill="#fff" stroke="#b45309" stroke-width="3.5"/><circle cx="25" cy="33" r="4" fill="#b45309"/><circle cx="39" cy="33" r="4" fill="#b45309"/><path d="M32 18V8" stroke="#b45309" stroke-width="3.5"/><circle cx="32" cy="7" r="4" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/></svg>
+    <div class="name">Agentic RAG</div>
+    <div class="desc">An agent picks tools and loops.</div>
+  </div>
+  <svg class="d" viewBox="0 0 470 156">
+    <rect x="4" y="58" width="80" height="40" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="2.5"/><text class="lbl" x="17" y="84">agent</text>
+    <rect x="190" y="6" width="130" height="34" rx="8" class="box"/><text class="lbl" x="214" y="29">help docs</text>
+    <rect x="190" y="61" width="130" height="34" rx="8" class="box"/><text class="lbl" x="208" y="84">billing API</text>
+    <rect x="190" y="112" width="130" height="34" rx="8" class="box"/><text class="lbl" x="221" y="135">account</text>
+    <path d="M360 78 L400 40 L440 78 L400 116 Z" fill="#fffbeb" stroke="#b45309" stroke-width="2.5"/><text class="lbl" x="380" y="84">done?</text>
+    <path class="flow" d="M84 70 H130 V23 H190"/>
+    <circle r="6" fill="#2563eb" class="dot" style="offset-path:path('M84 70 H130 V23 H190')"/>
+    <path class="flow" d="M84 78 H190"/>
+    <circle r="6" fill="#2563eb" class="dot" style="offset-path:path('M84 78 H190');animation-delay:-1s"/>
+    <path class="flow" d="M84 86 H130 V129 H190"/>
+    <circle r="6" fill="#2563eb" class="dot" style="offset-path:path('M84 86 H130 V129 H190');animation-delay:-2s"/>
+    <path class="flow" d="M320 23 H340 V78 H360"/>
+    <circle r="6" fill="#f59e0b" class="dot" style="offset-path:path('M320 23 H340 V78 H360');animation-delay:-.5s"/>
+    <path class="flow" d="M320 78 H360"/>
+    <circle r="6" fill="#f59e0b" class="dot" style="offset-path:path('M320 78 H360');animation-delay:-1.5s"/>
+    <path class="flow" d="M320 129 H340 V78 H360"/>
+    <circle r="6" fill="#f59e0b" class="dot" style="offset-path:path('M320 129 H340 V78 H360');animation-delay:-2.5s"/>
+    <path class="flow" d="M400 116 V154 H44 V98"/>
+    <circle r="6" fill="#dc2626" class="dot" style="offset-path:path('M400 116 V154 H44 V98');animation-delay:-1.25s"/>
+    <path class="flow" d="M440 78 H468"/>
+    <circle r="6" fill="#16a34a" class="dot" style="offset-path:path('M440 78 H468');animation-delay:-.25s"/>
+    <text class="sm" x="52" y="124" fill="#b91c1c">no: loop</text>
+    <text class="sm" x="140" y="55">plans</text>
+  </svg>
+  <div class="right"><div class="best">Use when:</div><div class="pill">Multi-source</div><div class="q">“Why was I charged twice?”</div></div>
+</div>
+
+<!-- 06 MULTIMODAL -->
+<div class="row" style="top:1090px">
+  <div class="left" style="background:#e0ecff">
+    <div class="num">06</div>
+    <svg class="ico" viewBox="0 0 64 64"><rect x="12" y="6" width="40" height="52" rx="4" fill="#fff" stroke="#1d4ed8" stroke-width="3.5"/><rect x="18" y="14" width="28" height="16" rx="2" fill="#bfdbfe"/><path d="M18 38h28M18 46h20" stroke="#1d4ed8" stroke-width="3"/></svg>
+    <div class="name">Multimodal RAG</div>
+    <div class="desc">Retrieves page images, not parsed text.</div>
+  </div>
+  <svg class="d" viewBox="0 0 470 156">
+    <rect x="8" y="8" width="88" height="140" rx="6" fill="#fff" stroke="#111827" stroke-width="2.5"/>
+    <path d="M20 26h64M20 38h48" stroke="#d1d5db" stroke-width="5" stroke-linecap="round"/>
+    <rect x="20" y="52" width="64" height="36" rx="4" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+    <circle cx="36" cy="70" r="5" fill="#16a34a"/><circle cx="52" cy="70" r="5" fill="#16a34a"/><circle cx="68" cy="70" r="5" fill="#dc2626" class="blink"/>
+    <rect x="20" y="98" width="64" height="36" rx="2" fill="none" stroke="#9ca3af" stroke-width="2"/>
+    <path d="M20 110h64M20 122h64M42 98v36" stroke="#9ca3af" stroke-width="2"/>
+    <rect x="14" y="46" width="76" height="48" rx="6" fill="none" stroke="#f59e0b" stroke-width="3" class="blink"/>
+    <rect x="150" y="58" width="130" height="40" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/><text class="lbl" x="160" y="84">vision model</text>
+    <rect x="388" y="58" width="62" height="40" rx="8" class="box"/><text class="lbl" x="403" y="84">LLM</text>
+    <path class="flow" d="M96 78 H150"/>
+    <circle r="6" fill="#2563eb" class="dot" style="offset-path:path('M96 78 H150')"/>
+    <circle r="6" fill="#2563eb" class="dot" style="offset-path:path('M96 78 H150');animation-delay:-1.5s"/>
+    <path class="flow" d="M280 78 H388"/>
+    <circle r="6" fill="#16a34a" class="dot" style="offset-path:path('M280 78 H388');animation-delay:-.75s"/>
+    <circle r="6" fill="#16a34a" class="dot" style="offset-path:path('M280 78 H388');animation-delay:-2.25s"/>
+    <text class="sm" x="150" y="38">whole page as image</text>
+    <text class="sm" x="150" y="128">no OCR, no chunking</text>
+  </svg>
+  <div class="right"><div class="best">Use when:</div><div class="pill">Visual answers</div><div class="q">“What does the blinking red light mean?”</div></div>
+</div>
+
+<div class="foot"><span>geminislabs.com</span><span>Start naive. Upgrade only on a measured failure.</span></div>
+</body></html>
