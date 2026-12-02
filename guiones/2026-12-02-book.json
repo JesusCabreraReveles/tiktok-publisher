@@ -1,0 +1,15 @@
+{
+  "lang": "es",
+  "tag": "LIBRO · MIÉRCOLES",
+  "brand": "geminislabs.com",
+  "cover": "portadas/B0HFGY7PVX.jpg",
+  "caption": "Mi libro Safe Rule Changes in IoT & Telemetry Systems está en Amazon (en inglés). Búscalo como \"Jesús Cabrera Reveles\".",
+  "hashtags": ["#booktok", "#libros", "#iot", "#techtok"],
+  "slides": [
+    {"screen": "¿Y si tu regla nueva falla?", "say": "Cambias una regla de alertas en tu sistema de telemetría y nadie sabe si va a disparar de más o de menos."},
+    {"screen": "Escribí un libro sobre esto", "say": "Escribí un libro sobre cómo cambiar reglas de forma segura en sistemas de IoT y telemetría. Está en inglés."},
+    {"screen": "Prueba antes de activar", "say": "Te ayuda a reproducir datos reales del pasado y evaluar la regla nueva en paralelo, sin afectar producción."},
+    {"screen": "Para equipos de IoT", "say": "Es para ingenieros y equipos que operan sistemas de IoT y telemetría, donde una regla mal hecha cuesta caro."},
+    {"screen": "Está en Amazon", "say": "Está en Amazon, en inglés. Búscalo con mi nombre completo: Jesús Cabrera Reveles. Sígueme para más."}
+  ]
+}

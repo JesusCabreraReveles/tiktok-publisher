@@ -1,0 +1,15 @@
+{
+  "lang": "es",
+  "tag": "ARQUITECTURA · MIÉRCOLES",
+  "brand": "geminislabs.com",
+  "caption": "Un cambio de configuración puede tumbar tu sistema como un mal despliegue. Tres prácticas para cambiarla sin miedo.",
+  "hashtags": ["#tecnologia", "#programacion", "#arquitecturadesoftware", "#techtok"],
+  "slides": [
+    {"screen": "Tu configuración también es código", "say": "Un cambio de configuración puede tumbar tu sistema igual que un mal despliegue. Y casi nadie lo trata así.", "photo": "server room"},
+    {"screen": "Mito: un ajuste no rompe nada", "say": "Mito: cambiar un archivo de configuración es inofensivo. Cloudflare lo aprendió con dos caídas globales en 2025 y rehízo cómo despliega su configuración.", "photo": "data center corridor"},
+    {"screen": "1. Despliega por etapas", "say": "Primero a un grupo pequeño, mides la salud y solo entonces avanzas. Si algo empeora, regresas rápido.", "photo": "stone staircase steps"},
+    {"screen": "2. Guarda la última versión buena", "say": "Si la configuración nueva llega rota, tu sistema sigue con la última que funcionaba, en vez de caerse.", "photo": "safety net"},
+    {"screen": "3. Decide antes cómo fallar", "say": "Para cada dependencia decide antes: ¿falla abierto o falla cerrado? No lo descubras en plena caída.", "photo": "control room monitors"},
+    {"screen": "Trátala con el mismo rigor", "say": "Si la cambias en producción, merece las mismas pruebas que tu código. Sígueme para más.", "photo": "engineer laptop night"}
+  ]
+}
