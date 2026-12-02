@@ -1,0 +1,23 @@
+The scariest change in production isn't the big migration. It's the routine update that reaches everything at the same time.
+
+On November 17, Apple said an internal update caused the outage that hit iCloud sign-in, iCloud Mail and other services, and that it was not a cyberattack. Apple hasn't published more detail, so I won't guess at its pipeline.
+
+The general failure mode is worth naming, though. When one push lands on every region at once, a single bad change has a global blast radius. There's no small failure to learn from first.
+
+What I want between a release and all users:
+→ A canary that gets a small slice of traffic first.
+→ A health gate that compares errors and latency against the current version.
+→ Rings that widen only after the gate passes.
+→ Automatic rollback when the numbers move the wrong way. No meeting required.
+→ Config changes on the same path as code. They break things just as well.
+
+Speed matters. But a rollout that can't stop itself is a bet, not a process.
+
+How many users does your riskiest change reach before anything can stop it?
+
+#SoftwareArchitecture #SRE #ContinuousDelivery #Reliability #DevOps
+
+—
+Geminislabs: https://geminislabs.com/
+Clash of Egos: https://clashofegos.lol/
+My book: https://www.amazon.com.mx/dp/B0HFTBY42R

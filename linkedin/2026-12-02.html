@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="duration" content="15">
+<meta name="size" content="1080x1350">
+<title>Staged Rollout</title>
+<style>
+  :root {
+    --bg: #0c1a13; --panel: #13281d; --line: #2c5a40;
+    --green: #2ecc71; --lime: #c6f432; --text: #eaf5ee; --muted: #8fb5a0; --red: #ff5a5f;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1350px; background: var(--bg); overflow: hidden; }
+  body { font-family: "Inter", "DejaVu Sans", sans-serif; color: var(--text); position: relative; }
+  .grid { position: absolute; inset: 0;
+    background-image: radial-gradient(circle, #1d3a2a 2px, transparent 2.5px);
+    background-size: 44px 44px; opacity: .55; }
+  .tag { position: absolute; left: 80px; top: 70px; font-size: 28px; font-weight: 700;
+    letter-spacing: 4px; color: var(--lime); animation: in .5s ease-out 0s both; }
+  .title { position: absolute; left: 80px; top: 120px; width: 920px; font-size: 72px;
+    font-weight: 800; line-height: 1.05; letter-spacing: -1px; }
+  .t1 { animation: in .5s ease-out .1s both, out .4s ease-in 5.6s forwards; }
+  .t2 { animation: in .5s ease-out 6.05s both; }
+  .t2 span, .t1 span { color: var(--lime); }
+  .bottom { position: absolute; left: 80px; right: 80px; top: 1215px; font-size: 40px;
+    font-weight: 700; text-align: center; animation: in .6s ease-out 11.2s both; }
+  .bottom span { color: var(--lime); }
+  .brand { position: absolute; left: 80px; bottom: 34px; font-size: 22px; color: var(--muted);
+    animation: in .5s 0s both; }
+  .step { position: absolute; right: 80px; bottom: 34px; font-size: 22px; color: var(--muted); }
+  .s1 { animation: in .3s 0s both, out .3s 5.6s forwards; }
+  .s2 { animation: in .3s 6.05s both; }
+  svg { position: absolute; left: 0; top: 0; }
+  svg text { font-family: "Inter", "DejaVu Sans", sans-serif; fill: var(--text); }
+
+  .box rect { fill: var(--panel); stroke: var(--line); stroke-width: 3; }
+  .box .name { font-size: 36px; font-weight: 700; }
+  .box .sub { font-size: 24px; fill: var(--muted); }
+
+  .draw { fill: none; stroke: var(--green); stroke-width: 6; stroke-linecap: round;
+    stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .bad  { stroke: var(--red); }
+  .flow { fill: none; stroke: var(--lime); stroke-width: 6; stroke-linecap: round;
+    stroke-dasharray: .03 .05; opacity: 0; }
+
+  /* 1 / 2 · the problem */
+  .b-dep  { animation: pop .5s ease-out .5s both; }
+  .b-ra   { animation: pop .5s ease-out 1.0s both, out .4s 5.6s forwards; }
+  .b-rb   { animation: pop .5s ease-out 1.2s both, out .4s 5.6s forwards; }
+  .b-rc   { animation: pop .5s ease-out 1.4s both, out .4s 5.6s forwards; }
+  .a-all  { animation: draw .6s ease-in-out 2.0s forwards, out .4s 5.6s forwards; }
+  .x      { animation: pop .3s ease-out 3.0s both, shake .4s 3.0s, out .4s 5.6s forwards; }
+  .lost   { animation: in .4s 3.4s both, out .4s 5.6s forwards; }
+
+  /* 2 / 2 · the fix */
+  .a-dc   { animation: draw .5s ease-in-out 6.3s forwards; }
+  .b-can  { animation: pop .5s ease-out 6.6s both; }
+  .a-cg   { animation: draw .3s ease-in-out 7.1s forwards; }
+  .b-gate { animation: pop .5s ease-out 7.3s both; }
+  .a-gr   { animation: draw .3s ease-in-out 7.8s forwards; }
+  .b-r2   { animation: pop .5s ease-out 8.0s both; }
+  .a-ra   { animation: draw .5s ease-in-out 8.5s forwards; }
+  .b-every{ animation: pop .5s ease-out 8.8s both; }
+  .a-rb   { animation: draw .5s ease-in-out 9.3s forwards; }
+  .b-roll { animation: pop .5s ease-out 9.6s both; }
+  .lbl    { animation: in .4s 9.6s both; }
+  .flow   { animation: in .3s 10.2s forwards, dash 1s linear 10.2s infinite; }
+
+  .pkt { offset-rotate: 0deg; opacity: 0; }
+  .pa { offset-path: path("M 540 450 L 540 545 L 200 545 L 200 640"); }
+  .pb { offset-path: path("M 540 450 L 540 640"); }
+  .pc { offset-path: path("M 540 450 L 540 545 L 880 545 L 880 640"); }
+  .pa, .pb, .pc { animation: in .1s 2.1s forwards, move .7s ease-in-out 2.1s forwards, out .1s 2.8s forwards; }
+  .p1 { offset-path: path("M 540 450 L 540 505 L 215 505 L 215 560");
+        animation: in .2s 10.4s forwards, move 1.6s ease-in-out 10.4s infinite; }
+  .p2 { offset-path: path("M 865 680 L 865 900");
+        animation: in .2s 10.6s forwards, move 1.6s ease-in-out 10.6s infinite; }
+
+  @keyframes in   { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes out  { to { opacity: 0; } }
+  @keyframes pop  { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes dash { to { stroke-dashoffset: -.08; } }
+  @keyframes move { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  @keyframes shake { 0%,100% { translate: 0 0; } 25% { translate: -8px 0; } 75% { translate: 8px 0; } }
+  g { transform-box: fill-box; transform-origin: center; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="tag">ARCHITECTURE · WEDNESDAY</div>
+  <div class="title t1">One update,<br><span>everything at once.</span></div>
+  <div class="title t2">The fix:<br><span>a staged rollout.</span></div>
+
+  <svg width="1080" height="1350" viewBox="0 0 1080 1350">
+    <!-- problem arrows: one push to every region -->
+    <path class="draw bad a-all" pathLength="1" d="M 540 450 L 540 545 L 200 545 L 200 640"/>
+    <path class="draw bad a-all" pathLength="1" d="M 540 450 L 540 640"/>
+    <path class="draw bad a-all" pathLength="1" d="M 540 450 L 540 545 L 880 545 L 880 640"/>
+
+    <!-- fix arrows -->
+    <path class="draw a-dc" pathLength="1" d="M 540 450 L 540 505 L 215 505 L 215 560"/>
+    <path class="draw a-cg" pathLength="1" d="M 350 620 L 410 620"/>
+    <path class="draw a-gr" pathLength="1" d="M 670 620 L 730 620"/>
+    <path class="draw a-ra" pathLength="1" d="M 865 680 L 865 900"/>
+    <path class="draw a-rb" pathLength="1" d="M 540 680 L 540 960 L 350 960" style="stroke: var(--muted); stroke-width: 5"/>
+    <path class="flow" pathLength="1" d="M 540 450 L 540 505 L 215 505 L 215 560"/>
+    <path class="flow" pathLength="1" d="M 350 620 L 410 620"/>
+    <path class="flow" pathLength="1" d="M 670 620 L 730 620"/>
+    <path class="flow" pathLength="1" d="M 865 680 L 865 900"/>
+
+    <!-- packets drawn before the boxes, and they stop at box borders -->
+    <circle class="pkt pa" r="13" fill="var(--red)"/>
+    <circle class="pkt pb" r="13" fill="var(--red)"/>
+    <circle class="pkt pc" r="13" fill="var(--red)"/>
+    <circle class="pkt p1" r="13" fill="var(--lime)"/>
+    <circle class="pkt p2" r="13" fill="var(--lime)"/>
+
+    <!-- Deploy -->
+    <g class="box b-dep">
+      <rect x="370" y="330" width="340" height="120" rx="18"/>
+      <text class="name" x="540" y="385" text-anchor="middle">New Release</text>
+      <text class="sub" x="540" y="422" text-anchor="middle">code + config</text>
+    </g>
+
+    <!-- problem: three regions -->
+    <g class="box b-ra">
+      <rect x="80" y="640" width="240" height="140" rx="18"/>
+      <text class="name" x="200" y="705" text-anchor="middle">Region A</text>
+      <text class="sub" x="200" y="745" text-anchor="middle">all users</text>
+    </g>
+    <g class="box b-rb">
+      <rect x="420" y="640" width="240" height="140" rx="18"/>
+      <text class="name" x="540" y="705" text-anchor="middle">Region B</text>
+      <text class="sub" x="540" y="745" text-anchor="middle">all users</text>
+    </g>
+    <g class="box b-rc">
+      <rect x="760" y="640" width="240" height="140" rx="18"/>
+      <text class="name" x="880" y="705" text-anchor="middle">Region C</text>
+      <text class="sub" x="880" y="745" text-anchor="middle">all users</text>
+    </g>
+    <g class="x"><circle cx="300" cy="645" r="30" fill="var(--red)"/>
+      <path d="M 287 632 L 313 658 M 313 632 L 287 658" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
+    <g class="x"><circle cx="640" cy="645" r="30" fill="var(--red)"/>
+      <path d="M 627 632 L 653 658 M 653 632 L 627 658" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
+    <g class="x"><circle cx="980" cy="645" r="30" fill="var(--red)"/>
+      <path d="M 967 632 L 993 658 M 993 632 L 967 658" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
+    <g class="lost">
+      <rect x="270" y="840" width="540" height="64" rx="12" fill="#3a1416" stroke="var(--red)" stroke-width="2"/>
+      <text x="540" y="882" text-anchor="middle" font-size="28" font-weight="700" style="fill: #ffb3b5">one bad push = global outage</text>
+    </g>
+
+    <!-- fix boxes -->
+    <g class="box b-can">
+      <rect x="80" y="560" width="270" height="120" rx="18"/>
+      <text class="name" x="215" y="613" text-anchor="middle">Canary</text>
+      <text class="sub" x="215" y="650" text-anchor="middle">1% of traffic</text>
+    </g>
+    <g class="box b-gate">
+      <rect x="410" y="560" width="260" height="120" rx="18" style="stroke: var(--lime)"/>
+      <text class="name" x="540" y="613" text-anchor="middle">Health gate</text>
+      <text class="sub" x="540" y="650" text-anchor="middle">errors · latency</text>
+    </g>
+    <g class="box b-r2">
+      <rect x="730" y="560" width="270" height="120" rx="18"/>
+      <text class="name" x="865" y="613" text-anchor="middle">Ring 2</text>
+      <text class="sub" x="865" y="650" text-anchor="middle">10% of traffic</text>
+    </g>
+    <g class="box b-every">
+      <rect x="730" y="900" width="270" height="120" rx="18"/>
+      <text class="name" x="865" y="953" text-anchor="middle">Everyone</text>
+      <text class="sub" x="865" y="990" text-anchor="middle">100% of traffic</text>
+    </g>
+    <g class="box b-roll">
+      <rect x="80" y="900" width="270" height="120" rx="18" style="stroke-dasharray: 10 8"/>
+      <text class="name" x="215" y="953" text-anchor="middle">Rollback</text>
+      <text class="sub" x="215" y="990" text-anchor="middle">automatic</text>
+    </g>
+    <text class="lbl" x="565" y="815" font-size="26" font-weight="700" style="fill: var(--lime)">errors rise → stop</text>
+  </svg>
+
+  <div class="bottom">Fail small, <span>before you fail everywhere.</span></div>
+  <div class="brand">geminislabs.com</div>
+  <div class="step s1">1 / 2 · the problem</div>
+  <div class="step s2">2 / 2 · the fix</div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+In IoT and telemetry systems, the riskiest deploy often isn't code. It's a rule change: a new threshold, a new condition, a tweak to an alert. It looks small, and then it fires on thousands of devices with real history behind every decision.
+
+I wrote "Safe Rule Changes in IoT & Telemetry Systems: A Field Playbook for Replay, Shadow Evaluation, and Stateful Decisions" for the engineers who own those rules in production.
+
+It's built around three ideas from the subtitle:
+→ Replay, to test a change against data you already have
+→ Shadow evaluation, to run it next to the live rule before it decides anything
+→ Stateful decisions, because most real rules depend on what happened before
+
+It's a field playbook written by a practitioner, for production systems rather than slides.
+
+https://www.amazon.com.mx/dp/B0HFGY7PVX
+
+How does your team test a rule change before it reaches real devices?
+
+#IoT #Telemetry #SoftwareEngineering #SRE #DataEngineering
+
+—
+Geminislabs: https://geminislabs.com/
+Clash of Egos: https://clashofegos.lol/
+My book: https://www.amazon.com.mx/dp/B0HFGY7PVX

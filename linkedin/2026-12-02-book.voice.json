@@ -1,0 +1,8 @@
+{
+  "voice": "am_michael",
+  "segments": [
+    {"at": 0.5, "say": "One small rule change can hit thousands of devices."},
+    {"at": 5.4, "say": "My book: replay, shadow evaluation, and stateful decisions."},
+    {"at": 9.9, "say": "It's on Amazon. Search Jesús Cabrera Reveles."}
+  ]
+}

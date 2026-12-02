@@ -1,0 +1,8 @@
+{
+  "voice": "am_michael",
+  "segments": [
+    {"at": 0.4, "say": "One internal update hit every region at once."},
+    {"at": 6.05, "say": "The fix: canary first, a health gate, then expand."},
+    {"at": 11.2, "say": "Fail small, before you fail everywhere."}
+  ]
+}
