@@ -1,0 +1,24 @@
+Your hottest cache key expires. In the next few milliseconds, every request for it misses, and every one of them goes to the database.
+
+That's a cache stampede. Step by step:
+
+→ 1. The key's TTL hits zero.
+→ 2. Hundreds of concurrent requests miss at the same instant.
+→ 3. Each one runs the same expensive query.
+→ 4. The database slows down, queries time out, clients retry, and nobody manages to refill the cache.
+
+The fix is to let exactly one caller rebuild:
+
+→ 5. One caller wins a per-key lock (in Redis: SET lock NX PX) and runs the single query.
+→ 6. Everyone else gets the stale value instead of waiting. Same idea as HTTP's stale-while-revalidate (RFC 5861).
+→ 7. The winner writes the new value with a TTL plus random jitter, so keys loaded together don't expire together.
+
+Better still, refresh before expiry. XFetch (Vattani et al., VLDB 2015) recomputes early when now − Δ·β·ln(rand) ≥ expiry, where Δ is the rebuild time. Expensive keys start refreshing sooner, at random moments.
+
+The trap: in-process singleflight only dedupes per server. With 40 app servers, a stampede still sends 40 queries.
+
+Part 2 of 2 — if you missed Tuesday, it covered the 4 caching strategies: cache-aside, read-through, write-through and write-behind.
+
+Have you been hit by a stampede, and which fix actually held up under load?
+
+#Caching #SystemDesign #DistributedSystems #Redis #SiteReliability

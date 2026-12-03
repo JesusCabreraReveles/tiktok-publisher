@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="format" content="gif">
+<meta name="duration" content="3">
+<meta name="size" content="1080x1350">
+<title>Serie 2026-12-03: When a Hot Key Expires (2/2)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:#fbfaf7;font-family:Inter,sans-serif;color:#111827;position:relative;overflow:hidden}
+.tag{position:absolute;left:40px;top:30px;font-size:20px;font-weight:800;letter-spacing:3px;color:#ea580c}
+h1{position:absolute;left:0;right:0;top:62px;text-align:center;font-size:60px;font-weight:900;letter-spacing:-1.5px}
+h1 .hl{background:#2563eb;color:#fff;padding:0 14px;border-radius:6px}
+.chip{position:absolute;left:50%;transform:translateX(-50%);top:150px;display:flex;align-items:center;gap:10px;background:#1e3a8a;color:#fff;border-radius:30px;padding:5px 18px 5px 5px}
+.chip img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#dbeafe}
+.chip b{font-size:18px;display:block;line-height:1.1}
+.chip span{font-size:14px;color:#bfdbfe}
+.panel{position:absolute;left:40px;top:215px;width:1000px;height:700px;border:2px solid #e5e7eb;border-radius:16px;background:#fff}
+svg.d{position:absolute;left:0;top:0;width:996px;height:696px}
+svg text{font-family:Inter,sans-serif}
+.lbl{font-size:18px;font-weight:700;fill:#111827}
+.sm{font-size:17px;font-weight:600;fill:#4b5563}
+.mono{font-family:"DejaVu Sans Mono",monospace;font-size:16px;fill:#111827}
+.box{fill:#fff;stroke:#111827;stroke-width:2.5}
+.badge{fill:#111827}
+.bn{font-size:17px;font-weight:800;fill:#fff;text-anchor:middle}
+.flow{fill:none;stroke:#9ca3af;stroke-width:2.5;stroke-dasharray:7 7;animation:dash 3s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-42}}
+.dot{offset-rotate:0deg;animation:move 3s linear infinite}
+@keyframes move{0%{offset-distance:0%}100%{offset-distance:100%}}
+.blink{animation:blink 3s steps(1) infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.25}}
+.card{position:absolute;top:935px;height:295px;border:2px solid #e5e7eb;border-radius:16px;background:#fff;padding:18px 22px}
+.watch{left:40px;width:600px}
+.watch h3{font-size:22px;font-weight:800}
+.watch ul{list-style:none;margin-top:10px}
+.watch li{position:relative;padding-left:26px;margin-top:16px;font-size:19px;line-height:1.3;color:#374151}
+.watch li:before{content:"";position:absolute;left:2px;top:7px;width:12px;height:12px;border-radius:50%;background:#dc2626}
+.rule{left:660px;width:380px;background:#f6fbf7}
+.best{font-size:20px;font-weight:800}
+.pill{display:inline-block;margin-top:8px;background:#111827;color:#fff;font-size:19px;font-weight:800;padding:5px 14px;border-radius:8px}
+.formula{margin-top:10px;font-family:"DejaVu Sans Mono",monospace;font-size:17px;border:2px solid #d1d5db;background:#fff;border-radius:8px;padding:8px 8px;text-align:center;line-height:1.45}
+.note{margin-top:10px;font-size:17px;line-height:1.25;color:#374151}
+.foot{position:absolute;left:40px;right:40px;bottom:26px;display:flex;justify-content:space-between;font-size:18px;color:#6b7280;font-weight:600}
+</style></head><body>
+<div class="tag">SERIES · CACHING · 2/2</div>
+<h1>When a <span class="hl">Hot Key</span> Expires</h1>
+<div class="chip"><img src="../avatar/panda_saluda.png" alt=""><div><b>Jesús Cabrera</b><span>geminislabs.com</span></div></div>
+
+<div class="panel">
+  <svg class="d" viewBox="0 0 996 696">
+    <!-- ===== A: THE STAMPEDE ===== -->
+    <text class="lbl" x="24" y="34" fill="#b91c1c" style="letter-spacing:2px">WITHOUT PROTECTION</text>
+    <text class="sm" x="292" y="34">· the stampede</text>
+
+    <rect x="30" y="150" width="140" height="44" rx="8" class="box"/><text class="lbl" x="70" y="178">app 1</text>
+    <rect x="30" y="210" width="140" height="44" rx="8" class="box"/><text class="lbl" x="70" y="238">app 2</text>
+    <rect x="30" y="270" width="140" height="44" rx="8" class="box"/><text class="lbl" x="70" y="298">app N</text>
+
+    <rect x="380" y="50" width="240" height="70" rx="8" fill="#ecfeff" stroke="#0e7490" stroke-width="2.5"/>
+    <text class="lbl" x="400" y="80">cache</text><text class="mono" x="400" y="106">product:42</text>
+    <circle cx="656" cy="85" r="16" class="badge"/><text class="bn" x="656" y="91">1</text>
+    <text class="lbl blink" x="682" y="91" fill="#b91c1c">TTL = 0 · expired</text>
+
+    <!-- 2: everyone misses -->
+    <circle cx="140" cy="56" r="16" class="badge"/><text class="bn" x="140" y="62">2</text>
+    <text class="sm" x="166" y="62">all miss at once</text>
+    <path class="flow" d="M100 150 V85 H380"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M100 150 V85 H380')"/>
+    <circle r="7" fill="#dc2626" class="dot" style="offset-path:path('M100 150 V85 H380');animation-delay:-1s"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M100 150 V85 H380');animation-delay:-2s"/>
+
+    <!-- 3: every miss hits the DB -->
+    <circle cx="420" cy="142" r="16" class="badge"/><text class="bn" x="420" y="148">3</text>
+    <text class="sm" x="446" y="148">every miss queries the DB</text>
+    <path class="flow" d="M170 172 H780"/>
+    <circle r="7" fill="#dc2626" class="dot" style="offset-path:path('M170 172 H780')"/>
+    <circle r="7" fill="#dc2626" class="dot" style="offset-path:path('M170 172 H780');animation-delay:-1.5s"/>
+    <path class="flow" d="M170 232 H780"/>
+    <circle r="7" fill="#dc2626" class="dot" style="offset-path:path('M170 232 H780');animation-delay:-.5s"/>
+    <circle r="7" fill="#dc2626" class="dot" style="offset-path:path('M170 232 H780');animation-delay:-2s"/>
+    <path class="flow" d="M170 292 H780"/>
+    <circle r="7" fill="#dc2626" class="dot" style="offset-path:path('M170 292 H780');animation-delay:-1s"/>
+    <circle r="7" fill="#dc2626" class="dot" style="offset-path:path('M170 292 H780');animation-delay:-2.5s"/>
+
+    <rect x="780" y="150" width="190" height="164" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+    <text class="lbl" x="832" y="222">database</text>
+    <text class="lbl blink" x="826" y="252" fill="#b91c1c">overloaded</text>
+
+    <!-- 4 -->
+    <circle cx="420" cy="324" r="16" class="badge"/><text class="bn" x="420" y="330">4</text>
+    <text class="lbl" x="446" y="330" fill="#b91c1c">timeouts → retries → even more load</text>
+
+    <line x1="20" y1="352" x2="976" y2="352" stroke="#e5e7eb" stroke-width="2" stroke-dasharray="8 8"/>
+
+    <!-- ===== B: ONE REBUILDER ===== -->
+    <text class="lbl" x="24" y="392" fill="#15803d" style="letter-spacing:2px">WITH ONE REBUILDER</text>
+    <text class="sm" x="276" y="392">· lock or singleflight + stale value</text>
+
+    <rect x="30" y="470" width="140" height="44" rx="8" class="box"/><text class="lbl" x="70" y="498">app 1</text>
+    <rect x="30" y="530" width="140" height="44" rx="8" class="box"/><text class="lbl" x="70" y="558">app 2</text>
+    <rect x="30" y="590" width="140" height="44" rx="8" class="box"/><text class="lbl" x="70" y="618">app N</text>
+
+    <path class="flow" d="M170 482 H380"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M170 482 H380')"/>
+    <path class="flow" d="M380 502 H170"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M380 502 H170');animation-delay:-1.5s"/>
+    <path class="flow" d="M170 542 H380"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M170 542 H380');animation-delay:-1s"/>
+    <path class="flow" d="M380 562 H170"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M380 562 H170');animation-delay:-2.5s"/>
+    <path class="flow" d="M170 602 H380"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M170 602 H380');animation-delay:-2s"/>
+    <path class="flow" d="M380 622 H170"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M380 622 H170');animation-delay:-.5s"/>
+
+    <rect x="380" y="440" width="240" height="200" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2.5"/>
+    <text class="lbl" x="400" y="470">cache</text>
+    <text class="mono" x="400" y="496">product:42</text>
+    <text class="sm" x="400" y="520">stale, still served</text>
+    <rect x="396" y="544" width="208" height="80" rx="8" fill="#fff7ed" stroke="#f59e0b" stroke-width="2.5"/>
+    <text class="mono" x="410" y="574">SET lock NX PX</text>
+    <text class="sm" x="410" y="604">1 caller holds it</text>
+
+    <!-- 5: one rebuild query -->
+    <path class="flow" d="M620 490 H800"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M620 490 H800')"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M620 490 H800');animation-delay:-1.5s"/>
+    <circle cx="650" cy="456" r="16" class="badge"/><text class="bn" x="650" y="462">5</text>
+    <text class="sm" x="676" y="462">1 query</text>
+    <rect x="800" y="460" width="170" height="60" rx="8" class="box"/><text class="lbl" x="840" y="496">database</text>
+
+    <!-- 6: the rest get stale -->
+    <circle cx="46" cy="666" r="16" class="badge"/><text class="bn" x="46" y="672">6</text>
+    <text class="sm" x="72" y="672">the rest get the stale value</text>
+
+    <!-- 7: refill with jitter -->
+    <path class="flow" d="M885 520 V600 H620"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M885 520 V600 H620');animation-delay:-.75s"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M885 520 V600 H620');animation-delay:-2.25s"/>
+    <circle cx="650" cy="640" r="16" class="badge"/><text class="bn" x="650" y="646">7</text>
+    <text class="sm" x="676" y="646">SET value, TTL + jitter</text>
+  </svg>
+</div>
+
+<div class="card watch">
+  <h3>Watch out for:</h3>
+  <ul>
+    <li>In-process singleflight dedupes per server: 40 servers still send 40 queries.</li>
+    <li>Lock TTL shorter than the rebuild → two rebuilders. Far longer → a crashed holder blocks the refresh.</li>
+    <li>Keys loaded together expire together. Add random jitter to every TTL.</li>
+  </ul>
+</div>
+
+<div class="card rule">
+  <div class="best">Refresh before expiry:</div>
+  <div class="pill">XFetch</div>
+  <div class="formula">now − Δ·β·ln(rand)<br>≥ expiry → refresh</div>
+  <div class="note">Δ = rebuild time, β = 1. Expensive keys start refreshing earlier, at random.</div>
+</div>
+
+<div class="foot"><span>geminislabs.com</span><span>Part 2 of 2 · Cache stampede</span></div>
+</body></html>
