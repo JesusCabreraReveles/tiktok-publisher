@@ -1,0 +1,14 @@
+{
+  "lang": "es",
+  "tag": "FOUNDERS · JUEVES",
+  "brand": "geminislabs.com",
+  "caption": "Cada vez más startups tienen un solo fundador, pero el dinero no las sigue igual. Lo que debes saber si vas solo.",
+  "hashtags": ["#tecnologia", "#emprendimiento", "#startups", "#techtok"],
+  "slides": [
+    {"screen": "¿Fundar solo? Ya no es raro", "say": "Fundar solo no es raro. Según Carta, más de un tercio de las empresas emergentes de la primera mitad de 2025 tuvo un solo fundador.", "photo": "person working laptop night"},
+    {"screen": "1. Antes era uno de cuatro", "say": "En 2019 era menos de una de cada cuatro. Con IA y herramientas baratas, hoy una sola persona construye mucho más.", "photo": "home office desk"},
+    {"screen": "2. Pero el dinero no llega igual", "say": "Pero el dinero no llega igual: en 2024 fueron el treinta por ciento de las nuevas y recibieron menos del quince por ciento del capital.", "photo": "coins stack table"},
+    {"screen": "3. El cuello de botella eres tú", "say": "El riesgo real no es el dinero, eres tú. Si te enfermas o te cansas, todo se detiene.", "photo": "tired man desk"},
+    {"screen": "Solo, pero no aislado", "say": "Si vas solo, rodéate de asesores y clientes que te reten. Fundar solo no es hacerlo todo solo. Sígueme para más.", "photo": "mentor conversation coffee"}
+  ]
+}
