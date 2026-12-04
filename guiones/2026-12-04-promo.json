@@ -1,0 +1,15 @@
+{
+  "lang": "es",
+  "tag": "GEMINIS LABS · VIERNES",
+  "brand": "geminislabs.com",
+  "caption": "Antes de proponer tecnología, hay que entender el problema. Así trabajamos en Geminis Labs. Búscalo en geminislabs.com",
+  "hashtags": ["#tecnologia", "#emprendimiento", "#ingenieria", "#iot", "#techtok"],
+  "slides": [
+    {"screen": "Tu proyecto falla antes de empezar", "say": "Muchos proyectos de tecnología no fallan en producción. Fallan en la primera junta, cuando alguien propone solución sin entender el problema."},
+    {"screen": "Primero, el diagnóstico", "say": "Por eso en Geminis Labs primero entendemos el problema: qué falla, cuánto cuesta y qué ya funciona."},
+    {"screen": "Luego, una ruta a producción", "say": "Después, arquitectura y una ruta clara para llegar a producción."},
+    {"screen": "Conectar lo que no se habla", "say": "A veces no necesitas otra app. Necesitas que tus dispositivos, sistemas y datos por fin se hablen."},
+    {"screen": "El que lo diseña, lo opera", "say": "Software, nube, IoT e inteligencia artificial, construidos y operados por el mismo equipo."},
+    {"screen": "geminislabs.com", "say": "El mismo equipo detrás de Nexus, Orion y Signum. Conócelo en geminislabs punto com. Sígueme para más."}
+  ]
+}
