@@ -1,0 +1,14 @@
+{
+  "lang": "es",
+  "tag": "TENDENCIAS · VIERNES",
+  "brand": "geminislabs.com",
+  "caption": "En re:Invent, AWS apostó por reglas, datos y contexto para los agentes. La ventaja ya no es el modelo.",
+  "hashtags": ["#ia", "#tecnologia", "#basesdedatos", "#techtok"],
+  "slides": [
+    {"screen": "El modelo ya no es la ventaja", "say": "En re:Invent, Amazon dejó claro algo: la ventaja ya no es el modelo de IA. Son tus datos y tus reglas.", "photo": "conference stage audience"},
+    {"screen": "1. Reglas fuera del modelo", "say": "Greenlight convierte reglas en lenguaje natural, como aprobar reembolsos mayores a doscientos dólares, en candados que el agente no puede saltarse.", "photo": "padlock keyboard security"},
+    {"screen": "2. DuckDB llega a Athena", "say": "Amazon lanzó Athena con DuckDB, en versión de prueba. Reporta hasta el doble de velocidad y hasta cincuenta por ciento menos costo en consultas grandes.", "photo": "data center servers"},
+    {"screen": "3. Contexto antes que modelo", "say": "AWS Context mapea cómo se conectan tus datos. En una prueba, 3M duplicó la precisión al acordar una sola definición de pedido de venta.", "photo": "warehouse logistics shelves"},
+    {"screen": "Define tus datos y tus reglas", "say": "Antes de cambiar de modelo, ordena tus datos y escribe tus reglas. Sígueme para más.", "photo": "team meeting whiteboard"}
+  ]
+}
