@@ -1,0 +1,14 @@
+{
+  "lang": "es",
+  "tag": "NEXUS · SÁBADO",
+  "brand": "geminislabs.com",
+  "caption": "Tu flotilla no necesita más puntos en el mapa, necesita respuestas. Así lo resolvimos con Nexus. Búscalo en geminislabs.com",
+  "hashtags": ["#flotillas", "#gps", "#logistica", "#tecnologia", "#techtok"],
+  "slides": [
+    {"screen": "Tu flotilla no necesita más puntos", "say": "Ver un punto moviéndose en el mapa no te dice por qué un camión gastó más gasolina hoy."},
+    {"screen": "Movimiento contra ralentí, cada día", "say": "Lo que sirve es separar combustible, distancia y tiempo entre movimiento y ralentí, día por día."},
+    {"screen": "Alertas y geocercas por unidad", "say": "Cada unidad necesita sus propias alertas y geocercas, no una sola regla para toda la flotilla."},
+    {"screen": "Un resumen diario que sí lees", "say": "Un resumen del día con tiempos, consumo y excepciones, y la repetición del recorrido cuando algo no cuadra."},
+    {"screen": "Nexus ya está en producción", "say": "Así construimos Nexus: tablero en tiempo real, reportes automáticos y conexión con tus sistemas. Conócelo en geminislabs punto com. Sígueme para más."}
+  ]
+}
