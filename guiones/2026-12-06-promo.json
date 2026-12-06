@@ -1,0 +1,14 @@
+{
+  "lang": "es",
+  "tag": "CLASH OF EGOS · DOMINGO",
+  "brand": "clashofegos.lol",
+  "caption": "Un juego satírico donde el ego ejecutivo se mide en dólares. El trono sigue vacío. clashofegos.lol",
+  "hashtags": ["#humor", "#emprendimiento", "#liderazgo", "#techtok"],
+  "slides": [
+    {"screen": "¿Cuánto vale tu ego?", "say": "En LinkedIn todos somos visionarios. Pero, ¿cuánto pagarías de verdad por ser el número uno?"},
+    {"screen": "Un trono por un dólar", "say": "Clash of Egos es un juego satírico: un ranking de ejecutivos y fundadores donde el trono se compra con dinero real."},
+    {"screen": "Cada oferta: un dólar más", "say": "Empiezas con un dólar. Quien quiera quitarte el lugar tiene que ofrecer al menos un dólar más. Y no hay reembolsos."},
+    {"screen": "Hoy el trono está vacío", "say": "Lo curioso: el trono de México sigue vacío. Todos presumen liderazgo, pero cuando cuesta un dólar, nadie se anima."},
+    {"screen": "¿Te atreves?", "say": "Ríete de ti mismo y juega en clash of egos punto lol. Sígueme para más."}
+  ]
+}
