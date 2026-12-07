@@ -1,0 +1,14 @@
+{
+  "lang": "es",
+  "tag": "LIDERAZGO · LUNES",
+  "brand": "geminislabs.com",
+  "caption": "Si todo pasa por ti, tu empresa va a la velocidad de tu agenda. Cómo decidir qué delegar.",
+  "hashtags": ["#tecnologia", "#liderazgo", "#emprendimiento", "#techtok"],
+  "slides": [
+    {"screen": "Decidir todo tú no es control", "say": "Si todas las decisiones pasan por ti, tu empresa avanza a la velocidad de tu agenda.", "photo": "busy executive desk"},
+    {"screen": "1. ¿Se puede deshacer?", "say": "Uno: antes de decidir, pregúntate si se puede deshacer. La mayoría de las decisiones sí, y esas no necesitan tu firma.", "photo": "two doors hallway"},
+    {"screen": "2. Delega las reversibles", "say": "Dos: las que se pueden revertir, delégalas con un límite claro de dinero, de tiempo o de riesgo.", "photo": "team meeting office"},
+    {"screen": "3. Tú cuidas las irreversibles", "say": "Tres: guarda tu tiempo para las que no tienen vuelta atrás. Contratar líderes, cerrar un producto, firmar contratos largos.", "photo": "signing contract table"},
+    {"screen": "Velocidad con límites claros", "say": "Tu equipo decide rápido cuando sabe dónde están los límites. Sígueme para más.", "photo": "team working together office"}
+  ]
+}
