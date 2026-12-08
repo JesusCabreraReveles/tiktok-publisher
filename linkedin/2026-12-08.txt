@@ -1,0 +1,24 @@
+MCP and A2A keep getting compared like rivals. They sit on different edges of the same system.
+
+MCP (Model Context Protocol) is agent ↔ tools and data. A host app opens one MCP client per server, and each server exposes tools the model can call, resources it can read and prompts it can reuse. In the current spec (2026-07-28), requests are stateless and self-contained.
+
+A2A (Agent2Agent) is agent ↔ agent, and the remote agent stays opaque: you never see its tools, memory or prompts.
+
+→ Discover: fetch its Agent Card (skills, endpoint, auth). v1.0 added signed cards.
+→ Delegate: send a message; the work becomes a Task with an ID.
+→ Track: submitted → working → input-required → completed, streamed over SSE or pushed to a webhook.
+→ Collect: results come back as artifacts.
+
+How they fit: your orchestrator hands "find a supplier" to another team's agent over A2A. Inside, that agent uses MCP to query its own inventory database.
+
+The pitfall: both speak JSON-RPC 2.0, so the difference isn't the wire, it's the contract. Wrap a whole agent as an MCP tool and you flatten a long, stateful, question-asking task into one function call. Put a deterministic API behind A2A and you pay for a conversation you didn't need.
+
+Rule of thumb: a function with a schema → MCP. A colleague you hand work to → A2A.
+
+Where are you drawing that line in your stack?
+
+#MCP #A2A #AIAgents #AIEngineering #SoftwareArchitecture
+—
+Geminislabs: https://geminislabs.com/
+Clash of Egos: https://clashofegos.lol/
+My book: https://www.amazon.com.mx/dp/B0HGCDRBLM

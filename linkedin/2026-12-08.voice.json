@@ -1,0 +1,8 @@
+{
+  "voice": "am_michael",
+  "segments": [
+    {"at": 0.4, "say": "Agents need tools and other agents. Which protocol is which?"},
+    {"at": 6.05, "say": "M C P reaches tools. A to A delegates to agents."},
+    {"at": 12.4, "say": "Functions get M C P. Colleagues get A to A."}
+  ]
+}
