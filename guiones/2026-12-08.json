@@ -1,0 +1,14 @@
+{
+  "lang": "es",
+  "tag": "TÉCNICO · MARTES",
+  "brand": "geminislabs.com",
+  "caption": "MCP vs A2A: qué resuelve cada protocolo y cuándo necesitas uno, el otro o los dos.",
+  "hashtags": ["#programacion", "#ia", "#agentesia", "#techtok"],
+  "slides": [
+    {"screen": "¿MCP o A2A? No compiten", "say": "MCP y A2A suenan parecido, pero resuelven problemas distintos. Te explico cómo funciona cada uno por dentro.", "photo": "computer network cables"},
+    {"screen": "1. MCP: agente con herramientas", "say": "Uno. MCP conecta un agente con herramientas y datos: un servidor publica funciones, archivos y plantillas que el modelo puede usar.", "photo": "toolbox workshop"},
+    {"screen": "2. A2A: agente con agente", "say": "Dos. A2A conecta agentes entre sí. Cada agente publica una tarjeta, un archivo que dice quién es y qué sabe hacer.", "photo": "team meeting office"},
+    {"screen": "3. A2A delega tareas completas", "say": "Tres. Un agente le pasa una tarea a otro. La tarea tiene estados, como en curso o terminada, y regresa resultados.", "photo": "relay race baton"},
+    {"screen": "Herramienta: MCP. Otro agente: A2A", "say": "Regla simple: si necesitas una herramienta, MCP. Si necesitas que otro agente haga el trabajo, A2A. Muchos sistemas usan los dos. Sígueme para más.", "photo": "server room"}
+  ]
+}
