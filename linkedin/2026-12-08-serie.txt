@@ -1,0 +1,16 @@
+Every load balancer makes the same decision thousands of times a second: which backend gets this request?
+
+Four answers you'll meet in nginx and Envoy:
+
+→ Round robin: the next server in the list, optionally weighted. nginx's default. Fair only when every request costs about the same.
+→ Least connections: send it to the server with the fewest open connections. Slow requests stay open longer, so a struggling server naturally gets less.
+→ Power of two choices: pick two servers at random, send to the less busy one. Envoy's least-request balancer does exactly this by default; nginx offers it as "random two least_conn".
+→ Consistent hashing: hash a key (user, session, cache key) onto a ring and take the next server clockwise. Add or remove one of N servers and only about 1/N of the keys move. Plain hash mod N would reshuffle almost all of them and cold-start every cache.
+
+The non-obvious part: least connections gets worse when you run many balancers. Each one only sees its own connections, so they can all spot the same idle server at the same moment and pile onto it. Sampling two at random breaks that herd and still gets you most of the benefit of checking every server.
+
+Part 1 of 2 — Thursday: what the balancer does when a backend starts failing.
+
+Which one sits in front of your services, and did you choose it or inherit the default?
+
+#LoadBalancing #DistributedSystems #Envoy #NGINX #SystemDesign

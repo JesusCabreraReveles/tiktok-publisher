@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="format" content="gif">
+<meta name="duration" content="3">
+<meta name="size" content="1080x1350">
+<title>Serie 2026-12-08: 4 Load Balancer Algorithms (1/2)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:#fbfaf7;font-family:Inter,sans-serif;color:#111827;position:relative;overflow:hidden}
+.tag{position:absolute;left:40px;top:30px;font-size:20px;font-weight:800;letter-spacing:3px;color:#ea580c}
+h1{position:absolute;left:0;right:0;top:62px;text-align:center;font-size:60px;font-weight:900;letter-spacing:-1.5px}
+h1 .hl{background:#2563eb;color:#fff;padding:0 14px;border-radius:6px}
+.chip{position:absolute;left:50%;transform:translateX(-50%);top:150px;display:flex;align-items:center;gap:10px;background:#1e3a8a;color:#fff;border-radius:30px;padding:5px 18px 5px 5px}
+.chip img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#dbeafe}
+.chip b{font-size:18px;display:block;line-height:1.1}
+.chip span{font-size:14px;color:#bfdbfe}
+.row{position:absolute;left:40px;width:1000px;height:252px;border:2px solid #e5e7eb;border-radius:16px;background:#fff}
+.left{position:absolute;left:0;top:0;bottom:0;width:230px;border-radius:14px 0 0 14px;padding:16px 18px}
+.num{font-size:30px;font-weight:900;color:rgba(17,24,39,.35)}
+.ico{position:absolute;right:16px;top:14px;width:64px;height:64px}
+.name{margin-top:52px;font-size:28px;font-weight:900;line-height:1.05}
+.desc{margin-top:8px;font-size:18px;line-height:1.25;color:#374151}
+.right{position:absolute;right:0;top:0;bottom:0;width:270px;border-left:2px dashed #e5e7eb;padding:16px 18px;background:#f6fbf7;border-radius:0 14px 14px 0}
+.best{font-size:20px;font-weight:800}
+.pill{display:inline-block;margin-top:8px;background:#111827;color:#fff;font-size:19px;font-weight:800;padding:5px 14px;border-radius:8px}
+.formula{margin-top:10px;font-family:"DejaVu Sans Mono",monospace;font-size:17px;border:2px solid #d1d5db;background:#fff;border-radius:8px;padding:6px 8px;text-align:center}
+.note{margin-top:9px;font-size:17px;line-height:1.25;color:#374151}
+svg.d{position:absolute;left:240px;top:0;width:480px;height:248px;overflow:visible}
+svg text{font-family:Inter,sans-serif}
+.lbl{font-size:18px;font-weight:700;fill:#111827}
+.sm{font-size:16px;font-weight:600;fill:#4b5563}
+.mono{font-family:"DejaVu Sans Mono",monospace;font-size:16px;fill:#111827}
+.box{fill:#fff;stroke:#111827;stroke-width:2.5}
+.flow{fill:none;stroke:#9ca3af;stroke-width:2.5;stroke-dasharray:7 7;animation:dash 3s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-42}}
+.dot{offset-rotate:0deg;animation:move 3s linear infinite}
+@keyframes move{0%{offset-distance:0%}100%{offset-distance:100%}}
+.blink{animation:blink 3s steps(1) infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.25}}
+.foot{position:absolute;left:40px;right:40px;bottom:26px;display:flex;justify-content:space-between;font-size:18px;color:#6b7280;font-weight:600}
+</style></head><body>
+<div class="tag">SERIES · LOAD BALANCING · 1/2</div>
+<h1>4 <span class="hl">Load Balancer</span> Algorithms</h1>
+<div class="chip"><img src="../avatar/panda_saluda.png" alt=""><div><b>Jesús Cabrera</b><span>geminislabs.com</span></div></div>
+
+<!-- 01 ROUND ROBIN -->
+<div class="row" style="top:215px">
+  <div class="left" style="background:#dff6f8">
+    <div class="num">01</div>
+    <svg class="ico" viewBox="0 0 64 64"><path d="M50 32a18 18 0 1 1-6-13.4" fill="none" stroke="#0e7490" stroke-width="4"/><path d="M38 12l9 6-8 7" fill="none" stroke="#0e7490" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="32" r="6" fill="#2563eb"/></svg>
+    <div class="name">Round<br>Robin</div>
+    <div class="desc">Each request goes to the next server in the list.</div>
+  </div>
+  <svg class="d" viewBox="0 0 480 248">
+    <rect x="20" y="96" width="112" height="56" rx="8" class="box"/><text class="lbl" x="37" y="130">balancer</text>
+    <path class="flow" d="M132 124 C 230 124, 240 45, 340 45"/>
+    <path class="flow" d="M132 124 H340"/>
+    <path class="flow" d="M132 124 C 230 124, 240 203, 340 203"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M132 124 C 230 124, 240 45, 340 45')"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M132 124 H340');animation-delay:-1s"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M132 124 C 230 124, 240 203, 340 203');animation-delay:-2s"/>
+    <rect x="340" y="20" width="122" height="50" rx="8" class="box"/><text class="lbl" x="361" y="52">server A</text>
+    <rect x="340" y="99" width="122" height="50" rx="8" class="box"/><text class="lbl" x="361" y="131">server B</text>
+    <rect x="340" y="178" width="122" height="50" rx="8" class="box"/><text class="lbl" x="361" y="210">server C</text>
+    <text class="mono" x="14" y="190">A → B → C → A</text>
+    <text class="sm" x="14" y="216">no state needed</text>
+  </svg>
+  <div class="right"><div class="best">Best for:</div><div class="pill">Uniform requests</div><div class="formula">i = (i + 1) mod N</div><div class="note">nginx's default. Ignores how busy each server already is.</div></div>
+</div>
+
+<!-- 02 LEAST CONNECTIONS -->
+<div class="row" style="top:483px">
+  <div class="left" style="background:#fde7ea">
+    <div class="num">02</div>
+    <svg class="ico" viewBox="0 0 64 64"><rect x="8" y="34" width="12" height="22" rx="2" fill="#fff" stroke="#be123c" stroke-width="3"/><rect x="26" y="46" width="12" height="10" rx="2" fill="#fecdd3" stroke="#be123c" stroke-width="3"/><rect x="44" y="18" width="12" height="38" rx="2" fill="#fff" stroke="#be123c" stroke-width="3"/><path d="M32 8v28" stroke="#16a34a" stroke-width="4"/><path d="M24 28l8 9 8-9" fill="none" stroke="#16a34a" stroke-width="4"/></svg>
+    <div class="name">Least<br>Connections</div>
+    <div class="desc">Pick the server with the fewest open connections.</div>
+  </div>
+  <svg class="d" viewBox="0 0 480 248">
+    <rect x="20" y="96" width="112" height="56" rx="8" class="box"/><text class="lbl" x="37" y="130">balancer</text>
+    <path class="flow" d="M132 124 H340"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M132 124 H340')"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M132 124 H340');animation-delay:-1s"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M132 124 H340');animation-delay:-2s"/>
+    <rect x="340" y="20" width="122" height="50" rx="8" class="box"/><text class="lbl" x="356" y="52">A</text><text class="mono" x="400" y="51">12</text>
+    <rect x="340" y="99" width="122" height="50" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/><text class="lbl" x="356" y="131">B</text><text class="mono" x="405" y="130">3</text>
+    <rect x="340" y="178" width="122" height="50" rx="8" class="box"/><text class="lbl" x="356" y="210">C</text><text class="mono" x="405" y="209">9</text>
+    <text class="sm" x="160" y="40">open connections →</text>
+    <text class="mono" x="14" y="190">fewest → B</text>
+    <text class="sm" x="14" y="216">tracks a live count</text>
+  </svg>
+  <div class="right"><div class="best">Best for:</div><div class="pill">Uneven requests</div><div class="formula">min(active_conns)</div><div class="note">Slow requests pile up as open connections, so that server gets less.</div></div>
+</div>
+
+<!-- 03 POWER OF TWO CHOICES -->
+<div class="row" style="top:751px">
+  <div class="left" style="background:#ece7fa">
+    <div class="num">03</div>
+    <svg class="ico" viewBox="0 0 64 64"><rect x="6" y="20" width="26" height="26" rx="5" fill="#fff" stroke="#6d28d9" stroke-width="3"/><circle cx="14" cy="28" r="3" fill="#6d28d9"/><circle cx="24" cy="38" r="3" fill="#6d28d9"/><rect x="32" y="14" width="26" height="26" rx="5" fill="#c4b5fd" stroke="#6d28d9" stroke-width="3"/><circle cx="45" cy="27" r="3" fill="#6d28d9"/></svg>
+    <div class="name">Power of<br>Two Choices</div>
+    <div class="desc">Sample two servers at random. Take the less busy.</div>
+  </div>
+  <svg class="d" viewBox="0 0 480 248">
+    <rect x="20" y="96" width="112" height="56" rx="8" class="box"/><text class="lbl" x="37" y="130">balancer</text>
+    <path class="flow" d="M132 124 C 230 124, 250 90, 340 90"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M132 124 C 230 124, 250 90, 340 90')"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M132 124 C 230 124, 250 90, 340 90');animation-delay:-1.5s"/>
+    <path class="flow" d="M132 136 C 230 136, 250 146, 340 146" style="stroke:#fcd34d"/>
+    <circle r="6" fill="#f59e0b" class="dot" style="offset-path:path('M132 136 C 230 136, 250 146, 340 146');animation-delay:-.75s"/>
+    <rect x="340" y="14" width="122" height="40" rx="8" class="box" style="stroke:#9ca3af"/><text class="sm" x="356" y="40">A</text><text class="mono" x="420" y="40">7</text>
+    <rect x="340" y="70" width="122" height="40" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/><text class="lbl" x="356" y="96">B</text><text class="mono" x="420" y="96">2</text>
+    <rect x="340" y="126" width="122" height="40" rx="8" fill="#fff7ed" stroke="#f59e0b" stroke-width="3"/><text class="lbl" x="356" y="152">C</text><text class="mono" x="420" y="152">5</text>
+    <rect x="340" y="182" width="122" height="40" rx="8" class="box" style="stroke:#9ca3af"/><text class="sm" x="356" y="208">D</text><text class="mono" x="420" y="208">9</text>
+    <text class="mono" x="14" y="190" fill="#b45309">sample: B, C</text>
+    <text class="sm" x="14" y="216">2 &lt; 5 → send to B</text>
+  </svg>
+  <div class="right"><div class="best">Best for:</div><div class="pill">Many balancers</div><div class="formula">best of 2 at random</div><div class="note">Envoy's least-request default. Random picks avoid herding.</div></div>
+</div>
+
+<!-- 04 CONSISTENT HASHING -->
+<div class="row" style="top:1019px">
+  <div class="left" style="background:#e3f5e8">
+    <div class="num">04</div>
+    <svg class="ico" viewBox="0 0 64 64"><circle cx="32" cy="32" r="20" fill="none" stroke="#15803d" stroke-width="4"/><circle cx="32" cy="12" r="6" fill="#fff" stroke="#15803d" stroke-width="3"/><circle cx="52" cy="32" r="6" fill="#fff" stroke="#15803d" stroke-width="3"/><circle cx="18" cy="46" r="6" fill="#fff" stroke="#15803d" stroke-width="3"/><circle cx="46" cy="18" r="4" fill="#2563eb"/></svg>
+    <div class="name">Consistent<br>Hashing</div>
+    <div class="desc">Hash a key onto a ring. Next server clockwise wins.</div>
+  </div>
+  <svg class="d" viewBox="0 0 480 248">
+    <circle cx="170" cy="124" r="90" class="flow" style="stroke:#6b7280"/>
+    <path class="flow" d="M300 54 L233.6 60.4 A90 90 0 0 1 254.6 93.2"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M300 54 L233.6 60.4 A90 90 0 0 1 254.6 93.2')"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M300 54 L233.6 60.4 A90 90 0 0 1 254.6 93.2');animation-delay:-1.5s"/>
+    <circle cx="170" cy="34" r="22" class="box"/><text class="lbl" x="164" y="40">A</text>
+    <circle cx="260" cy="124" r="22" fill="#dcfce7" stroke="#16a34a" stroke-width="3"/><text class="lbl" x="254" y="130">B</text>
+    <circle cx="106" cy="188" r="22" class="box"/><text class="lbl" x="100" y="194">C</text>
+    <text class="mono" x="300" y="40">hash(user:42)</text>
+    <text class="sm" x="300" y="130">→ next node: B</text>
+    <text class="sm" x="300" y="180">add a node:</text>
+    <text class="sm" x="300" y="204">~1/N of keys move</text>
+  </svg>
+  <div class="right"><div class="best">Best for:</div><div class="pill">Caches, sessions</div><div class="formula">moved keys ≈ 1/N</div><div class="note">Same key, same server. Plain hash mod N would remap almost all.</div></div>
+</div>
+
+<div class="foot"><span>geminislabs.com</span><span>Part 2 on Thursday: when a backend fails</span></div>
+</body></html>
