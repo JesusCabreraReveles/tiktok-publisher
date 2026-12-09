@@ -1,0 +1,22 @@
+A nationwide ground stop, and the trigger wasn't a crash. It was too many messages.
+
+On November 13, the FAA lost communications and radar feeds at 17 of its 22 regional air traffic control centers. Contractor L3Harris now says an incompatibility between two types of network equipment, compounded after a circuit was converted from copper to fiber, "triggered a 'flooding' of messages that overwhelmed the network." HPE disputes that its device was at fault and says it ran as configured. I won't pick a side on whose box it was.
+
+The lesson doesn't depend on that answer. If one component can push unlimited traffic into a shared network, any defect anywhere becomes everyone's outage.
+
+What I want on any shared bus, physical or software:
+→ Per-source rate limits at the edge: storm control on switches, quotas on producers.
+→ Excess dropped where it enters, not absorbed by every consumer.
+→ Smaller broadcast domains, so a flood has walls.
+→ Alerts on message rate, not just on uptime.
+
+Stop the flood where it starts, not where it lands.
+
+Where in your stack can one producer still flood everyone?
+
+#SoftwareArchitecture #Resilience #SRE #Networking #DistributedSystems
+
+—
+Geminislabs: https://geminislabs.com/
+Clash of Egos: https://clashofegos.lol/
+My book: https://www.amazon.com.mx/dp/B0HGCDRBLM

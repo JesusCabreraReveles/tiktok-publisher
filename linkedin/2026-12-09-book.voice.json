@@ -1,0 +1,17 @@
+{
+  "voice": "am_michael",
+  "segments": [
+    {
+      "at": 0.5,
+      "say": "IoT pipelines break between the device and the dashboard."
+    },
+    {
+      "at": 5.4,
+      "say": "My book: ingestion, processing, storage, APIs, and operations."
+    },
+    {
+      "at": 9.9,
+      "say": "It's on Amazon. Search Jesús Cabrera Reveles."
+    }
+  ]
+}

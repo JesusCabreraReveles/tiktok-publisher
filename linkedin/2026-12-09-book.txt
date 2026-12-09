@@ -1,0 +1,22 @@
+Most IoT projects don't fail at the sensor. They fail somewhere between the device and the dashboard, in the parts nobody drew on the first diagram.
+
+I wrote "Designing an IoT Pipeline from Scratch: A Field Playbook for Ingestion, Processing, Storage, APIs, and Operations" for engineers who have to build that whole path, not just one box of it.
+
+The subtitle is the map:
+→ Ingestion, to get device data in
+→ Processing, to turn raw readings into something useful
+→ Storage and APIs, so the data can be kept and served
+→ Operations, because the pipeline has to keep running after launch
+
+It's a field playbook written by a practitioner, for production systems rather than slides.
+
+https://www.amazon.com.mx/dp/B0HGCDRBLM
+
+Which stage of your IoT pipeline gave you the most trouble the first time?
+
+#IoT #DataEngineering #SoftwareArchitecture #Telemetry #SoftwareEngineering
+
+—
+Geminislabs: https://geminislabs.com/
+Clash of Egos: https://clashofegos.lol/
+My book: https://www.amazon.com.mx/dp/B0HGCDRBLM

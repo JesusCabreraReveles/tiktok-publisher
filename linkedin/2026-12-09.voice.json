@@ -1,0 +1,17 @@
+{
+  "voice": "am_michael",
+  "segments": [
+    {
+      "at": 0.4,
+      "say": "One bad device floods a shared network. Every center goes down."
+    },
+    {
+      "at": 6.45,
+      "say": "The fix: rate limit each port. Drop the excess."
+    },
+    {
+      "at": 11.2,
+      "say": "Stop the flood where it starts."
+    }
+  ]
+}
