@@ -1,0 +1,15 @@
+{
+  "lang": "es",
+  "tag": "ARQUITECTURA · MIÉRCOLES",
+  "brand": "geminislabs.com",
+  "caption": "Tu redundancia no sirve si tus servicios dependen unos de otros en círculo. Tres prácticas para romper el ciclo.",
+  "hashtags": ["#tecnologia", "#programacion", "#arquitecturadesoftware", "#techtok"],
+  "slides": [
+    {"screen": "Tu sistema no puede levantarse solo", "say": "Tienes respaldo para todo, pero cuando algo falla, tu sistema no logra recuperarse. Revisa tus dependencias circulares.", "photo": "server room"},
+    {"screen": "Mito: con redundancia estoy a salvo", "say": "Mito: la redundancia te protege. En marzo, Discord tuvo una caída de voz porque un ciclo oculto impidió que se recuperara solo.", "photo": "data center corridor"},
+    {"screen": "1. Dibuja tus dependencias", "say": "Haz un mapa de quién llama a quién. Si un servicio depende, aunque sea indirecto, de quien lo recupera, tienes un ciclo.", "photo": "engineer whiteboard diagram"},
+    {"screen": "2. Lo que recupera, no depende", "say": "Los sistemas que arrancan y reparan todo deben funcionar solos, sin esperar al resto.", "photo": "emergency generator"},
+    {"screen": "3. Prueba arrancar desde cero", "say": "Apaga todo en un ambiente de pruebas y enciéndelo. Si no levanta, encontraste el ciclo antes que tus usuarios.", "photo": "power switch panel"},
+    {"screen": "Redundancia no es independencia", "say": "Dos copias de algo que depende de lo mismo caen juntas. Sígueme para más.", "photo": "domino pieces falling"}
+  ]
+}

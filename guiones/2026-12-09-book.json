@@ -1,0 +1,15 @@
+{
+  "lang": "es",
+  "tag": "LIBRO · MIÉRCOLES",
+  "brand": "geminislabs.com",
+  "cover": "portadas/B0HGCDRBLM.jpg",
+  "caption": "Mi libro Designing an IoT Pipeline from Scratch está en Amazon (en inglés). Búscalo como \"Jesús Cabrera Reveles\".",
+  "hashtags": ["#booktok", "#libros", "#programacion", "#techtok"],
+  "slides": [
+    {"screen": "¿Por dónde empiezas?", "say": "Tienes miles de sensores mandando datos y te piden una plataforma que funcione. ¿Por dónde empiezas?"},
+    {"screen": "Escribí un libro sobre esto", "say": "Escribí un libro sobre cómo diseñar desde cero una plataforma de datos para internet de las cosas. Está en inglés."},
+    {"screen": "De punta a punta", "say": "Recorre todo el camino: recibir los datos, procesarlos, guardarlos, exponerlos con interfaces y operarlo en producción."},
+    {"screen": "Para quien construye plataformas", "say": "Es para ingenieros y arquitectos que van a construir o rediseñar una plataforma de telemetría."},
+    {"screen": "Está en Amazon", "say": "Está en Amazon, en inglés. Búscalo con mi nombre completo: Jesús Cabrera Reveles. Sígueme para más."}
+  ]
+}
