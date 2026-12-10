@@ -1,0 +1,14 @@
+{
+  "lang": "es",
+  "tag": "FOUNDERS · JUEVES",
+  "brand": "geminislabs.com",
+  "caption": "Tu primera contratación define tu empresa. Tres errores que casi todos los fundadores cometemos al hacerla.",
+  "hashtags": ["#tecnologia", "#emprendimiento", "#startups", "#techtok"],
+  "slides": [
+    {"screen": "Tu primera contratación lo cambia todo", "say": "Tu primera contratación define la cultura de tu empresa más que cualquier documento de valores. Y casi todos la hacemos mal.", "photo": "job interview office"},
+    {"screen": "1. Contratas por urgencia", "say": "Primero: contratas por urgencia. Estás saturado y eliges al primero disponible, no al mejor.", "photo": "busy desk paperwork"},
+    {"screen": "2. Buscas una copia de ti", "say": "Segundo: buscas a alguien igual a ti. Pero necesitas a quien cubra lo que tú no sabes hacer.", "photo": "two people working together"},
+    {"screen": "3. No defines qué es éxito", "say": "Tercero: no defines qué es un buen trabajo a los noventa días. Sin esa meta, nadie sabe si va bien.", "photo": "calendar planning notebook"},
+    {"screen": "Contrata lento, con meta clara", "say": "Contrata con calma, con una prueba real y una meta clara. Sígueme para más.", "photo": "handshake office"}
+  ]
+}
