@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="format" content="gif">
+<meta name="duration" content="3">
+<meta name="size" content="1080x1350">
+<title>Serie 2026-12-10: When a Backend Fails (2/2)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:#fbfaf7;font-family:Inter,sans-serif;color:#111827;position:relative;overflow:hidden}
+.tag{position:absolute;left:40px;top:30px;font-size:20px;font-weight:800;letter-spacing:3px;color:#ea580c}
+h1{position:absolute;left:0;right:0;top:62px;text-align:center;font-size:60px;font-weight:900;letter-spacing:-1.5px}
+h1 .hl{background:#2563eb;color:#fff;padding:0 14px;border-radius:6px}
+.chip{position:absolute;left:50%;transform:translateX(-50%);top:150px;display:flex;align-items:center;gap:10px;background:#1e3a8a;color:#fff;border-radius:30px;padding:5px 18px 5px 5px}
+.chip img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#dbeafe}
+.chip b{font-size:18px;display:block;line-height:1.1}
+.chip span{font-size:14px;color:#bfdbfe}
+.panel{position:absolute;left:40px;top:215px;width:1000px;height:700px;border:2px solid #e5e7eb;border-radius:16px;background:#fff}
+svg.d{position:absolute;left:0;top:0;width:996px;height:696px}
+svg text{font-family:Inter,sans-serif}
+.lbl{font-size:18px;font-weight:700;fill:#111827}
+.sm{font-size:17px;font-weight:600;fill:#4b5563}
+.mono{font-family:"DejaVu Sans Mono",monospace;font-size:16px;fill:#111827}
+.box{fill:#fff;stroke:#111827;stroke-width:2.5}
+.badge{fill:#111827}
+.bn{font-size:17px;font-weight:800;fill:#fff;text-anchor:middle}
+.flow{fill:none;stroke:#9ca3af;stroke-width:2.5;stroke-dasharray:7 7;animation:dash 3s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-42}}
+.dot{offset-rotate:0deg;animation:move 3s linear infinite}
+@keyframes move{0%{offset-distance:0%}100%{offset-distance:100%}}
+.blink{animation:blink 3s steps(1) infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.25}}
+.card{position:absolute;top:935px;height:295px;border:2px solid #e5e7eb;border-radius:16px;background:#fff;padding:18px 22px}
+.watch{left:40px;width:600px}
+.watch h3{font-size:22px;font-weight:800}
+.watch ul{list-style:none;margin-top:10px}
+.watch li{position:relative;padding-left:26px;margin-top:16px;font-size:19px;line-height:1.3;color:#374151}
+.watch li:before{content:"";position:absolute;left:2px;top:7px;width:12px;height:12px;border-radius:50%;background:#dc2626}
+.rule{left:660px;width:380px;background:#f6fbf7}
+.best{font-size:20px;font-weight:800}
+.pill{display:inline-block;margin-top:8px;background:#111827;color:#fff;font-size:19px;font-weight:800;padding:5px 14px;border-radius:8px}
+.formula{margin-top:10px;font-family:"DejaVu Sans Mono",monospace;font-size:17px;border:2px solid #d1d5db;background:#fff;border-radius:8px;padding:8px 8px;text-align:center;line-height:1.45}
+.note{margin-top:10px;font-size:17px;line-height:1.25;color:#374151}
+.foot{position:absolute;left:40px;right:40px;bottom:26px;display:flex;justify-content:space-between;font-size:18px;color:#6b7280;font-weight:600}
+</style>
+</head><body>
+<div class="tag">SERIES · LOAD BALANCING · 2/2</div>
+<h1>When a <span class="hl">Backend</span> Fails</h1>
+<div class="chip"><img src="../avatar/panda_saluda.png" alt=""><div><b>Jesús Cabrera</b><span>geminislabs.com</span></div></div>
+
+<div class="panel">
+  <svg class="d" viewBox="0 0 996 696">
+    <!-- ===== A: REQUEST PATH ===== -->
+    <text class="lbl" x="24" y="34" fill="#b91c1c" style="letter-spacing:2px">THE REQUEST PATH</text>
+    <text class="sm" x="246" y="34">· failover per request</text>
+
+    <rect x="24" y="150" width="120" height="56" rx="8" class="box"/><text class="lbl" x="54" y="184">client</text>
+    <path class="flow" d="M144 178 H230"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M144 178 H230')"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M144 178 H230');animation-delay:-1.5s"/>
+
+    <rect x="230" y="110" width="210" height="136" rx="8" class="box"/>
+    <text class="lbl" x="250" y="142">load balancer</text>
+    <text class="sm" x="250" y="182">retry budget:</text>
+    <text class="mono" x="250" y="210" fill="#b45309">≤ 20% of active</text>
+
+    <!-- to A -->
+    <path class="flow" d="M440 140 H560 V68 H740"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M440 140 H560 V68 H740')"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M440 140 H560 V68 H740');animation-delay:-1.5s"/>
+    <!-- to B (failing) -->
+    <path class="flow" d="M440 178 H740"/>
+    <circle r="7" fill="#dc2626" class="dot" style="offset-path:path('M440 178 H740');animation-delay:-.5s"/>
+    <circle r="7" fill="#dc2626" class="dot" style="offset-path:path('M440 178 H740');animation-delay:-2s"/>
+    <!-- retry to C -->
+    <path class="flow" d="M440 216 H560 V288 H740"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M440 216 H560 V288 H740');animation-delay:-1s"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M440 216 H560 V288 H740');animation-delay:-2.5s"/>
+
+    <rect x="740" y="40" width="220" height="56" rx="8" class="box"/><text class="lbl" x="762" y="74">host A</text><text class="mono" x="890" y="73" fill="#15803d">200</text>
+    <rect x="740" y="150" width="220" height="56" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/><text class="lbl" x="762" y="184">host B</text><text class="mono blink" x="890" y="183" fill="#b91c1c">503</text>
+    <rect x="740" y="260" width="220" height="56" rx="8" class="box"/><text class="lbl" x="762" y="294">host C</text><text class="mono" x="890" y="293" fill="#15803d">200</text>
+
+    <circle cx="600" cy="146" r="16" class="badge"/><text class="bn" x="600" y="152">1</text>
+    <text class="sm" x="624" y="152" fill="#b91c1c">503s</text>
+    <circle cx="600" cy="226" r="16" class="badge"/><text class="bn" x="600" y="232">2</text>
+    <text class="sm" x="624" y="232">retry on C</text>
+
+    <rect x="24" y="272" width="510" height="56" rx="8" fill="#fff7ed" stroke="#f59e0b" stroke-width="2.5"/>
+    <circle cx="52" cy="300" r="16" class="badge"/><text class="bn" x="52" y="306">6</text>
+    <text class="lbl" x="80" y="306">healthy &lt; 50% → panic: route to all</text>
+
+    <line x1="20" y1="352" x2="976" y2="352" stroke="#e5e7eb" stroke-width="2" stroke-dasharray="8 8"/>
+
+    <!-- ===== B: HOST LIFECYCLE ===== -->
+    <text class="lbl" x="24" y="392" fill="#15803d" style="letter-spacing:2px">HOST B'S LIFECYCLE</text>
+    <text class="sm" x="262" y="392">· passive + active checks</text>
+
+    <rect x="24" y="430" width="200" height="80" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2.5"/>
+    <text class="lbl" x="44" y="464">in rotation</text><text class="sm" x="44" y="490">gets traffic</text>
+
+    <path class="flow" d="M224 470 H390"/>
+    <circle r="7" fill="#dc2626" class="dot" style="offset-path:path('M224 470 H390')"/>
+    <circle r="7" fill="#dc2626" class="dot" style="offset-path:path('M224 470 H390');animation-delay:-1.5s"/>
+    <circle cx="250" cy="438" r="16" class="badge"/><text class="bn" x="250" y="444">3</text>
+    <text class="mono" x="274" y="444">5 × 5xx</text>
+
+    <rect x="390" y="430" width="230" height="80" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+    <text class="lbl" x="410" y="464">ejected</text><text class="mono" x="410" y="492">30 s × n, ≤ 300 s</text>
+
+    <path class="flow" d="M620 470 H760"/>
+    <circle r="7" fill="#f59e0b" class="dot" style="offset-path:path('M620 470 H760')"/>
+    <circle r="7" fill="#f59e0b" class="dot" style="offset-path:path('M620 470 H760');animation-delay:-1.5s"/>
+    <circle cx="644" cy="438" r="16" class="badge"/><text class="bn" x="644" y="444">4</text>
+    <text class="sm" x="668" y="444">wait</text>
+
+    <rect x="760" y="430" width="210" height="80" rx="8" fill="#fff7ed" stroke="#f59e0b" stroke-width="2.5"/>
+    <text class="lbl" x="780" y="464">health check</text><text class="mono" x="780" y="492">GET /healthz</text>
+
+    <path class="flow" d="M865 510 V590 H124 V510"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M865 510 V590 H124 V510')"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M865 510 V590 H124 V510');animation-delay:-1s"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M865 510 V590 H124 V510');animation-delay:-2s"/>
+    <circle cx="400" cy="630" r="16" class="badge"/><text class="bn" x="400" y="636">5</text>
+    <text class="sm" x="424" y="636">check passes → back in rotation</text>
+    <text class="sm" x="24" y="672">nginx default: 1 failure in 10 s → out for 10 s</text>
+  </svg>
+</div>
+
+<div class="card watch">
+  <h3>Watch out for:</h3>
+  <ul>
+    <li>Retries with no budget turn one slow host into a retry storm on all the others.</li>
+    <li>A /healthz that skips the database says "healthy" while real requests fail.</li>
+    <li>Ejecting too much: max_ejection_percent (default 10%) keeps capacity in the pool.</li>
+  </ul>
+</div>
+
+<div class="card rule">
+  <div class="best">Panic threshold:</div>
+  <div class="pill">Envoy default</div>
+  <div class="formula">healthy &lt; 50%<br>→ route to all hosts</div>
+  <div class="note">Looks like a bug. It stops the survivors from taking all the traffic and failing too.</div>
+</div>
+
+<div class="foot"><span>geminislabs.com</span><span>Part 2 of 2 · Failover &amp; health checks</span></div>
+</body></html>

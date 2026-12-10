@@ -1,0 +1,16 @@
+A backend starts returning 503s. Here is what a well-configured load balancer does next, in order.
+
+→ 1. The request fails, so the balancer retries it on another host (nginx: proxy_next_upstream; Envoy: a route retry policy).
+→ 2. Retries are capped. Envoy's retry budget allows active retries up to 20% of active requests by default, so a sick host can't double the load on everyone else.
+→ 3. Passive detection: Envoy ejects a host after 5 consecutive 5xx. nginx is stricter by default: 1 failed attempt within 10 s marks the server unavailable for 10 s.
+→ 4. Ejection backs off: 30 s × the number of times that host was ejected, capped at 300 s. max_ejection_percent (default 10%) limits how much of the cluster can be out at once.
+→ 5. Active health checks keep probing and put the host back once it passes.
+→ 6. Panic mode: if fewer than 50% of hosts look healthy, Envoy ignores health status and spreads traffic across all of them.
+
+Step 6 looks like a bug, and it has its own entry in Envoy's FAQ. But when half the fleet fails at once, the cause is usually a bad check or a shared dependency. Pushing 100% of the traffic onto the other half just takes them down too.
+
+Part 2 of 2 — if you missed Tuesday, it covered 4 load balancing algorithms: round robin, least connections, power of two choices and consistent hashing.
+
+Have you seen panic mode fire in production, and was it the right call?
+
+#LoadBalancing #Envoy #NGINX #SiteReliability #DistributedSystems
