@@ -1,0 +1,14 @@
+{
+  "lang": "es",
+  "tag": "TENDENCIAS · VIERNES",
+  "brand": "geminislabs.com",
+  "caption": "Microsoft corrigió 1,329 fallas este mes y una crítica se halló con IA. Parchar rápido ya es trabajo diario.",
+  "hashtags": ["#tecnologia", "#ciberseguridad", "#ia", "#techtok"],
+  "slides": [
+    {"screen": "La IA ya encuentra fallas en masa", "say": "Microsoft acaba de corregir mil trescientas veintinueve fallas de seguridad en un solo mes. Y la IA tiene mucho que ver.", "photo": "server room"},
+    {"screen": "1. Récord de parches del año", "say": "En el año ya suman más de seis mil, más de cinco veces que en dos mil veinticinco. Dos ya se usaban en ataques.", "photo": "security padlock computer"},
+    {"screen": "2. Una falla crítica hallada con IA", "say": "Un equipo de seguridad usó modelos de OpenAI y encontró una falla crítica en servidores web de Windows. Bastaba una sola petición, sin contraseña.", "photo": "computer code screen"},
+    {"screen": "3. Del reporte al parche: seis días", "say": "La reportaron el dos de diciembre y Microsoft la corrigió el ocho. Aun así, ya hay ataques contra servidores sin actualizar.", "photo": "network cables data center"},
+    {"screen": "Parchar ya es trabajo diario", "say": "Si la IA encuentra fallas más rápido, tú tienes que corregirlas más rápido. Automatiza tus actualizaciones. Sígueme para más.", "photo": "technician server rack"}
+  ]
+}
