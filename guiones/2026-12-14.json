@@ -1,0 +1,14 @@
+{
+  "lang": "es",
+  "tag": "LIDERAZGO · LUNES",
+  "brand": "geminislabs.com",
+  "caption": "Menos de la mitad de los CEOs cree que su empresa puede ejecutar su estrategia. Tres ajustes antes de tu plan 2027.",
+  "hashtags": ["#tecnologia", "#liderazgo", "#estrategia", "#techtok"],
+  "slides": [
+    {"screen": "Tu plan 2027 no es el problema", "say": "La consultora Bain encuestó a cien CEOs este año. Menos de la mitad cree que su empresa es lo bastante ágil para ejecutar su estrategia.", "photo": "business strategy meeting"},
+    {"screen": "1. Pocas apuestas grandes", "say": "Uno: reduce tu plan a tres o cuatro movimientos grandes. Si todo es prioridad, nada avanza.", "photo": "chess board game"},
+    {"screen": "2. Operar y construir, por separado", "say": "Dos: lo que opera hoy y lo nuevo necesitan metas y ritmos distintos. Solo el cincuenta y dos por ciento dice tenerlo resuelto.", "photo": "construction site crane"},
+    {"screen": "3. Tu calendario dice la verdad", "say": "Tres: revisa tu agenda. Si las juntas de rutina se comen tu semana, tu estrategia se queda en papel.", "photo": "calendar planner desk"},
+    {"screen": "La ejecución se diseña", "say": "La ejecución no es un eslogan, es un sistema. Diséñalo antes de enero. Sígueme para más.", "photo": "team planning whiteboard"}
+  ]
+}
