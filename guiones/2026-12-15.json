@@ -1,0 +1,15 @@
+{
+  "lang": "es",
+  "tag": "TÉCNICO · MARTES",
+  "brand": "geminislabs.com",
+  "caption": "Lauren Tan explica cómo usar agentes de IA a escala sin llenar tu código de basura: reglas automáticas, no instrucciones.",
+  "hashtags": ["#programacion", "#ia", "#desarrollodesoftware", "#techtok"],
+  "slides": [
+    {"screen": "Todo código es basura, excepto el mío", "say": "Lauren Tan, del equipo de Grok, envió tres mil cambios en un mes con agentes. Su tesis: el problema es el entorno.", "photo": "computer code screen"},
+    {"screen": "1. Las instrucciones no bastan", "say": "Uno. Las reglas escritas en texto se ignoran: el agente repite el error.", "photo": "messy paper notes desk"},
+    {"screen": "2. Errores convertidos en reglas automáticas", "say": "Dos. Cada corrección repetida se vuelve una regla de lint: una revisión automática con un mensaje que explica cómo arreglarlo.", "photo": "factory assembly line"},
+    {"screen": "3. Prohíbe lo que requiere matices", "say": "Tres. Si algo necesita mucho criterio para usarse bien, lo prohíben en el producto. Adiós a esa clase de errores.", "photo": "locked gate fence"},
+    {"screen": "4. Verifica antes de revisar", "say": "Cuatro. Pruebas y verificación automática primero. La revisión humana es la última barrera, no la primera.", "photo": "laboratory testing"},
+    {"screen": "Primero el entorno, luego automatiza", "say": "Si tu flujo produce basura, automatizarlo produce más basura. Primero el entorno. Sígueme para más.", "photo": "server room"}
+  ]
+}
