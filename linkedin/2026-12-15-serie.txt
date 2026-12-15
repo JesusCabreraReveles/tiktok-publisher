@@ -1,0 +1,19 @@
+Most OAuth bugs I've reviewed weren't crypto bugs. The team picked the wrong flow for the client in front of them.
+
+OAuth 2.0 has several grant types. Four are worth knowing today:
+
+→ Authorization Code + PKCE: the user signs in through the browser, and the app trades a one-time code plus a secret verifier for tokens. For web, mobile and single-page apps.
+
+→ Client Credentials: a service authenticates as itself, no user involved. For service-to-service calls and background jobs. There's no refresh token: when the access token expires, ask for a new one.
+
+→ Device Code: the TV or CLI shows a short code, you approve on your phone, and the device polls the token endpoint. For anything without a browser or a decent keyboard.
+
+→ Refresh Token: trade a long-lived token for a fresh short-lived access token without a new login. For long sessions.
+
+The non-obvious part: two flows still common in old tutorials are off the table. The OAuth 2.0 Security Best Current Practice (RFC 9700, January 2025) says the password grant MUST NOT be used and clients SHOULD NOT use the implicit flow. And for public clients, refresh tokens must be rotated on every use or bound to a key, so a stolen one gets caught.
+
+Part 1 of 2 — Thursday: the Authorization Code + PKCE flow step by step, and where it breaks in production.
+
+Which grant types does your system actually use, and is one of them there only because an old tutorial said so?
+
+#OAuth #APISecurity #Authentication #IdentityManagement

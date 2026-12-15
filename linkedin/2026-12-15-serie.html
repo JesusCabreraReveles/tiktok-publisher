@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="format" content="gif">
+<meta name="duration" content="3">
+<meta name="size" content="1080x1350">
+<title>Serie semanal 2026-12-15: 4 OAuth 2.0 Flows (parte 1/2)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:#fbfaf7;font-family:Inter,sans-serif;color:#111827;position:relative;overflow:hidden}
+.tag{position:absolute;left:40px;top:30px;font-size:20px;font-weight:800;letter-spacing:3px;color:#ea580c}
+h1{position:absolute;left:0;right:0;top:62px;text-align:center;font-size:60px;font-weight:900;letter-spacing:-1.5px}
+h1 .hl{background:#2563eb;color:#fff;padding:0 14px;border-radius:6px}
+.chip{position:absolute;left:50%;transform:translateX(-50%);top:150px;display:flex;align-items:center;gap:10px;background:#1e3a8a;color:#fff;border-radius:30px;padding:5px 18px 5px 5px}
+.chip img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#dbeafe}
+.chip b{font-size:18px;display:block;line-height:1.1}
+.chip span{font-size:14px;color:#bfdbfe}
+.row{position:absolute;left:40px;width:1000px;height:252px;border:2px solid #e5e7eb;border-radius:16px;background:#fff}
+.left{position:absolute;left:0;top:0;bottom:0;width:230px;border-radius:14px 0 0 14px;padding:16px 18px}
+.num{font-size:30px;font-weight:900;color:rgba(17,24,39,.35)}
+.ico{position:absolute;right:16px;top:14px;width:64px;height:64px}
+.name{margin-top:52px;font-size:28px;font-weight:900;line-height:1.05}
+.desc{margin-top:8px;font-size:18px;line-height:1.25;color:#374151}
+.right{position:absolute;right:0;top:0;bottom:0;width:270px;border-left:2px dashed #e5e7eb;padding:16px 18px;background:#f6fbf7;border-radius:0 14px 14px 0}
+.best{font-size:20px;font-weight:800}
+.pill{display:inline-block;margin-top:8px;background:#111827;color:#fff;font-size:19px;font-weight:800;padding:5px 14px;border-radius:8px}
+.formula{margin-top:10px;font-family:"DejaVu Sans Mono",monospace;font-size:17px;border:2px solid #d1d5db;background:#fff;border-radius:8px;padding:6px 8px;text-align:center}
+.note{margin-top:9px;font-size:17px;line-height:1.25;color:#374151}
+svg.d{position:absolute;left:240px;top:0;width:480px;height:248px;overflow:visible}
+svg text{font-family:Inter,sans-serif}
+.lbl{font-size:18px;font-weight:700;fill:#111827}
+.sm{font-size:16px;font-weight:600;fill:#4b5563}
+.mono{font-family:"DejaVu Sans Mono",monospace;font-size:16px;fill:#111827}
+.box{fill:#fff;stroke:#111827;stroke-width:2.5}
+.flow{fill:none;stroke:#9ca3af;stroke-width:2.5;stroke-dasharray:7 7;animation:dash 3s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-42}}
+.dot{offset-rotate:0deg;animation:move 3s linear infinite}
+@keyframes move{0%{offset-distance:0%}100%{offset-distance:100%}}
+.blink{animation:blink 3s steps(1) infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.25}}
+.foot{position:absolute;left:40px;right:40px;bottom:26px;display:flex;justify-content:space-between;font-size:18px;color:#6b7280;font-weight:600}
+</style></head><body>
+<div class="tag">SERIES · OAUTH 2.0 · 1/2</div>
+<h1>4 <span class="hl">OAuth 2.0</span> Flows</h1>
+<div class="chip"><img src="../avatar/panda_saluda.png" alt=""><div><b>Jesús Cabrera</b><span>geminislabs.com</span></div></div>
+
+<!-- 01 AUTH CODE + PKCE -->
+<div class="row" style="top:215px">
+  <div class="left" style="background:#dff6f8">
+    <div class="num">01</div>
+    <svg class="ico" viewBox="0 0 64 64"><rect x="14" y="28" width="36" height="28" rx="5" fill="#fff" stroke="#0e7490" stroke-width="3"/><path d="M22 28v-8a10 10 0 0 1 20 0v8" fill="none" stroke="#0e7490" stroke-width="3"/><circle cx="32" cy="41" r="4" fill="#f59e0b"/><path d="M32 44v5" stroke="#f59e0b" stroke-width="3"/></svg>
+    <div class="name">Auth Code<br>+ PKCE</div>
+    <div class="desc">User logs in; app swaps code + verifier for tokens.</div>
+  </div>
+  <svg class="d" viewBox="0 0 480 248">
+    <text class="sm" x="230" y="44" text-anchor="middle">① login + challenge</text>
+    <path class="flow" d="M110 108 C 180 58, 280 58, 350 108"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M110 108 C 180 58, 280 58, 350 108')"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M110 108 C 180 58, 280 58, 350 108');animation-delay:-1.5s"/>
+    <text class="sm" x="230" y="106" text-anchor="middle">③ tokens</text>
+    <path class="flow" d="M350 124 H110"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M350 124 H110')"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M350 124 H110');animation-delay:-1.5s"/>
+    <path class="flow" d="M110 140 C 180 190, 280 190, 350 140"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M110 140 C 180 190, 280 190, 350 140');animation-delay:-.75s"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M110 140 C 180 190, 280 190, 350 140');animation-delay:-2.25s"/>
+    <text class="sm" x="230" y="210" text-anchor="middle">② code + verifier</text>
+    <rect x="10" y="96" width="100" height="56" rx="8" class="box"/><text class="lbl" x="60" y="130" text-anchor="middle">app</text>
+    <rect x="350" y="96" width="120" height="56" rx="8" class="box"/><text class="lbl" x="410" y="130" text-anchor="middle">auth server</text>
+    <text class="sm" x="230" y="240" text-anchor="middle">a stolen code is useless without the verifier</text>
+  </svg>
+  <div class="right"><div class="best">Best for:</div><div class="pill">User login</div><div class="formula">SHA256(v)=challenge</div><div class="note">Web, mobile and SPAs. Replaces the old implicit flow.</div></div>
+</div>
+
+<!-- 02 CLIENT CREDENTIALS -->
+<div class="row" style="top:483px">
+  <div class="left" style="background:#fde7ea">
+    <div class="num">02</div>
+    <svg class="ico" viewBox="0 0 64 64"><rect x="10" y="10" width="44" height="18" rx="4" fill="#fff" stroke="#be123c" stroke-width="3"/><rect x="10" y="36" width="44" height="18" rx="4" fill="#fff" stroke="#be123c" stroke-width="3"/><circle cx="20" cy="19" r="3" fill="#16a34a"/><circle cx="20" cy="45" r="3" fill="#16a34a"/><path d="M30 19h16M30 45h16" stroke="#be123c" stroke-width="3"/></svg>
+    <div class="name">Client<br>Credentials</div>
+    <div class="desc">A service gets a token as itself. No user involved.</div>
+  </div>
+  <svg class="d" viewBox="0 0 480 248">
+    <text class="sm" x="10" y="30">id + secret</text>
+    <path class="flow" d="M65 100 C 65 62, 120 44, 180 44"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M65 100 C 65 62, 120 44, 180 44')"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M65 100 C 65 62, 120 44, 180 44');animation-delay:-1.5s"/>
+    <rect x="180" y="20" width="120" height="48" rx="8" class="box"/><text class="lbl" x="240" y="50" text-anchor="middle">auth server</text>
+    <text class="sm" x="320" y="26">access token</text>
+    <path class="flow" d="M300 44 C 340 44, 360 60, 360 98"/>
+    <circle r="7" fill="#f59e0b" class="dot" style="offset-path:path('M300 44 C 340 44, 360 60, 360 98')"/>
+    <circle r="7" fill="#f59e0b" class="dot" style="offset-path:path('M300 44 C 340 44, 360 60, 360 98');animation-delay:-1.5s"/>
+    <path class="flow" d="M120 125 H350"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M120 125 H350')"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M120 125 H350');animation-delay:-1s"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M120 125 H350');animation-delay:-2s"/>
+    <rect x="10" y="100" width="110" height="50" rx="8" class="box"/><text class="lbl" x="65" y="131" text-anchor="middle">service</text>
+    <rect x="350" y="100" width="120" height="50" rx="8" class="box"/><text class="lbl" x="410" y="131" text-anchor="middle">API</text>
+    <text class="sm" x="235" y="180" text-anchor="middle">call with Bearer token</text>
+    <text class="sm" x="235" y="224" text-anchor="middle">expired? ask for a new one</text>
+  </svg>
+  <div class="right"><div class="best">Best for:</div><div class="pill">Backend jobs</div><div class="formula">no user, no refresh</div><div class="note">Service-to-service calls. The secret never leaves the server.</div></div>
+</div>
+
+<!-- 03 DEVICE CODE -->
+<div class="row" style="top:751px">
+  <div class="left" style="background:#ece7fa">
+    <div class="num">03</div>
+    <svg class="ico" viewBox="0 0 64 64"><rect x="6" y="10" width="52" height="34" rx="4" fill="#fff" stroke="#6d28d9" stroke-width="3"/><path d="M24 54h16M32 44v10" stroke="#6d28d9" stroke-width="3"/><rect x="16" y="22" width="32" height="10" rx="2" fill="#c4b5fd"/></svg>
+    <div class="name">Device<br>Code</div>
+    <div class="desc">Show a code, approve on your phone, device polls.</div>
+  </div>
+  <svg class="d" viewBox="0 0 480 248">
+    <rect x="10" y="40" width="120" height="70" rx="8" class="box"/><text class="lbl" x="70" y="66" text-anchor="middle">TV / CLI</text>
+    <text class="mono" x="70" y="96" text-anchor="middle" fill="#6d28d9">WDJB-MJHT</text>
+    <text class="sm" x="240" y="30" text-anchor="middle">poll every 5 s</text>
+    <path class="flow" d="M130 58 H350"/>
+    <circle r="7" fill="#f59e0b" class="dot" style="offset-path:path('M130 58 H350')"/>
+    <circle r="7" fill="#f59e0b" class="dot" style="offset-path:path('M130 58 H350');animation-delay:-1s"/>
+    <circle r="7" fill="#f59e0b" class="dot" style="offset-path:path('M130 58 H350');animation-delay:-2s"/>
+    <path class="flow" d="M350 92 H130"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M350 92 H130')"/>
+    <text class="sm" x="150" y="130">tokens once approved</text>
+    <rect x="350" y="40" width="120" height="70" rx="8" class="box"/><text class="lbl" x="410" y="81" text-anchor="middle">auth server</text>
+    <path class="flow" d="M70 110 C 70 160, 120 182, 170 182"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M70 110 C 70 160, 120 182, 170 182')"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M70 110 C 70 160, 120 182, 170 182');animation-delay:-1.5s"/>
+    <text class="sm" x="10" y="222">user types code</text>
+    <rect x="170" y="156" width="100" height="52" rx="8" class="box"/><text class="lbl" x="220" y="188" text-anchor="middle">phone</text>
+    <path class="flow" d="M270 182 C 330 182, 410 165, 410 110"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M270 182 C 330 182, 410 165, 410 110')"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M270 182 C 330 182, 410 165, 410 110');animation-delay:-1.5s"/>
+    <text class="sm" x="330" y="226">user approves</text>
+  </svg>
+  <div class="right"><div class="best">Best for:</div><div class="pill">TVs &amp; CLIs</div><div class="formula">slow_down → +5 s</div><div class="note">For devices with no browser or no decent keyboard.</div></div>
+</div>
+
+<!-- 04 REFRESH TOKEN -->
+<div class="row" style="top:1019px">
+  <div class="left" style="background:#e3f5e8">
+    <div class="num">04</div>
+    <svg class="ico" viewBox="0 0 64 64"><path d="M50 26a19 19 0 0 0-34-6" fill="none" stroke="#15803d" stroke-width="4"/><path d="M14 10v11h11" fill="none" stroke="#15803d" stroke-width="4"/><path d="M14 38a19 19 0 0 0 34 6" fill="none" stroke="#f59e0b" stroke-width="4"/><path d="M50 54V43H39" fill="none" stroke="#f59e0b" stroke-width="4"/></svg>
+    <div class="name">Refresh<br>Token</div>
+    <div class="desc">Swap a long-lived token for a fresh access token.</div>
+  </div>
+  <svg class="d" viewBox="0 0 480 248">
+    <text class="mono" x="230" y="40" text-anchor="middle">RT1</text>
+    <path class="flow" d="M120 106 C 180 60, 280 60, 350 106"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M120 106 C 180 60, 280 60, 350 106')"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M120 106 C 180 60, 280 60, 350 106');animation-delay:-1.5s"/>
+    <text class="mono" x="235" y="108" text-anchor="middle">new AT + RT2</text>
+    <path class="flow" d="M350 124 H120"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M350 124 H120')"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M350 124 H120');animation-delay:-1.5s"/>
+    <rect x="10" y="96" width="110" height="56" rx="8" class="box"/><text class="lbl" x="65" y="130" text-anchor="middle">app</text>
+    <rect x="350" y="96" width="120" height="56" rx="8" class="box"/><text class="lbl" x="410" y="130" text-anchor="middle">auth server</text>
+    <rect x="344" y="90" width="132" height="68" rx="11" fill="none" stroke="#dc2626" stroke-width="3" class="blink"/>
+    <rect x="180" y="190" width="110" height="44" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/><text class="lbl" x="235" y="218" text-anchor="middle" fill="#b91c1c">attacker</text>
+    <path class="flow" d="M290 212 C 340 212, 410 200, 410 158"/>
+    <circle r="7" fill="#dc2626" class="dot" style="offset-path:path('M290 212 C 340 212, 410 200, 410 158')"/>
+    <circle r="7" fill="#dc2626" class="dot" style="offset-path:path('M290 212 C 340 212, 410 200, 410 158');animation-delay:-1.5s"/>
+    <text class="sm" x="10" y="206">replays old RT1</text>
+    <text class="sm" x="10" y="228" fill="#b91c1c">→ revoke family</text>
+  </svg>
+  <div class="right"><div class="best">Best for:</div><div class="pill">Long sessions</div><div class="formula">RT reused → revoke</div><div class="note">Public clients: rotate on every use, or bind it to a key.</div></div>
+</div>
+
+<div class="foot"><span>geminislabs.com</span><span>Part 2 on Thursday: PKCE flow, step by step</span></div>
+</body></html>
