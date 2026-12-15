@@ -1,0 +1,21 @@
+Lauren Tan's team shipped about 11,000 pull requests to production in one month, with roughly 0.5% reverted. The interesting part isn't the agents. It's the codebase.
+
+Her talk "All Code Is Slop (Except Mine)" at the AI Engineer Code Summit is the most practical take I've seen on agents at scale. Lauren works on Grokbot at SpaceXSI. Her thesis: the engineer's job is now to keep or raise code quality while output goes up, and that comes down to trust you build into the code.
+
+How it works:
+→ Agents copy what they see. Workarounds and tech debt spread like weeds, so keep the codebase clean.
+→ When you correct an agent, turn the correction into a deterministic check: a lint rule, a type, a dependency boundary, a better API. Her team bans useEffect in product code outside the framework and blocks imports between Electron main and renderer.
+→ Then verify: agents run the app, plus TLA+ models, Lean proofs and property-based UI tests, now affordable because agents write them.
+→ Prose (AGENTS.md, rules, skills) comes last. It needs judgment, and agents over-apply small corrections.
+
+The non-obvious one: they banned about 99% of comments. Stale comments give an agent an excuse to keep a bad fix; a lint error with a clear message points it at the root cause.
+
+Her warning: if your inner loop produces slop, automating it just produces more slop.
+
+What was the last agent mistake you turned into a lint rule instead of a note?
+
+#AIEngineering #CodingAgents #SoftwareQuality #DeveloperProductivity
+—
+Geminislabs: https://geminislabs.com/
+Clash of Egos: https://clashofegos.lol/
+My books: search "Jesús Cabrera Reveles" on Amazon

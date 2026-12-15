@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="duration" content="16">
+<meta name="size" content="1080x1350">
+<title>All Code Is Slop (Except Mine) - Lauren Tan</title>
+<style>
+  :root {
+    --bg: #120d22; --panel: #1c1533; --line: #3b2f66;
+    --violet: #8b5cf6; --violet-l: #a78bfa; --teal: #2dd4bf;
+    --text: #ffffff; --muted: #a59cc4; --red: #ff5a5f;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1350px; background: var(--bg); overflow: hidden; }
+  body { font-family: "Inter", "DejaVu Sans", sans-serif; color: var(--text); position: relative; }
+  .grid { position: absolute; inset: 0;
+    background-image: radial-gradient(circle, #2a2048 2px, transparent 2.5px);
+    background-size: 44px 44px; opacity: .55; }
+  .tag { position: absolute; left: 80px; top: 70px; font-size: 28px; font-weight: 700;
+    letter-spacing: 4px; color: var(--teal); animation: in .5s ease-out 0s both; }
+  .title { position: absolute; left: 80px; top: 120px; width: 920px; font-size: 72px;
+    font-weight: 800; line-height: 1.05; letter-spacing: -1px; }
+  .t1 { animation: in .5s ease-out .1s both, out .4s ease-in 5.6s forwards; }
+  .t2 { animation: in .5s ease-out 6.05s both; }
+  .t1 span { color: var(--red); }
+  .t2 span { color: var(--teal); }
+  .bottom { position: absolute; left: 80px; right: 80px; top: 1215px; font-size: 40px;
+    font-weight: 700; text-align: center; animation: in .6s ease-out 11.4s both; }
+  .bottom span { color: var(--teal); }
+  .brand { position: absolute; left: 80px; bottom: 34px; font-size: 22px; color: var(--muted);
+    animation: in .5s 0s both; }
+  .step { position: absolute; right: 80px; bottom: 34px; font-size: 22px; color: var(--muted); }
+  .s1 { animation: in .3s 0s both, out .3s 5.6s forwards; }
+  .s2 { animation: in .3s 6.05s both; }
+  svg { position: absolute; left: 0; top: 0; }
+  svg text { font-family: "Inter", "DejaVu Sans", sans-serif; fill: var(--text); }
+
+  .box rect.frame { fill: var(--panel); stroke: var(--line); stroke-width: 3; }
+  .box .name { font-size: 36px; font-weight: 700; }
+  .box .sub { font-size: 24px; fill: var(--muted); }
+  .lay .name { font-size: 32px; font-weight: 700; }
+
+  .draw { fill: none; stroke: var(--violet); stroke-width: 6; stroke-linecap: round;
+    stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .flow { fill: none; stroke: var(--teal); stroke-width: 6; stroke-linecap: round;
+    stroke-dasharray: .02 .035; opacity: 0; }
+
+  /* step 1: the problem */
+  .b-agt  { animation: pop .5s ease-out .5s both; }
+  .b-cb   { animation: pop .5s ease-out .9s both, out .3s 5.6s forwards; }
+  .a-wr   { animation: draw .6s ease-in-out 1.3s forwards, out .3s 5.6s forwards; }
+  .debt   { animation: in .4s 2.0s both, out .3s 5.6s forwards; }
+  .a-cp   { animation: draw .6s ease-in-out 2.2s forwards, out .3s 5.6s forwards; }
+  .l-cp   { animation: in .4s 2.5s both, out .3s 5.6s forwards; }
+  .b-md   { animation: pop .5s ease-out 2.8s both, out .3s 5.6s forwards; }
+  .x-md   { animation: pop .3s ease-out 3.2s both, out .3s 5.6s forwards; }
+  .warn   { animation: in .4s 3.6s both, out .3s 5.6s forwards; }
+
+  /* step 2: how it works */
+  .spine  { animation: draw 1.2s linear 6.3s forwards; }
+  .c1     { animation: draw .3s ease-out 6.95s forwards; }
+  .c2     { animation: draw .3s ease-out 7.5s forwards; }
+  .c3     { animation: draw .3s ease-out 8.3s forwards; }
+  .l1     { animation: pop .5s ease-out 6.8s both; }
+  .l2     { animation: pop .5s ease-out 7.6s both; }
+  .l3     { animation: pop .5s ease-out 8.4s both; }
+  .b-mrg  { animation: pop .5s ease-out 9.0s both; }
+  .b-num  { animation: pop .5s ease-out 9.6s both; }
+  .flow   { animation: in .3s 10.0s forwards, dash 1s linear 10.0s infinite; }
+
+  .pkt { offset-rotate: 0deg; opacity: 0; }
+  .p1 { offset-path: path("M 540 450 L 540 530 L 270 530 L 270 620");
+        animation: in .1s 1.6s forwards, move .7s ease-in-out 1.6s forwards, out .1s 2.3s forwards; }
+  .p2 { offset-path: path("M 540 450 L 540 495 L 130 495 L 130 1080 L 200 1080");
+        animation: in .2s 10.2s forwards, move 2s ease-in-out 10.2s infinite; }
+
+  @keyframes in   { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes out  { to { opacity: 0; } }
+  @keyframes pop  { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes dash { to { stroke-dashoffset: -.055; } }
+  @keyframes move { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  g { transform-box: fill-box; transform-origin: center; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="tag">TECH DEEP DIVE · TUESDAY</div>
+  <div class="title t1">Agents copy<br><span>your codebase.</span></div>
+  <div class="title t2">Lauren Tan's fix:<br><span>make slop fail CI.</span></div>
+
+  <svg width="1080" height="1350" viewBox="0 0 1080 1350">
+    <!-- ===== step 1 arrows ===== -->
+    <path class="draw a-wr" pathLength="1" d="M 540 450 L 540 530 L 270 530 L 270 620"/>
+    <path class="draw a-cp" pathLength="1" d="M 160 620 L 160 390 L 370 390" style="stroke: var(--red)"/>
+
+    <!-- ===== step 2 arrows ===== -->
+    <path class="draw spine" pathLength="1" d="M 540 450 L 540 495 L 130 495 L 130 1080 L 200 1080"/>
+    <path class="draw c1" pathLength="1" d="M 130 600 L 200 600" style="stroke: var(--teal)"/>
+    <path class="draw c2" pathLength="1" d="M 130 760 L 200 760" style="stroke: var(--teal)"/>
+    <path class="draw c3" pathLength="1" d="M 130 920 L 200 920" style="stroke: var(--line)"/>
+    <path class="flow" pathLength="1" d="M 540 450 L 540 495 L 130 495 L 130 1080 L 200 1080"/>
+
+    <!-- Coding agent (stays) -->
+    <g class="box b-agt">
+      <rect class="frame" x="370" y="330" width="340" height="120" rx="18" style="stroke: var(--violet)"/>
+      <text class="name" x="540" y="385" text-anchor="middle">Coding agent</text>
+      <text class="sub" x="540" y="422" text-anchor="middle">opens the PR</text>
+    </g>
+
+    <!-- step 1: codebase with debt -->
+    <text class="l-cp" x="265" y="372" text-anchor="middle" font-size="24" font-weight="700" style="fill: #ffb3b5">copies</text>
+    <g class="box b-cb">
+      <rect class="frame" x="90" y="620" width="360" height="240" rx="18"/>
+      <text class="name" x="270" y="675" text-anchor="middle">Codebase</text>
+    </g>
+    <g class="debt">
+      <rect x="120" y="705" width="300" height="56" rx="10" fill="#3a1416" stroke="var(--red)" stroke-width="2"/>
+      <text x="145" y="742" font-size="26" font-weight="600" style="fill: #ffb3b5">workarounds</text>
+      <rect x="120" y="776" width="300" height="56" rx="10" fill="#3a1416" stroke="var(--red)" stroke-width="2"/>
+      <text x="145" y="813" font-size="26" font-weight="600" style="fill: #ffb3b5">tech debt</text>
+    </g>
+
+    <!-- step 1: the prose fix -->
+    <g class="box b-md">
+      <rect class="frame" x="630" y="620" width="360" height="240" rx="18"/>
+      <text class="name" x="810" y="675" text-anchor="middle">AGENTS.md</text>
+      <text class="sub" x="810" y="725" text-anchor="middle">"please don't</text>
+      <text class="sub" x="810" y="757" text-anchor="middle">do that again"</text>
+    </g>
+    <g class="x-md">
+      <circle cx="810" cy="808" r="28" fill="var(--red)"/>
+      <path d="M 796 794 L 824 822 M 824 794 L 796 822" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <g class="warn">
+      <rect x="90" y="915" width="900" height="120" rx="14" fill="#3a1416" stroke="var(--red)" stroke-width="2"/>
+      <text x="540" y="965" text-anchor="middle" font-size="30" font-weight="700" style="fill: #ffb3b5">Automate a loop that makes slop</text>
+      <text x="540" y="1007" text-anchor="middle" font-size="30" font-weight="700" style="fill: #ffb3b5">and you just get more slop.</text>
+    </g>
+
+    <!-- step 2: layers -->
+    <g class="box lay l1">
+      <rect class="frame" x="200" y="540" width="800" height="120" rx="18" style="stroke: var(--teal)"/>
+      <text class="name" x="230" y="590">1 · The code itself</text>
+      <text class="sub" x="230" y="632">architecture · lint rules · types · tests</text>
+      <rect x="742" y="560" width="236" height="40" rx="20" fill="#0f3b38"/>
+      <text x="860" y="588" text-anchor="middle" font-size="22" font-weight="700" letter-spacing="1" style="fill: var(--teal)">DETERMINISTIC</text>
+    </g>
+    <g class="box lay l2">
+      <rect class="frame" x="200" y="700" width="800" height="120" rx="18" style="stroke: var(--teal)"/>
+      <text class="name" x="230" y="750">2 · Verification</text>
+      <text class="sub" x="230" y="792">run the app · TLA+ · Lean · property tests</text>
+      <rect x="782" y="720" width="196" height="40" rx="20" fill="#0f3b38"/>
+      <text x="880" y="748" text-anchor="middle" font-size="22" font-weight="700" letter-spacing="1" style="fill: var(--teal)">EVIDENCE</text>
+    </g>
+    <g class="box lay l3">
+      <rect class="frame" x="200" y="860" width="800" height="120" rx="18" style="stroke-dasharray: 10 8"/>
+      <text class="name" x="230" y="910" style="fill: var(--muted)">3 · Prose, last</text>
+      <text class="sub" x="230" y="952">AGENTS.md · rules · skills</text>
+      <rect x="762" y="880" width="216" height="40" rx="20" fill="#2a2048"/>
+      <text x="870" y="908" text-anchor="middle" font-size="22" font-weight="700" letter-spacing="1" style="fill: var(--muted)">JUDGMENT</text>
+    </g>
+
+    <!-- step 2: result -->
+    <g class="box b-mrg">
+      <rect class="frame" x="200" y="1030" width="400" height="110" rx="18" style="stroke: var(--teal)"/>
+      <text class="name" x="400" y="1078" text-anchor="middle">Merge</text>
+      <text class="sub" x="400" y="1114" text-anchor="middle">without babysitting</text>
+    </g>
+    <g class="box b-num">
+      <rect class="frame" x="630" y="1030" width="370" height="110" rx="18" style="stroke: var(--violet)"/>
+      <text class="name" x="815" y="1078" text-anchor="middle" style="fill: var(--violet-l)">~11,000 PRs</text>
+      <text class="sub" x="815" y="1114" text-anchor="middle">a month · ~0.5% reverted</text>
+    </g>
+
+    <!-- moving packets -->
+    <circle class="pkt p1" r="13" fill="var(--red)"/>
+    <circle class="pkt p2" r="13" fill="var(--teal)"/>
+  </svg>
+
+  <div class="bottom">Correct the codebase, <span>not the agent.</span></div>
+  <div class="brand">geminislabs.com</div>
+  <div class="step s1">1 / 2 · the problem</div>
+  <div class="step s2">2 / 2 · how it works</div>
+</body>
+</html>

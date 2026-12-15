@@ -1,0 +1,8 @@
+{
+  "voice": "am_michael",
+  "segments": [
+    {"at": 0.4, "say": "Coding agents copy whatever your codebase already does, debt included."},
+    {"at": 6.05, "say": "Lauren Tan's fix: lint rules, types and verification, prose last."},
+    {"at": 11.4, "say": "Correct the codebase, not the agent."}
+  ]
+}
