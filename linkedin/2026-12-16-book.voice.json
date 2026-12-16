@@ -1,0 +1,8 @@
+{
+  "voice": "am_michael",
+  "segments": [
+    {"at": 0.5, "say": "The first hour decides how long an incident lasts."},
+    {"at": 5.4, "say": "My book: triage, diagnosis, recovery, and operational learning."},
+    {"at": 9.9, "say": "It's on Amazon. Search Jesús Cabrera Reveles."}
+  ]
+}

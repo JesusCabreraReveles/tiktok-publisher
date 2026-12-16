@@ -1,0 +1,8 @@
+{
+  "voice": "am_michael",
+  "segments": [
+    {"at": 0.4, "say": "One server fails. Its traffic overloads the rest."},
+    {"at": 6.45, "say": "The fix: cap the load. Reject fast. Rejoin slowly."},
+    {"at": 11.2, "say": "Say no early. Stay up."}
+  ]
+}

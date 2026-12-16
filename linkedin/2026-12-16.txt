@@ -1,0 +1,23 @@
+Microsoft's November outage wasn't one server failing. It was servers taking each other down.
+
+In its preliminary post-incident report, Microsoft traced the global Microsoft 365 outage to a latent defect in a July fix for its networking gateway servers. The change ran for more than three months with no visible impact. Then nearly 14% of gateway capacity was already out of service, and a Teams failover added load to the gateway that also serves Exchange Online.
+
+Servers that stopped responding pushed their traffic onto the healthy ones, which then failed too. At the low point, more than 80% were unresponsive. Servers that came back were hit by the queued traffic and went down again.
+
+The bug was the trigger. The cascade was the outage.
+
+What I want on every server behind a load balancer:
+→ A hard limit on in-flight work. Past it, reject fast instead of queueing.
+→ Slow start for servers rejoining the pool.
+→ Failover plans tested at reduced capacity, not on a full fleet.
+
+A server that says no stays up. One that says yes to everything takes its neighbors down with it.
+
+How does your fleet behave when a fifth of it disappears?
+
+#SoftwareArchitecture #Resilience #SRE #DistributedSystems #LoadShedding
+
+—
+Geminislabs: https://geminislabs.com/
+Clash of Egos: https://clashofegos.lol/
+My books: search "Jesús Cabrera Reveles" on Amazon

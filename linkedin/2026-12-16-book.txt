@@ -1,0 +1,22 @@
+The first hour of an incident often decides how long it lasts. Without a playbook, it's easy to spend that hour guessing.
+
+I wrote "Incident & Diagnostic Playbooks: A Field Guide for Triage, Diagnosis, Recovery, and Operational Learning" for the engineers who get paged when production breaks and have to go from symptom to cause under pressure.
+
+The subtitle is the path it follows:
+→ Triage, to decide what matters first
+→ Diagnosis, to move from symptoms to a cause
+→ Recovery, to get the system back safely
+→ Operational learning, so the same incident doesn't come back
+
+It's a field guide written by a practitioner, for production systems rather than slides.
+
+https://www.amazon.com.mx/dp/B0HGVQWRYW
+
+What's the first thing you check when you get paged?
+
+#IncidentManagement #SRE #DevOps #Observability #SoftwareEngineering
+
+—
+Geminislabs: https://geminislabs.com/
+Clash of Egos: https://clashofegos.lol/
+My books: search "Jesús Cabrera Reveles" on Amazon
