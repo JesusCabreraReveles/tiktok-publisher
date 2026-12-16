@@ -1,0 +1,15 @@
+{
+  "lang": "es",
+  "tag": "ARQUITECTURA · MIÉRCOLES",
+  "brand": "geminislabs.com",
+  "caption": "Cuando un servidor cae, mover su tráfico a los demás puede tumbarlo todo. Tres prácticas para evitar la cascada.",
+  "hashtags": ["#tecnologia", "#programacion", "#arquitecturadesoftware", "#techtok"],
+  "slides": [
+    {"screen": "Tu balanceo puede tumbarlo todo", "say": "Cuando un servidor cae, su tráfico se va a los demás. Eso puede tumbarlo todo.", "photo": "server room"},
+    {"screen": "Mito: los demás absorben la carga", "say": "En noviembre, Microsoft 365 cayó así: los servidores sanos recibieron el tráfico de los caídos, se saturaron y fallaron también.", "photo": "traffic jam highway"},
+    {"screen": "1. Calcula tu margen real", "say": "Tenían cerca del catorce por ciento apagado por mantenimiento, en hora pico. Tu margen real siempre es menor de lo que crees.", "photo": "fuel gauge dashboard"},
+    {"screen": "2. Mejor rechazar que caer", "say": "Si ya no aguantas más, rechaza peticiones de forma controlada. Un error rápido es mejor que un servidor colapsado.", "photo": "closed gate entrance"},
+    {"screen": "3. Reabre poco a poco", "say": "Al recuperarse, las peticiones acumuladas los volvieron a saturar. Regresa el tráfico por etapas, no todo de golpe.", "photo": "dam water release"},
+    {"screen": "Prueba fallas combinadas", "say": "Prueba varias fallas a la vez, no una por una. Sígueme para más.", "photo": "engineer laptop night"}
+  ]
+}

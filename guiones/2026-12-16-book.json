@@ -1,0 +1,15 @@
+{
+  "lang": "es",
+  "tag": "LIBRO · MIÉRCOLES",
+  "brand": "geminislabs.com",
+  "cover": "portadas/B0HGVQWRYW.jpg",
+  "caption": "Mi libro Incident & Diagnostic Playbooks está en Amazon (en inglés). Búscalo como \"Jesús Cabrera Reveles\".",
+  "hashtags": ["#booktok", "#libros", "#programacion", "#techtok"],
+  "slides": [
+    {"screen": "¿Por dónde empiezas a buscar?", "say": "Son las tres de la mañana, producción está caída y nadie sabe por dónde empezar a buscar. ¿Te suena?"},
+    {"screen": "Escribí un libro sobre esto", "say": "Escribí un libro de guías prácticas para atender incidentes en sistemas en producción. Está en inglés."},
+    {"screen": "Del caos al diagnóstico", "say": "Recorre todo el ciclo: clasificar el incidente, diagnosticar la causa, recuperar el servicio y aprender de lo que pasó."},
+    {"screen": "Para quien está de guardia", "say": "Es para ingenieros de guardia, equipos de operación y líderes que quieren responder con método y no con pánico."},
+    {"screen": "Está en Amazon", "say": "Está en Amazon, en inglés. Búscalo con mi nombre completo: Jesús Cabrera Reveles. Sígueme para más."}
+  ]
+}
