@@ -1,0 +1,14 @@
+{
+  "lang": "es",
+  "tag": "FOUNDERS · JUEVES",
+  "brand": "geminislabs.com",
+  "caption": "Anything llegó a una valuación de 100 millones y 15 meses después apaga su creador de apps. Tres lecciones para fundadores.",
+  "hashtags": ["#tecnologia", "#emprendimiento", "#startups", "#techtok"],
+  "slides": [
+    {"screen": "Valuada en 100 millones. Apagó su producto.", "say": "Anything, una empresa emergente de apps hechas con inteligencia artificial, llegó a valer cien millones de dólares. Quince meses después, apaga su producto.", "photo": "empty office night"},
+    {"screen": "1. Valuación no es negocio", "say": "Primero: una valuación alta no es un negocio. Es una apuesta de los inversionistas, no una prueba de que vas a durar.", "photo": "financial chart screen"},
+    {"screen": "2. No dependas de una plataforma", "say": "Segundo: en marzo, Apple sacó su app de la App Store. Si un tercero controla tu canal, controla tu empresa.", "photo": "smartphone apps screen"},
+    {"screen": "3. Tu mercado se llena rápido", "say": "Tercero: días antes, otra empresa del mismo sector, Rocket, cerró al caerse una ronda de inversión. La competencia aprieta a todos.", "photo": "crowded market street"},
+    {"screen": "Construye algo que dure", "say": "Ellos no explicaron por qué cerraron. Pero la lección es clara: busca clientes que paguen y canales propios. Sígueme para más.", "photo": "team planning whiteboard"}
+  ]
+}
