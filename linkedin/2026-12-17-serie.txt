@@ -1,0 +1,23 @@
+PKCE takes two lines of code. The bugs live in the checks around it.
+
+Here's the Authorization Code + PKCE flow, step by step:
+
+→ 1. The app generates a random code_verifier (43–128 chars) and keeps it. It sends only the hash: code_challenge = BASE64URL(SHA256(verifier)).
+→ 2. The browser goes to /authorize with the challenge and a state value.
+→ 3. The user signs in. The auth server stores the challenge next to the code it issues.
+→ 4. It redirects to the registered redirect URI with the code and state. The app checks state.
+→ 5. The app POSTs the code plus the verifier to /token.
+→ 6. The server hashes the verifier, compares it with the stored challenge, and only then returns tokens.
+
+An attacker who steals the code in step 4 has nothing to answer step 6 with. That's the whole trick.
+
+Where it breaks in production:
+→ Redirect URIs matched by prefix or wildcard. RFC 9700 requires exact string matching.
+→ PKCE downgrade: the server must reject a verifier when the authorize request carried no challenge.
+→ Code replay: codes are single-use and short-lived (RFC 6749 recommends 10 minutes max). A reused code should be denied and the tokens it already issued revoked.
+
+Part 2 of 2 — if you missed Tuesday, it covered the four OAuth 2.0 grant types worth using today and the two to retire.
+
+Have you ever tested what your auth server does when the same code is redeemed twice?
+
+#OAuth #PKCE #APISecurity #Authentication

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="format" content="gif">
+<meta name="duration" content="3">
+<meta name="size" content="1080x1350">
+<title>Serie 2026-12-17: PKCE, Step by Step (2/2)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:#fbfaf7;font-family:Inter,sans-serif;color:#111827;position:relative;overflow:hidden}
+.tag{position:absolute;left:40px;top:30px;font-size:20px;font-weight:800;letter-spacing:3px;color:#ea580c}
+h1{position:absolute;left:0;right:0;top:62px;text-align:center;font-size:60px;font-weight:900;letter-spacing:-1.5px}
+h1 .hl{background:#2563eb;color:#fff;padding:0 14px;border-radius:6px}
+.chip{position:absolute;left:50%;transform:translateX(-50%);top:150px;display:flex;align-items:center;gap:10px;background:#1e3a8a;color:#fff;border-radius:30px;padding:5px 18px 5px 5px}
+.chip img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#dbeafe}
+.chip b{font-size:18px;display:block;line-height:1.1}
+.chip span{font-size:14px;color:#bfdbfe}
+.panel{position:absolute;left:40px;top:215px;width:1000px;height:700px;border:2px solid #e5e7eb;border-radius:16px;background:#fff}
+svg.d{position:absolute;left:0;top:0;width:996px;height:696px}
+svg text{font-family:Inter,sans-serif}
+.lbl{font-size:18px;font-weight:700;fill:#111827}
+.sm{font-size:17px;font-weight:600;fill:#4b5563}
+.mono{font-family:"DejaVu Sans Mono",monospace;font-size:16px;fill:#111827}
+.box{fill:#fff;stroke:#111827;stroke-width:2.5}
+.badge{fill:#111827}
+.bn{font-size:17px;font-weight:800;fill:#fff;text-anchor:middle}
+.flow{fill:none;stroke:#9ca3af;stroke-width:2.5;stroke-dasharray:7 7;animation:dash 3s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-42}}
+.dot{offset-rotate:0deg;animation:move 3s linear infinite}
+@keyframes move{0%{offset-distance:0%}100%{offset-distance:100%}}
+.blink{animation:blink 3s steps(1) infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.25}}
+.card{position:absolute;top:935px;height:295px;border:2px solid #e5e7eb;border-radius:16px;background:#fff;padding:18px 22px}
+.watch{left:40px;width:600px}
+.watch h3{font-size:22px;font-weight:800}
+.watch ul{list-style:none;margin-top:10px}
+.watch li{position:relative;padding-left:26px;margin-top:16px;font-size:19px;line-height:1.3;color:#374151}
+.watch li:before{content:"";position:absolute;left:2px;top:7px;width:12px;height:12px;border-radius:50%;background:#dc2626}
+.rule{left:660px;width:380px;background:#f6fbf7}
+.best{font-size:20px;font-weight:800}
+.pill{display:inline-block;margin-top:8px;background:#111827;color:#fff;font-size:19px;font-weight:800;padding:5px 14px;border-radius:8px}
+.formula{margin-top:10px;font-family:"DejaVu Sans Mono",monospace;font-size:17px;border:2px solid #d1d5db;background:#fff;border-radius:8px;padding:8px 8px;text-align:center;line-height:1.45}
+.note{margin-top:10px;font-size:17px;line-height:1.25;color:#374151}
+.foot{position:absolute;left:40px;right:40px;bottom:26px;display:flex;justify-content:space-between;font-size:18px;color:#6b7280;font-weight:600}
+</style>
+</head><body>
+<div class="tag">SERIES · OAUTH 2.0 · 2/2</div>
+<h1><span class="hl">PKCE</span>, Step by Step</h1>
+<div class="chip"><img src="../avatar/panda_saluda.png" alt=""><div><b>Jesús Cabrera</b><span>geminislabs.com</span></div></div>
+
+<div class="panel">
+  <svg class="d" viewBox="0 0 996 696">
+    <!-- columns -->
+    <rect x="24" y="20" width="230" height="656" rx="10" fill="#eff6ff" stroke="#111827" stroke-width="2.5"/>
+    <text class="lbl" x="48" y="54">app</text><text class="sm" x="92" y="54">(SPA / mobile)</text>
+    <rect x="742" y="20" width="230" height="656" rx="10" fill="#f0fdf4" stroke="#111827" stroke-width="2.5"/>
+    <text class="lbl" x="766" y="54">auth server</text>
+
+    <!-- 1: app makes verifier -->
+    <circle cx="56" cy="102" r="15" class="badge"/><text class="bn" x="56" y="108">1</text>
+    <text class="mono" x="80" y="108" fill="#b45309">v = random()</text>
+    <text class="sm" x="48" y="140">43–128 chars, kept</text>
+    <text class="mono" x="48" y="172">c = S256(v)</text>
+
+    <!-- 2: /authorize -->
+    <circle cx="282" cy="196" r="15" class="badge"/><text class="bn" x="282" y="202">2</text>
+    <text class="sm" x="306" y="202">/authorize: challenge c + state</text>
+    <path class="flow" d="M254 220 H742"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M254 220 H742')"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M254 220 H742');animation-delay:-1.5s"/>
+
+    <!-- 3: login at AS -->
+    <circle cx="774" cy="256" r="15" class="badge"/><text class="bn" x="774" y="262">3</text>
+    <text class="sm" x="798" y="262">user signs in</text>
+    <text class="sm" x="766" y="292">stores c with</text>
+    <text class="sm" x="766" y="316">the new code</text>
+
+    <!-- 4: redirect with code -->
+    <circle cx="282" cy="322" r="15" class="badge"/><text class="bn" x="282" y="328">4</text>
+    <text class="sm" x="306" y="328">redirect: code + state</text>
+    <path class="flow" d="M742 346 H254"/>
+    <circle r="7" fill="#f59e0b" class="dot" style="offset-path:path('M742 346 H254')"/>
+    <circle r="7" fill="#f59e0b" class="dot" style="offset-path:path('M742 346 H254');animation-delay:-1.5s"/>
+    <text class="sm" x="306" y="378">to the exact registered URI</text>
+    <text class="sm" x="48" y="388" fill="#15803d">✓ state matches</text>
+
+    <!-- 5: /token -->
+    <circle cx="282" cy="430" r="15" class="badge"/><text class="bn" x="282" y="436">5</text>
+    <text class="sm" x="306" y="436">POST /token: code + verifier v</text>
+    <path class="flow" d="M254 454 H742"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M254 454 H742');animation-delay:-.75s"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M254 454 H742');animation-delay:-2.25s"/>
+
+    <!-- 6: check + tokens -->
+    <rect x="756" y="410" width="202" height="104" rx="8" fill="#fff" stroke="#15803d" stroke-width="2.5"/>
+    <circle cx="774" cy="438" r="15" class="badge"/><text class="bn" x="774" y="444">6</text>
+    <text class="mono" x="766" y="476">S256(v) == c ?</text>
+    <text class="mono" x="766" y="500">code unused ?</text>
+    <text class="sm" x="276" y="536">match → access + refresh tokens</text>
+    <path class="flow" d="M742 554 H254"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M742 554 H254')"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M742 554 H254');animation-delay:-1s"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M742 554 H254');animation-delay:-2s"/>
+    <text class="lbl" x="48" y="560" fill="#15803d">✓ tokens</text>
+
+    <!-- attacker -->
+    <rect x="300" y="592" width="230" height="64" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+    <text class="lbl" x="318" y="619" fill="#b91c1c">attacker</text>
+    <text class="sm" x="318" y="645">stole the code in ④</text>
+    <text class="sm" x="552" y="606">code, no verifier</text>
+    <path class="flow" d="M530 624 H742"/>
+    <circle r="7" fill="#dc2626" class="dot" style="offset-path:path('M530 624 H742')"/>
+    <circle r="7" fill="#dc2626" class="dot" style="offset-path:path('M530 624 H742');animation-delay:-1.5s"/>
+    <text class="lbl blink" x="766" y="630" fill="#b91c1c">✗ invalid_grant</text>
+  </svg>
+</div>
+
+<div class="card watch">
+  <h3>Watch out for:</h3>
+  <ul>
+    <li>Redirect URI matched by prefix or wildcard: the code leaks. RFC 9700 says exact match.</li>
+    <li>PKCE downgrade: reject a verifier if the authorize request had no challenge.</li>
+    <li>Code replayed? Deny it and revoke the tokens it issued. Keep codes ≤ 10 min (RFC 6749).</li>
+  </ul>
+</div>
+
+<div class="card rule">
+  <div class="best">The check in step 6:</div>
+  <div class="pill">RFC 7636 · S256</div>
+  <div class="formula">BASE64URL(SHA256(v))<br>== code_challenge</div>
+  <div class="note">v never leaves the app until step 5, so a stolen code alone is worthless.</div>
+</div>
+
+<div class="foot"><span>geminislabs.com</span><span>Part 2 of 2 · Auth Code + PKCE</span></div>
+</body></html>
