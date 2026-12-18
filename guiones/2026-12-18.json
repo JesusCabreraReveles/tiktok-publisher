@@ -1,0 +1,14 @@
+{
+  "lang": "es",
+  "tag": "TENDENCIAS · VIERNES",
+  "brand": "geminislabs.com",
+  "caption": "OpenAI lanzó un modo que deja a la IA trabajar hasta 24 horas en una tarea. La clave: definir cuándo está terminada.",
+  "hashtags": ["#ia", "#tecnologia", "#programacion", "#techtok"],
+  "slides": [
+    {"screen": "La IA ya trabaja 24 horas seguidas", "say": "OpenAI lanzó GPT seis punto tres Astra. Su nuevo modo persistente puede trabajar en una sola tarea hasta veinticuatro horas.", "photo": "clock night office"},
+    {"screen": "1. Intenta, revisa y reintenta", "say": "No responde y ya. Usa herramientas, revisa si el resultado pasa una prueba y, si falla, prueba otro camino.", "photo": "computer code screen"},
+    {"screen": "2. Más tiempo, mejores resultados", "say": "En problemas difíciles de matemáticas, OpenAI reporta setenta y ocho por ciento con este modo, contra sesenta y siete en su esfuerzo máximo.", "photo": "math chalkboard"},
+    {"screen": "3. Mismo precio, más consumo", "say": "El precio por token no cambió, pero el modo persistente gasta muchos más tokens. Ponle fecha límite y mide el costo por tarea.", "photo": "coins calculator desk"},
+    {"screen": "Define cómo se ve terminado", "say": "Un agente que trabaja un día entero necesita una prueba clara de éxito. Sin eso, solo quema dinero. Sígueme para más.", "photo": "finish line running track"}
+  ]
+}
