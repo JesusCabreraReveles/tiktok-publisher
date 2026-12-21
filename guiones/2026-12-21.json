@@ -1,0 +1,14 @@
+{
+  "lang": "es",
+  "tag": "LIDERAZGO · LUNES",
+  "brand": "geminislabs.com",
+  "caption": "Solo 26% de los CEOs ve la resistencia a la IA como un reto serio. El 56% dice que faltan habilidades.",
+  "hashtags": ["#ia", "#liderazgo", "#capacitacion", "#techtok"],
+  "slides": [
+    {"screen": "El problema no es la resistencia", "say": "KPMG encuestó a mil cuatrocientos CEOs. Solo el veintiséis por ciento ve la resistencia a la IA como un reto serio.", "photo": "office team meeting"},
+    {"screen": "Mito: tu equipo no quiere cambiar", "say": "El mito: tu gente no quiere cambiar. La realidad: el cincuenta y seis por ciento de los CEOs dice que el problema son las habilidades.", "photo": "worried employee laptop"},
+    {"screen": "1. Di qué pasa con los puestos", "say": "Uno: habla claro de cómo cambian los puestos. El miedo crece en el silencio.", "photo": "manager talking team"},
+    {"screen": "2. Entrena en el trabajo real", "say": "Dos: capacita con las tareas de cada día, no con cursos genéricos. Que vean la herramienta resolver su problema.", "photo": "workshop training laptops"},
+    {"screen": "Liderar también es enseñar", "say": "Si tu equipo no adopta la IA, primero revisa si le enseñaste a usarla. Sígueme para más.", "photo": "mentor teaching office"}
+  ]
+}
