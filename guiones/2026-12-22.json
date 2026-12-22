@@ -1,0 +1,44 @@
+{
+  "lang": "es",
+  "tag": "TÉCNICO · MARTES",
+  "brand": "geminislabs.com",
+  "caption": "DuckDB analiza millones de filas sin servidor. Así funciona por dentro y cuándo no usarlo.",
+  "hashtags": [
+    "#programacion",
+    "#basesdedatos",
+    "#datos",
+    "#techtok"
+  ],
+  "slides": [
+    {
+      "screen": "¿Analítica sin servidor?",
+      "say": "¿Analizar millones de filas sin montar un servidor? Eso hace DuckDB.",
+      "photo": "data center"
+    },
+    {
+      "screen": "1. Vive dentro de tu programa",
+      "say": "Uno. DuckDB es una base de datos en proceso: una librería que corre dentro de tu código, como SQLite, pero hecha para análisis.",
+      "photo": "computer code screen"
+    },
+    {
+      "screen": "2. Lee Parquet y CSV directo",
+      "say": "Dos. Consultas archivos Parquet o CSV con SQL, sin importarlos antes. Y solo lee las columnas que pides.",
+      "photo": "file cabinet folders"
+    },
+    {
+      "screen": "3. Procesa bloques, no filas",
+      "say": "Tres. Guarda los datos por columna y procesa bloques de dos mil cuarenta y ocho valores a la vez, usando todos tus núcleos.",
+      "photo": "computer processor chip"
+    },
+    {
+      "screen": "Su límite: un solo escritor",
+      "say": "Ojo: solo un proceso escribe a la vez. Para muchas transacciones pequeñas, mejor Postgres.",
+      "photo": "traffic jam highway"
+    },
+    {
+      "screen": "Úsalo para analizar, no para todo",
+      "say": "Para análisis en tu computadora o en tu flujo de datos, DuckDB es una joya. Sígueme para más.",
+      "photo": "person working laptop"
+    }
+  ]
+}
