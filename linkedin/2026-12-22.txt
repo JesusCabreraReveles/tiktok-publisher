@@ -1,0 +1,22 @@
+You probably don't need a warehouse to answer one question about a folder of Parquet files. You need DuckDB.
+
+DuckDB is an analytical SQL engine that runs inside your process: a library you import, not a server you operate. Version 2.0 shipped as an LTS release in October, so it's a good moment to look inside.
+
+How a query runs:
+→ You point SQL straight at files: SELECT ... FROM 'events/*.parquet'. No load step.
+→ Projection pushdown: only the columns your query touches are read.
+→ Filter pushdown: every Parquet row group stores min/max stats per column, so row groups that can't match your WHERE are skipped entirely.
+→ Vectorized execution: operators work on batches of 2,048 values instead of one row at a time, which keeps the CPU busy and the caches warm.
+→ Results land in your DataFrame or Arrow table with no network hop.
+
+The pitfall I see most: DuckDB parallelizes over Parquet row groups. A file written as one giant row group gets scanned by a single thread. The docs suggest 100K to 1M rows per group; check yours with parquet_metadata() before blaming the engine.
+
+Where it doesn't fit: only one process can write to a DuckDB database file at a time. Many concurrent writers, many users and shared governance are still warehouse territory.
+
+Where has DuckDB replaced a cluster in your stack, and where did it hit a wall?
+
+#DuckDB #DataEngineering #Analytics #SQL #Parquet
+—
+Geminislabs: https://geminislabs.com/
+Clash of Egos: https://clashofegos.lol/
+My books: search "Jesús Cabrera Reveles" on Amazon

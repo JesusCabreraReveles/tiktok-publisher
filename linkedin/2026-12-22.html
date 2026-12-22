@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="duration" content="16">
+<meta name="size" content="1080x1350">
+<title>DuckDB: SQL inside your process</title>
+<style>
+  :root {
+    --bg: #120d22; --panel: #1c1533; --line: #3b2f66;
+    --violet: #8b5cf6; --violet-l: #a78bfa; --teal: #2dd4bf;
+    --text: #ffffff; --muted: #a59cc4; --red: #ff5a5f;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1350px; background: var(--bg); overflow: hidden; }
+  body { font-family: "Inter", "DejaVu Sans", sans-serif; color: var(--text); position: relative; }
+  .grid { position: absolute; inset: 0;
+    background-image: radial-gradient(circle, #2a2048 2px, transparent 2.5px);
+    background-size: 44px 44px; opacity: .55; }
+  .tag { position: absolute; left: 80px; top: 70px; font-size: 28px; font-weight: 700;
+    letter-spacing: 4px; color: var(--teal); animation: in .5s ease-out 0s both; }
+  .title { position: absolute; left: 80px; top: 120px; width: 920px; font-size: 72px;
+    font-weight: 800; line-height: 1.05; letter-spacing: -1px; }
+  .t1 { animation: in .5s ease-out .1s both, out .4s ease-in 5.6s forwards; }
+  .t2 { animation: in .5s ease-out 6.05s both; }
+  .t1 span { color: var(--red); }
+  .t2 span { color: var(--teal); }
+  .bottom { position: absolute; left: 80px; right: 80px; top: 1215px; font-size: 40px;
+    font-weight: 700; text-align: center; animation: in .6s ease-out 11.8s both; }
+  .bottom span { color: var(--teal); }
+  .brand { position: absolute; left: 80px; bottom: 34px; font-size: 22px; color: var(--muted);
+    animation: in .5s 0s both; }
+  .step { position: absolute; right: 80px; bottom: 34px; font-size: 22px; color: var(--muted); }
+  .s1 { animation: in .3s 0s both, out .3s 5.6s forwards; }
+  .s2 { animation: in .3s 6.05s both; }
+  svg { position: absolute; left: 0; top: 0; }
+  svg text { font-family: "Inter", "DejaVu Sans", sans-serif; fill: var(--text); }
+
+  .box rect.frame { fill: var(--panel); stroke: var(--line); stroke-width: 3; }
+  .box .name { font-size: 36px; font-weight: 700; }
+  .box .sub { font-size: 24px; fill: var(--muted); }
+
+  .draw { fill: none; stroke: var(--violet); stroke-width: 6; stroke-linecap: round;
+    stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .flow { fill: none; stroke: var(--teal); stroke-width: 6; stroke-linecap: round;
+    stroke-dasharray: 14 18; opacity: 0; }
+
+  /* step 1: the problem */
+  .b-app  { animation: pop .5s ease-out .5s both; }
+  .b-fil  { animation: pop .5s ease-out .9s both, out .3s 5.6s forwards; }
+  .b-wh   { animation: pop .5s ease-out 1.2s both, out .3s 5.6s forwards; }
+  .a-load { animation: draw .5s ease-in-out 1.6s forwards, out .3s 5.6s forwards; }
+  .l-load { animation: in .4s 1.9s both, out .3s 5.6s forwards; }
+  .a-net  { animation: draw .6s ease-in-out 2.4s forwards, out .3s 5.6s forwards; }
+  .l-net  { animation: in .4s 2.7s both, out .3s 5.6s forwards; }
+  .wait   { animation: in .4s 3.0s both, out .3s 5.6s forwards; }
+  .warn   { animation: in .4s 3.4s both, out .3s 5.6s forwards; }
+
+  /* step 2: how it works */
+  .proc   { animation: in .5s 6.2s both; }
+  .b-pq   { animation: pop .5s ease-out 6.6s both; }
+  .b-dk   { animation: pop .5s ease-out 7.0s both; }
+  .a-sql  { animation: draw .4s ease-in-out 7.4s forwards; }
+  .l-sql  { animation: in .4s 7.6s both; }
+  .a-push { animation: draw .5s ease-in-out 7.9s forwards; }
+  .l-push { animation: in .4s 8.1s both; }
+  .st     { animation: in .4s 8.4s both; }
+  .rg2    { animation: dim .4s 8.4s forwards; }
+  .vec    { animation: in .4s 8.9s both; }
+  .c1 { animation: pop .3s ease-out 9.1s both; }
+  .c2 { animation: pop .3s ease-out 9.2s both; }
+  .c3 { animation: pop .3s ease-out 9.3s both; }
+  .c4 { animation: pop .3s ease-out 9.4s both; }
+  .thr    { animation: in .4s 9.4s both; }
+  .a-res  { animation: draw .4s ease-in-out 9.7s forwards; }
+  .b-res  { animation: pop .5s ease-out 9.9s both; }
+  .b-cav  { animation: pop .5s ease-out 10.4s both; }
+  .flow   { animation: in .3s 10.8s forwards, dash 1s linear 10.8s infinite; }
+
+  .pkt { offset-rotate: 0deg; opacity: 0; }
+  .p1 { offset-path: path("M 450 760 L 630 760");
+        animation: in .1s 1.9s forwards, move .7s ease-in-out 1.9s forwards, out .1s 2.6s forwards; }
+  .p2 { offset-path: path("M 470 720 L 610 720");
+        animation: in .2s 10.9s forwards, move 1.2s ease-in-out 10.9s infinite; }
+  .p3 { offset-path: path("M 790 860 L 790 930");
+        animation: in .2s 11.1s forwards, move 1s ease-in-out 11.1s infinite; }
+
+  @keyframes in   { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes out  { to { opacity: 0; } }
+  @keyframes dim  { to { opacity: .35; } }
+  @keyframes pop  { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes dash { to { stroke-dashoffset: -32; } }
+  @keyframes move { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  g { transform-box: fill-box; transform-origin: center; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="tag">TECH DEEP DIVE · TUESDAY</div>
+  <div class="title t1">A cluster for<br><span>one Parquet query?</span></div>
+  <div class="title t2">DuckDB: SQL<br><span>inside your process.</span></div>
+
+  <svg width="1080" height="1350" viewBox="0 0 1080 1350">
+    <!-- ===== step 2: the process boundary ===== -->
+    <g class="proc">
+      <rect x="90" y="300" width="900" height="800" rx="24" fill="none" stroke="var(--teal)"
+            stroke-width="3" stroke-dasharray="14 10" opacity=".7"/>
+      <text x="118" y="348" font-size="24" font-weight="700" letter-spacing="2" style="fill: var(--teal)">ONE PROCESS</text>
+      <text x="118" y="380" font-size="24" font-weight="700" letter-spacing="2" style="fill: var(--teal)">NO SERVER</text>
+    </g>
+
+    <!-- ===== step 1 arrows ===== -->
+    <path class="draw a-load" pathLength="1" d="M 450 760 L 630 760" style="stroke: var(--red)"/>
+    <path class="draw a-net" pathLength="1" d="M 710 390 L 810 390 L 810 620" style="stroke: var(--red)"/>
+
+    <!-- ===== step 2 arrows ===== -->
+    <path class="draw a-sql" pathLength="1" d="M 660 450 L 660 540"/>
+    <path class="draw a-push" pathLength="1" d="M 470 720 L 610 720" style="stroke: var(--teal)"/>
+    <path class="draw a-res" pathLength="1" d="M 790 860 L 790 930"/>
+    <path class="flow" d="M 470 720 L 610 720"/>
+    <path class="flow" d="M 790 860 L 790 930"/>
+
+    <!-- App (stays) -->
+    <g class="box b-app">
+      <rect class="frame" x="370" y="330" width="340" height="120" rx="18" style="stroke: var(--violet)"/>
+      <text class="name" x="540" y="385" text-anchor="middle">Your app</text>
+      <text class="sub" x="540" y="422" text-anchor="middle">Python · notebook · CLI</text>
+    </g>
+
+    <!-- step 1: files, copied into a remote warehouse -->
+    <g class="box b-fil">
+      <rect class="frame" x="90" y="620" width="360" height="240" rx="18"/>
+      <text class="name" x="270" y="700" text-anchor="middle">events.parquet</text>
+      <text class="sub" x="270" y="740" text-anchor="middle">on S3 or disk</text>
+    </g>
+    <text class="l-load" x="540" y="738" text-anchor="middle" font-size="24" font-weight="700" style="fill: #ffb3b5">load</text>
+    <g class="box b-wh">
+      <rect class="frame" x="630" y="620" width="360" height="240" rx="18"/>
+      <text class="name" x="810" y="700" text-anchor="middle">Warehouse</text>
+      <text class="sub" x="810" y="740" text-anchor="middle">remote cluster</text>
+    </g>
+    <g class="wait">
+      <rect x="660" y="772" width="300" height="56" rx="10" fill="#3a1416" stroke="var(--red)" stroke-width="2"/>
+      <text x="810" y="809" text-anchor="middle" font-size="26" font-weight="600" style="fill: #ffb3b5">waiting on the load</text>
+    </g>
+    <text class="l-net" x="830" y="520" font-size="24" font-weight="700" style="fill: #ffb3b5">network hop</text>
+    <g class="warn">
+      <rect x="90" y="915" width="900" height="120" rx="14" fill="#3a1416" stroke="var(--red)" stroke-width="2"/>
+      <text x="540" y="965" text-anchor="middle" font-size="30" font-weight="700" style="fill: #ffb3b5">A server and a copy of the data</text>
+      <text x="540" y="1007" text-anchor="middle" font-size="30" font-weight="700" style="fill: #ffb3b5">before the first answer.</text>
+    </g>
+
+    <!-- step 2: Parquet read in place -->
+    <text class="l-sql" x="680" y="505" font-size="24" font-weight="700" style="fill: var(--violet-l)">SQL</text>
+    <g class="box b-pq">
+      <rect class="frame" x="110" y="540" width="360" height="320" rx="18" style="stroke: var(--teal)"/>
+      <text class="name" x="290" y="595" text-anchor="middle">events.parquet</text>
+      <rect x="135" y="625" width="310" height="56" rx="10" fill="#0f3b38"/>
+      <text x="155" y="662" font-size="26" font-weight="600">row group 1</text>
+      <g class="rg2">
+        <rect x="135" y="700" width="310" height="56" rx="10" fill="#2a2048"/>
+        <text x="155" y="737" font-size="26" font-weight="600">row group 2</text>
+      </g>
+      <rect x="135" y="775" width="310" height="56" rx="10" fill="#0f3b38"/>
+      <text x="155" y="812" font-size="26" font-weight="600">row group 3</text>
+    </g>
+    <g class="st">
+      <text x="425" y="662" text-anchor="end" font-size="24" font-weight="700" style="fill: var(--teal)">read</text>
+      <text x="425" y="737" text-anchor="end" font-size="24" font-weight="700" style="fill: var(--muted)">skipped</text>
+      <text x="425" y="812" text-anchor="end" font-size="24" font-weight="700" style="fill: var(--teal)">read</text>
+    </g>
+    <text class="l-push" x="540" y="692" text-anchor="middle" font-size="22" font-weight="700" style="fill: var(--teal)">pushdown</text>
+
+    <!-- step 2: the engine -->
+    <g class="box b-dk">
+      <rect class="frame" x="610" y="540" width="360" height="320" rx="18" style="stroke: var(--violet)"/>
+      <text class="name" x="790" y="595" text-anchor="middle" style="fill: var(--violet-l)">DuckDB</text>
+      <text class="sub" x="790" y="632" text-anchor="middle">in-process engine</text>
+    </g>
+    <g class="vec">
+      <rect x="635" y="655" width="310" height="56" rx="10" fill="#0f3b38"/>
+      <text x="790" y="692" text-anchor="middle" font-size="26" font-weight="600" style="fill: var(--teal)">vectors of 2,048</text>
+    </g>
+    <rect class="c1" x="640" y="738" width="65" height="26" rx="6" fill="var(--violet)"/>
+    <rect class="c2" x="715" y="738" width="65" height="26" rx="6" fill="var(--violet)"/>
+    <rect class="c3" x="790" y="738" width="65" height="26" rx="6" fill="var(--violet)"/>
+    <rect class="c4" x="865" y="738" width="65" height="26" rx="6" fill="var(--violet)"/>
+    <text class="thr" x="790" y="815" text-anchor="middle" font-size="22" style="fill: var(--muted)">parallel over row groups</text>
+
+    <!-- step 2: result and the caveat -->
+    <g class="box b-res">
+      <rect class="frame" x="610" y="930" width="360" height="110" rx="18" style="stroke: var(--teal)"/>
+      <text class="name" x="790" y="978" text-anchor="middle">DataFrame</text>
+      <text class="sub" x="790" y="1014" text-anchor="middle">Arrow · no network hop</text>
+    </g>
+    <g class="box b-cav">
+      <rect class="frame" x="110" y="930" width="360" height="110" rx="18" style="stroke-dasharray: 10 8"/>
+      <text class="name" x="290" y="978" text-anchor="middle" style="font-size: 32px; fill: var(--muted)">1 writer process</text>
+      <text class="sub" x="290" y="1014" text-anchor="middle">per database file</text>
+    </g>
+
+    <!-- moving packets -->
+    <circle class="pkt p1" r="13" fill="var(--red)"/>
+    <circle class="pkt p2" r="13" fill="var(--teal)"/>
+    <circle class="pkt p3" r="13" fill="var(--teal)"/>
+  </svg>
+
+  <div class="bottom">Ship the engine, <span>not the data.</span></div>
+  <div class="brand">geminislabs.com</div>
+  <div class="step s1">1 / 2 · the problem</div>
+  <div class="step s2">2 / 2 · how it works</div>
+</body>
+</html>

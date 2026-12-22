@@ -1,0 +1,8 @@
+{
+  "voice": "am_michael",
+  "segments": [
+    {"at": 0.4, "say": "Do you really need a cluster to query Parquet files?"},
+    {"at": 6.05, "say": "Duck D B runs in your app, reading only what matters."},
+    {"at": 11.8, "say": "Ship the engine, not the data."}
+  ]
+}
