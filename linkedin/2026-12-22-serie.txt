@@ -1,0 +1,16 @@
+Every token an LLM writes is a weighted dice roll. Your sampling settings decide how the dice are loaded.
+
+At each step the model scores every token in its vocabulary, softmax turns those scores into probabilities, and a sampler picks one. Four ways to pick:
+
+→ Greedy: always take the most likely token. Deterministic and fine for short extraction, but long outputs drift into repetition.
+→ Temperature: divide the scores by T before softmax. T below 1 sharpens the distribution, above 1 flattens it, and T near 0 behaves like greedy.
+→ Top-k: keep only the k most likely tokens, renormalize, sample. It cuts the long tail of nonsense, but a fixed k is too wide when the model is sure and too narrow when it isn't.
+→ Top-p (nucleus): keep the smallest set of tokens whose probabilities add up to p. One token when the model is confident, dozens when it isn't. That adaptivity is why Holtzman et al. proposed it.
+
+The non-obvious part: temperature 0 doesn't buy you identical outputs from a hosted API. Thinking Machines showed the main cause is batching: your request's math depends on how many other requests share the batch, and that changes with server load. If you need reproducibility, store outputs instead of planning to regenerate them.
+
+Part 1 of 2 — Thursday: one token's full trip, from logits through the sampler into the KV cache.
+
+What temperature and top-p do you run for agents versus chat, and how did you choose them?
+
+#LLM #LLMInference #GenerativeAI #MachineLearning

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="format" content="gif">
+<meta name="duration" content="3">
+<meta name="size" content="1080x1350">
+<title>Serie 2026-12-22 (1/2): 4 LLM Sampling Methods</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:#fbfaf7;font-family:Inter,sans-serif;color:#111827;position:relative;overflow:hidden}
+.tag{position:absolute;left:40px;top:30px;font-size:20px;font-weight:800;letter-spacing:3px;color:#ea580c}
+h1{position:absolute;left:0;right:0;top:62px;text-align:center;font-size:60px;font-weight:900;letter-spacing:-1.5px}
+h1 .hl{background:#2563eb;color:#fff;padding:0 14px;border-radius:6px}
+.chip{position:absolute;left:50%;transform:translateX(-50%);top:150px;display:flex;align-items:center;gap:10px;background:#1e3a8a;color:#fff;border-radius:30px;padding:5px 18px 5px 5px}
+.chip img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#dbeafe}
+.chip b{font-size:18px;display:block;line-height:1.1}
+.chip span{font-size:14px;color:#bfdbfe}
+.row{position:absolute;left:40px;width:1000px;height:252px;border:2px solid #e5e7eb;border-radius:16px;background:#fff}
+.left{position:absolute;left:0;top:0;bottom:0;width:230px;border-radius:14px 0 0 14px;padding:16px 18px}
+.num{font-size:30px;font-weight:900;color:rgba(17,24,39,.35)}
+.ico{position:absolute;right:16px;top:14px;width:64px;height:64px}
+.name{margin-top:52px;font-size:28px;font-weight:900;line-height:1.05}
+.desc{margin-top:8px;font-size:18px;line-height:1.25;color:#374151}
+.right{position:absolute;right:0;top:0;bottom:0;width:270px;border-left:2px dashed #e5e7eb;padding:16px 18px;background:#f6fbf7;border-radius:0 14px 14px 0}
+.best{font-size:20px;font-weight:800}
+.pill{display:inline-block;margin-top:8px;background:#111827;color:#fff;font-size:19px;font-weight:800;padding:5px 14px;border-radius:8px}
+.formula{margin-top:10px;font-family:"DejaVu Sans Mono",monospace;font-size:17px;border:2px solid #d1d5db;background:#fff;border-radius:8px;padding:6px 8px;text-align:center}
+.note{margin-top:9px;font-size:17px;line-height:1.25;color:#374151}
+svg.d{position:absolute;left:240px;top:0;width:480px;height:248px;overflow:visible}
+svg text{font-family:Inter,sans-serif}
+.lbl{font-size:18px;font-weight:700;fill:#111827}
+.sm{font-size:16px;font-weight:600;fill:#4b5563}
+.mono{font-family:"DejaVu Sans Mono",monospace;font-size:16px;fill:#111827}
+.box{fill:#fff;stroke:#111827;stroke-width:2.5}
+.flow{fill:none;stroke:#9ca3af;stroke-width:2.5;stroke-dasharray:7 7;animation:dash 3s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-42}}
+.dot{offset-rotate:0deg;animation:move 3s linear infinite}
+@keyframes move{0%{offset-distance:0%}100%{offset-distance:100%}}
+.blink{animation:blink 3s steps(1) infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.25}}
+.foot{position:absolute;left:40px;right:40px;bottom:26px;display:flex;justify-content:space-between;font-size:18px;color:#6b7280;font-weight:600}
+.tk{font-size:16px;font-weight:600;fill:#4b5563;text-anchor:middle}
+.pv{font-family:"DejaVu Sans Mono",monospace;font-size:16px;fill:#111827;text-anchor:middle}
+</style></head><body>
+<div class="tag">SERIES · LLM SAMPLING · 1/2</div>
+<h1>4 LLM <span class="hl">Sampling</span> Methods</h1>
+<div class="chip"><img src="../avatar/panda_saluda.png" alt=""><div><b>Jesús Cabrera</b><span>geminislabs.com</span></div></div>
+
+<!-- 01 GREEDY -->
+<div class="row" style="top:215px">
+  <div class="left" style="background:#dff6f8">
+    <div class="num">01</div>
+    <svg class="ico" viewBox="0 0 64 64"><path d="M8 56h48" stroke="#0e7490" stroke-width="3"/><rect x="12" y="14" width="10" height="42" fill="#16a34a" stroke="#0e7490" stroke-width="2"/><rect x="27" y="32" width="10" height="24" fill="#fff" stroke="#0e7490" stroke-width="2"/><rect x="42" y="44" width="10" height="12" fill="#fff" stroke="#0e7490" stroke-width="2"/><path d="M17 4v7M13 8l4 4 4-4" fill="none" stroke="#0e7490" stroke-width="3"/></svg>
+    <div class="name">Greedy<br>Decoding</div>
+    <div class="desc">Always take the single most likely token.</div>
+  </div>
+  <svg class="d" viewBox="0 0 480 248">
+    <text class="sm" x="20" y="30">"The cat sat on the ___"</text>
+    <rect x="20" y="80" width="32" height="110" rx="3" fill="#86efac" stroke="#15803d" stroke-width="2"/>
+    <rect x="66" y="129" width="32" height="61" rx="3" fill="#e5e7eb"/>
+    <rect x="112" y="153" width="32" height="37" rx="3" fill="#e5e7eb"/>
+    <rect x="158" y="166" width="32" height="24" rx="3" fill="#e5e7eb"/>
+    <rect x="204" y="178" width="32" height="12" rx="3" fill="#e5e7eb"/>
+    <path d="M14 190H242" stroke="#111827" stroke-width="2"/>
+    <text class="pv" x="36" y="72">.45</text><text class="pv" x="82" y="121">.25</text><text class="pv" x="128" y="145">.15</text><text class="pv" x="174" y="158">.10</text><text class="pv" x="220" y="170">.05</text>
+    <text class="tk" x="36" y="212">mat</text><text class="tk" x="82" y="212">rug</text><text class="tk" x="128" y="212">sofa</text><text class="tk" x="174" y="212">floor</text><text class="tk" x="220" y="212">moon</text>
+    <text class="sm" x="150" y="58">argmax</text>
+    <path class="flow" d="M56 90 C 150 70, 260 90, 350 120"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M56 90 C 150 70, 260 90, 350 120')"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M56 90 C 150 70, 260 90, 350 120');animation-delay:-1.5s"/>
+    <rect x="352" y="98" width="110" height="44" rx="8" class="box"/><text class="mono" x="389" y="126">mat</text>
+    <text class="sm" x="262" y="172">same input → same pick</text>
+    <text class="sm" x="262" y="236" style="fill:#b91c1c">long text → loops</text>
+  </svg>
+  <div class="right"><div class="best">Best for:</div><div class="pill">Short, exact</div><div class="formula">next = argmax p(x)</div><div class="note">Fine for extraction and labels. Long outputs drift into repetition.</div></div>
+</div>
+
+<!-- 02 TEMPERATURE -->
+<div class="row" style="top:483px">
+  <div class="left" style="background:#fde7ea">
+    <div class="num">02</div>
+    <svg class="ico" viewBox="0 0 64 64"><rect x="26" y="6" width="12" height="38" rx="6" fill="#fff" stroke="#be123c" stroke-width="3"/><circle cx="32" cy="50" r="10" fill="#fda4af" stroke="#be123c" stroke-width="3"/><rect x="30" y="22" width="4" height="22" fill="#be123c"/><path d="M42 14h8M42 24h6M42 34h8" stroke="#be123c" stroke-width="3"/></svg>
+    <div class="name">Temperature<br>Scaling</div>
+    <div class="desc">Divide the logits by T before the softmax.</div>
+  </div>
+  <svg class="d" viewBox="0 0 480 248">
+    <rect x="170" y="12" width="140" height="40" rx="8" class="box"/><text class="mono" x="183" y="38">softmax(z/T)</text>
+    <text class="sm" x="8" y="38">T → 0 ≈ greedy</text>
+    <path class="flow" d="M210 54 C 180 76, 120 76, 104 100"/>
+    <path class="flow" d="M270 54 C 300 76, 350 90, 360 140"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M210 54 C 180 76, 120 76, 104 100')"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M210 54 C 180 76, 120 76, 104 100');animation-delay:-1.5s"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M270 54 C 300 76, 350 90, 360 140')"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M270 54 C 300 76, 350 90, 360 140');animation-delay:-1.5s"/>
+    <rect x="30" y="106" width="24" height="94" rx="3" fill="#fda4af" stroke="#be123c" stroke-width="2"/>
+    <rect x="64" y="177" width="24" height="23" rx="3" fill="#fecdd3"/>
+    <rect x="98" y="192" width="24" height="8" rx="2" fill="#fecdd3"/>
+    <rect x="132" y="196" width="24" height="4" rx="2" fill="#fecdd3"/>
+    <rect x="166" y="197" width="24" height="3" rx="1" fill="#fecdd3"/>
+    <path d="M22 200H198" stroke="#111827" stroke-width="2"/>
+    <rect x="280" y="161" width="24" height="39" rx="3" fill="#fda4af" stroke="#be123c" stroke-width="2"/>
+    <rect x="314" y="169" width="24" height="31" rx="3" fill="#fecdd3"/>
+    <rect x="348" y="175" width="24" height="25" rx="3" fill="#fecdd3"/>
+    <rect x="382" y="180" width="24" height="20" rx="3" fill="#fecdd3"/>
+    <rect x="416" y="184" width="24" height="16" rx="3" fill="#fecdd3"/>
+    <path d="M272 200H448" stroke="#111827" stroke-width="2"/>
+    <text class="lbl" x="110" y="228" text-anchor="middle">T = 0.5 → sharp</text>
+    <text class="lbl" x="360" y="228" text-anchor="middle">T = 1.5 → flat</text>
+  </svg>
+  <div class="right"><div class="best">Best for:</div><div class="pill">Tuning variety</div><div class="formula">p = softmax(z / T)</div><div class="note">Low T: safe, repetitive. High T: rare tokens get a real chance.</div></div>
+</div>
+
+<!-- 03 TOP-K -->
+<div class="row" style="top:751px">
+  <div class="left" style="background:#ece7fa">
+    <div class="num">03</div>
+    <svg class="ico" viewBox="0 0 64 64"><path d="M8 56h48" stroke="#6d28d9" stroke-width="3"/><rect x="12" y="20" width="10" height="36" fill="#c4b5fd" stroke="#6d28d9" stroke-width="2"/><rect x="26" y="32" width="10" height="24" fill="#c4b5fd" stroke="#6d28d9" stroke-width="2"/><rect x="42" y="44" width="10" height="12" fill="#fff" stroke="#d1d5db" stroke-width="2"/><rect x="7" y="10" width="34" height="50" rx="4" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="5 3"/></svg>
+    <div class="name">Top-k<br>Sampling</div>
+    <div class="desc">Sample only from the k most likely tokens.</div>
+  </div>
+  <svg class="d" viewBox="0 0 480 248">
+    <rect x="10" y="54" width="94" height="166" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="3" stroke-dasharray="8 5"/>
+    <text class="lbl" x="14" y="42" style="fill:#b45309">keep k = 2</text>
+    <rect x="20" y="96" width="32" height="94" rx="3" fill="#c4b5fd" stroke="#6d28d9" stroke-width="2"/>
+    <rect x="66" y="138" width="32" height="52" rx="3" fill="#c4b5fd" stroke="#6d28d9" stroke-width="2"/>
+    <rect x="112" y="159" width="32" height="31" rx="3" fill="#fee2e2"/>
+    <rect x="158" y="170" width="32" height="20" rx="3" fill="#fee2e2"/>
+    <rect x="204" y="180" width="32" height="10" rx="3" fill="#fee2e2"/>
+    <path d="M14 190H242" stroke="#111827" stroke-width="2"/>
+    <text class="pv" x="36" y="88">.45</text><text class="pv" x="82" y="130">.25</text><text class="pv" x="128" y="151">.15</text><text class="pv" x="174" y="162">.10</text><text class="pv" x="220" y="172">.05</text>
+    <text class="tk" x="36" y="212">mat</text><text class="tk" x="82" y="212">rug</text><text class="tk" x="128" y="212" style="fill:#b91c1c">sofa</text><text class="tk" x="174" y="212" style="fill:#b91c1c">floor</text><text class="tk" x="220" y="212" style="fill:#b91c1c">moon</text>
+    <path class="flow" d="M110 110 C 180 110, 240 110, 300 110"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M110 110 C 180 110, 240 110, 300 110')"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M110 110 C 180 110, 240 110, 300 110');animation-delay:-1.5s"/>
+    <rect x="302" y="74" width="160" height="104" rx="8" class="box"/>
+    <text class="lbl" x="318" y="100">renormalize</text>
+    <text class="mono" x="330" y="132">mat .64</text>
+    <text class="mono" x="330" y="160">rug .36</text>
+    <text class="sm" x="264" y="236" style="fill:#b91c1c">tail of 3 tokens cut</text>
+  </svg>
+  <div class="right"><div class="best">Best for:</div><div class="pill">Cutting the tail</div><div class="formula">keep top k, renorm</div><div class="note">Fixed k: too wide when the model is sure, too narrow when not.</div></div>
+</div>
+
+<!-- 04 TOP-P -->
+<div class="row" style="top:1019px">
+  <div class="left" style="background:#e3f5e8">
+    <div class="num">04</div>
+    <svg class="ico" viewBox="0 0 64 64"><circle cx="32" cy="34" r="24" fill="#fff" stroke="#15803d" stroke-width="3"/><path d="M32 34V10A24 24 0 1 1 9 41z" fill="#86efac" stroke="#15803d" stroke-width="3"/></svg>
+    <div class="name">Top-p<br>(Nucleus)</div>
+    <div class="desc">Keep the fewest tokens that sum to p.</div>
+  </div>
+  <svg class="d" viewBox="0 0 480 248">
+    <text class="lbl" x="20" y="38">unsure → mat, rug, sofa</text>
+    <text class="mono" x="384" y="38" style="fill:#b45309">p = 0.8</text>
+    <rect x="20" y="50" width="198" height="40" fill="#86efac" stroke="#15803d" stroke-width="2"/>
+    <rect x="218" y="50" width="110" height="40" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+    <rect x="328" y="50" width="66" height="40" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <rect x="394" y="50" width="44" height="40" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+    <rect x="438" y="50" width="22" height="40" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+    <text class="mono" x="80" y="76">mat .45</text><text class="mono" x="236" y="76">rug .25</text>
+    <path class="flow" d="M20 108 H394" style="stroke:#f59e0b"/>
+    <circle r="6" fill="#f59e0b" class="dot" style="offset-path:path('M20 108 H394')"/>
+    <circle r="6" fill="#f59e0b" class="dot" style="offset-path:path('M20 108 H394');animation-delay:-1.5s"/>
+    <text class="lbl" x="20" y="152">sure → mat only</text>
+    <rect x="20" y="164" width="396" height="40" fill="#86efac" stroke="#15803d" stroke-width="2"/>
+    <rect x="416" y="164" width="44" height="40" fill="#f3f4f6" stroke="#9ca3af" stroke-width="2"/>
+    <text class="mono" x="180" y="190">mat .90</text>
+    <path class="flow" d="M20 222 H416" style="stroke:#f59e0b"/>
+    <circle r="6" fill="#f59e0b" class="dot" style="offset-path:path('M20 222 H416')"/>
+    <circle r="6" fill="#f59e0b" class="dot" style="offset-path:path('M20 222 H416');animation-delay:-1.5s"/>
+    <line x1="372" y1="46" x2="372" y2="96" stroke="#dc2626" stroke-width="3" class="blink"/>
+    <line x1="372" y1="160" x2="372" y2="208" stroke="#dc2626" stroke-width="3" class="blink"/>
+  </svg>
+  <div class="right"><div class="best">Best for:</div><div class="pill">Open-ended text</div><div class="formula">Σ p(sorted) ≥ p</div><div class="note">The pool adapts: one token when sure, many when unsure.</div></div>
+</div>
+
+<div class="foot"><span>geminislabs.com</span><span>Part 2 on Thursday: one token's full trip</span></div>
+</body></html>
