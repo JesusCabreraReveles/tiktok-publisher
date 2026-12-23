@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="duration" content="15">
+<meta name="size" content="1080x1350">
+<title>A dead agent is not a dead server</title>
+<style>
+  :root {
+    --bg: #0c1a13; --panel: #13281d; --line: #2c5a40;
+    --green: #2ecc71; --lime: #c6f432; --text: #eaf5ee; --muted: #8fb5a0; --red: #ff5a5f;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1350px; background: var(--bg); overflow: hidden; }
+  body { font-family: "Inter", "DejaVu Sans", sans-serif; color: var(--text); position: relative; }
+  .grid { position: absolute; inset: 0;
+    background-image: radial-gradient(circle, #1d3a2a 2px, transparent 2.5px);
+    background-size: 44px 44px; opacity: .55; }
+  .tag { position: absolute; left: 80px; top: 70px; font-size: 28px; font-weight: 700;
+    letter-spacing: 4px; color: var(--lime); animation: in .5s ease-out 0s both; }
+  .title { position: absolute; left: 80px; top: 120px; width: 920px; font-size: 72px;
+    font-weight: 800; line-height: 1.05; letter-spacing: -1px; }
+  .t1 { animation: in .5s ease-out .1s both, out .4s ease-in 6s forwards; }
+  .t2 { animation: in .5s ease-out 6.45s both; }
+  .t2 span, .t1 span { color: var(--lime); }
+  .bottom { position: absolute; left: 80px; right: 80px; top: 1215px; font-size: 40px;
+    font-weight: 700; text-align: center; animation: in .6s ease-out 11.2s both; }
+  .bottom span { color: var(--lime); }
+  .brand { position: absolute; left: 80px; bottom: 34px; font-size: 22px; color: var(--muted);
+    animation: in .5s 0s both; }
+  .step { position: absolute; right: 80px; bottom: 34px; font-size: 22px; color: var(--muted); }
+  .s1 { animation: in .3s 0s both, out .3s 6s forwards; }
+  .s2 { animation: in .3s 6.45s both; }
+  svg { position: absolute; left: 0; top: 0; }
+  svg text { font-family: "Inter", "DejaVu Sans", sans-serif; fill: var(--text); }
+
+  .box rect.frame { fill: var(--panel); stroke: var(--line); stroke-width: 3; }
+  .box .name { font-size: 34px; font-weight: 700; }
+  .box .sub { font-size: 24px; fill: var(--muted); }
+  .chip { fill: #1b3a29; }
+  .chiptxt { font-size: 24px; font-weight: 600; }
+
+  .draw { fill: none; stroke: var(--green); stroke-width: 6; stroke-linecap: round;
+    stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .flow { fill: none; stroke: var(--lime); stroke-width: 6; stroke-linecap: round;
+    stroke-dasharray: .03 .05; opacity: 0; }
+
+  /* 1 / 2 · the problem */
+  .b-scan { animation: pop .5s ease-out .5s both, out .3s 6s forwards; }
+  .b-sa   { animation: pop .5s ease-out .8s both; }
+  .b-sb   { animation: pop .5s ease-out 1s both; }
+  .b-sc   { animation: pop .5s ease-out 1.2s both; }
+  .a-scan { animation: draw .6s ease-in-out 1.6s forwards, out .3s 6s forwards; }
+  .crash  { animation: pop .3s ease-out 2.9s both; }
+  .down   { animation: in .3s 3.4s both, out .3s 6s forwards; }
+  .lost   { animation: in .4s 3.8s both, out .3s 6s forwards; }
+
+  /* 2 / 2 · the fix */
+  .b-ctl  { animation: pop .5s ease-out 6.5s both; }
+  .a-prb  { stroke: var(--lime); animation: draw .6s ease-in-out 7s forwards; }
+  .ok     { animation: pop .4s ease-out 8.3s both; }
+  .b-cli  { animation: pop .5s ease-out 9s both; }
+  .a-cli  { animation: draw .5s ease-in-out 9.4s forwards; }
+  .flow   { animation: in .3s 9.9s forwards, dash 1s linear 9.9s infinite; }
+
+  .pkt { offset-rotate: 0deg; opacity: 0; }
+  .ps  { animation: in .1s 2.2s forwards, move .7s ease-in-out 2.2s forwards, out .1s 2.9s forwards; }
+  .pp  { animation: in .1s 7.6s forwards, move .7s ease-in-out 7.6s forwards, out .1s 8.3s forwards; }
+  .pc  { animation: in .2s 9.9s forwards, move 1.6s ease-in-out 9.9s infinite; }
+  .top-l { offset-path: path("M 540 450 L 540 530 L 220 530 L 220 600"); }
+  .top-c { offset-path: path("M 540 450 L 540 600"); }
+  .top-r { offset-path: path("M 540 450 L 540 530 L 860 530 L 860 600"); }
+  .bot-l { offset-path: path("M 360 1055 L 220 1055 L 220 860"); }
+  .bot-c { offset-path: path("M 540 1010 L 540 860"); }
+  .bot-r { offset-path: path("M 720 1055 L 860 1055 L 860 860"); }
+
+  @keyframes in   { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes out  { to { opacity: 0; } }
+  @keyframes pop  { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes dash { to { stroke-dashoffset: -.08; } }
+  @keyframes move { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  g { transform-box: fill-box; transform-origin: center; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="tag">ARCHITECTURE · WEDNESDAY</div>
+  <div class="title t1">The monitor died.<br><span>So did the servers.</span></div>
+  <div class="title t2">The fix: verify,<br><span>then drain slowly.</span></div>
+
+  <svg width="1080" height="1350" viewBox="0 0 1080 1350">
+    <!-- arrows (under the boxes) -->
+    <path class="draw a-scan" pathLength="1" d="M 540 450 L 540 530 L 220 530 L 220 600"/>
+    <path class="draw a-scan" pathLength="1" d="M 540 450 L 540 600"/>
+    <path class="draw a-scan" pathLength="1" d="M 540 450 L 540 530 L 860 530 L 860 600"/>
+    <path class="draw a-prb" pathLength="1" d="M 540 450 L 540 530 L 220 530 L 220 600"/>
+    <path class="draw a-prb" pathLength="1" d="M 540 450 L 540 600"/>
+    <path class="draw a-prb" pathLength="1" d="M 540 450 L 540 530 L 860 530 L 860 600"/>
+    <path class="draw a-cli" pathLength="1" d="M 360 1055 L 220 1055 L 220 860"/>
+    <path class="draw a-cli" pathLength="1" d="M 540 1010 L 540 860"/>
+    <path class="draw a-cli" pathLength="1" d="M 720 1055 L 860 1055 L 860 860"/>
+    <path class="flow" pathLength="1" d="M 360 1055 L 220 1055 L 220 860"/>
+    <path class="flow" pathLength="1" d="M 540 1010 L 540 860"/>
+    <path class="flow" pathLength="1" d="M 720 1055 L 860 1055 L 860 860"/>
+
+    <!-- top box, problem: the scan -->
+    <g class="box b-scan">
+      <rect class="frame" x="300" y="310" width="480" height="140" rx="18" style="stroke: var(--red)"/>
+      <text class="name" x="540" y="370" text-anchor="middle">Security Scan</text>
+      <text class="sub" x="540" y="410" text-anchor="middle">routine · authorized</text>
+    </g>
+
+    <!-- top box, fix: the controller -->
+    <g class="box b-ctl">
+      <rect class="frame" x="300" y="310" width="480" height="140" rx="18" style="stroke: var(--lime)"/>
+      <text class="name" x="540" y="358" text-anchor="middle">Health Controller</text>
+      <text class="sub" x="540" y="395" text-anchor="middle">agent down? probe storage first</text>
+      <text class="sub" x="540" y="430" text-anchor="middle" style="fill: var(--lime)">pull max 1 server at a time</text>
+    </g>
+
+    <!-- storage servers -->
+    <g class="box b-sa">
+      <rect class="frame" x="80" y="600" width="280" height="260" rx="18"/>
+      <text class="name" x="220" y="652" text-anchor="middle">Storage A</text>
+      <rect class="chip" x="110" y="685" width="220" height="56" rx="10"/>
+      <text class="chiptxt" x="130" y="722">Host Agent</text>
+      <rect class="chip" x="110" y="765" width="220" height="56" rx="10"/>
+      <text class="chiptxt" x="130" y="802">Storage</text>
+    </g>
+    <g class="box b-sb">
+      <rect class="frame" x="400" y="600" width="280" height="260" rx="18"/>
+      <text class="name" x="540" y="652" text-anchor="middle">Storage B</text>
+      <rect class="chip" x="430" y="685" width="220" height="56" rx="10"/>
+      <text class="chiptxt" x="450" y="722">Host Agent</text>
+      <rect class="chip" x="430" y="765" width="220" height="56" rx="10"/>
+      <text class="chiptxt" x="450" y="802">Storage</text>
+    </g>
+    <g class="box b-sc">
+      <rect class="frame" x="720" y="600" width="280" height="260" rx="18"/>
+      <text class="name" x="860" y="652" text-anchor="middle">Storage C</text>
+      <rect class="chip" x="750" y="685" width="220" height="56" rx="10"/>
+      <text class="chiptxt" x="770" y="722">Host Agent</text>
+      <rect class="chip" x="750" y="765" width="220" height="56" rx="10"/>
+      <text class="chiptxt" x="770" y="802">Storage</text>
+    </g>
+
+    <!-- agents crash (stay crashed: the defect is still there) -->
+    <g class="crash">
+      <circle cx="306" cy="713" r="17" fill="var(--red)"/>
+      <path d="M 299 706 L 313 720 M 313 706 L 299 720" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g class="crash">
+      <circle cx="626" cy="713" r="17" fill="var(--red)"/>
+      <path d="M 619 706 L 633 720 M 633 706 L 619 720" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g class="crash">
+      <circle cx="946" cy="713" r="17" fill="var(--red)"/>
+      <path d="M 939 706 L 953 720 M 953 706 L 939 720" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- servers pulled offline -->
+    <g class="down">
+      <rect x="80" y="600" width="280" height="260" rx="18" fill="none" stroke="var(--red)" stroke-width="4"/>
+      <rect x="400" y="600" width="280" height="260" rx="18" fill="none" stroke="var(--red)" stroke-width="4"/>
+      <rect x="720" y="600" width="280" height="260" rx="18" fill="none" stroke="var(--red)" stroke-width="4"/>
+      <rect x="110" y="765" width="220" height="56" rx="10" fill="#3a1416" stroke="var(--red)" stroke-width="2"/>
+      <text x="220" y="802" text-anchor="middle" font-size="24" font-weight="800" style="fill: #ffb3b5">OFFLINE</text>
+      <rect x="430" y="765" width="220" height="56" rx="10" fill="#3a1416" stroke="var(--red)" stroke-width="2"/>
+      <text x="540" y="802" text-anchor="middle" font-size="24" font-weight="800" style="fill: #ffb3b5">OFFLINE</text>
+      <rect x="750" y="765" width="220" height="56" rx="10" fill="#3a1416" stroke="var(--red)" stroke-width="2"/>
+      <text x="860" y="802" text-anchor="middle" font-size="24" font-weight="800" style="fill: #ffb3b5">OFFLINE</text>
+    </g>
+    <g class="lost">
+      <rect x="240" y="890" width="600" height="60" rx="12" fill="#3a1416" stroke="var(--red)" stroke-width="2"/>
+      <text x="540" y="929" text-anchor="middle" font-size="26" font-weight="700" style="fill: #ffb3b5">agent down = server pulled offline</text>
+    </g>
+
+    <!-- probe says storage is fine: keep serving -->
+    <g class="ok">
+      <circle cx="306" cy="793" r="17" fill="var(--green)"/>
+      <path d="M 298 793 L 304 799 L 315 787" fill="none" stroke="#0c1a13" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g class="ok">
+      <circle cx="626" cy="793" r="17" fill="var(--green)"/>
+      <path d="M 618 793 L 624 799 L 635 787" fill="none" stroke="#0c1a13" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g class="ok">
+      <circle cx="946" cy="793" r="17" fill="var(--green)"/>
+      <path d="M 938 793 L 944 799 L 955 787" fill="none" stroke="#0c1a13" stroke-width="4" stroke-linecap="round"/>
+    </g>
+
+    <!-- clients -->
+    <g class="box b-cli">
+      <rect class="frame" x="360" y="1010" width="360" height="90" rx="18"/>
+      <text class="name" x="540" y="1050" text-anchor="middle" font-size="30">Clients</text>
+      <text class="sub" x="540" y="1082" text-anchor="middle" font-size="22">storage requests</text>
+    </g>
+
+    <!-- moving packets (only on paths between boxes) -->
+    <circle class="pkt ps top-l" r="13" fill="var(--red)"/>
+    <circle class="pkt ps top-c" r="13" fill="var(--red)"/>
+    <circle class="pkt ps top-r" r="13" fill="var(--red)"/>
+    <circle class="pkt pp top-l" r="13" fill="var(--lime)"/>
+    <circle class="pkt pp top-c" r="13" fill="var(--lime)"/>
+    <circle class="pkt pp top-r" r="13" fill="var(--lime)"/>
+    <circle class="pkt pc bot-l" r="13" fill="var(--lime)"/>
+    <circle class="pkt pc bot-c" r="13" fill="var(--lime)"/>
+    <circle class="pkt pc bot-r" r="13" fill="var(--lime)"/>
+  </svg>
+
+  <div class="bottom">A dead agent ≠ <span>a dead server.</span></div>
+  <div class="brand">geminislabs.com</div>
+  <div class="step s1">1 / 2 · the problem</div>
+  <div class="step s2">2 / 2 · the fix</div>
+</body>
+</html>

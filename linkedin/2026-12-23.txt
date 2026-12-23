@@ -1,0 +1,21 @@
+Azure's December 13 storage outage started with a security scan. Not an attack. Microsoft's own, authorized one.
+
+Per Microsoft's preliminary post-incident review, the scan triggered a latent defect in the Host Agent, the service on each server that manages its health. The agent stopped on a subset of servers, and the platform is designed to take a server offline when that happens. Those servers stopped serving storage requests until the agent was reset. The scan ended about an hour in; full recovery came the next day. Microsoft says data durability was never at risk.
+
+I won't guess at Azure's internals. But the pattern is common: the thing that watches the server becomes the thing that takes it down.
+
+What I want in any fleet with automatic eviction:
+→ Treat a silent agent as "unknown", not "dead". Probe the data path before draining.
+→ Cap how many nodes automation can pull at once, per cluster.
+→ Roll out scans and agents like code: small scope first.
+
+A dead agent isn't a dead server.
+
+When did your monitoring last cause an outage?
+
+#SoftwareArchitecture #SRE #Resilience #DistributedSystems #Observability
+
+—
+Geminislabs: https://geminislabs.com/
+Clash of Egos: https://clashofegos.lol/
+My books: search "Jesús Cabrera Reveles" on Amazon

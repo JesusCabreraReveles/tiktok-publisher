@@ -1,0 +1,8 @@
+{
+  "voice": "am_michael",
+  "segments": [
+    {"at": 0.5, "say": "Event pipelines break at the edges, not the broker."},
+    {"at": 5.4, "say": "My book: contracts, state, time, and resilient event flows."},
+    {"at": 9.9, "say": "It's on Amazon. Search Jesús Cabrera Reveles."}
+  ]
+}

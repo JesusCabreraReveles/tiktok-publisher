@@ -1,0 +1,22 @@
+Event-driven systems rarely fail at the broker. They fail at the edges: a producer renames a field, a consumer assumes order, a late event changes a number someone already reported.
+
+I wrote "Event-Driven Architecture for Real-Time Telemetry: A Field Playbook for Contracts, State, Time, and Resilient Event Flows" for the engineers who build and operate these pipelines.
+
+The subtitle is the map:
+→ Contracts between producers and consumers
+→ State that stays correct as events keep coming
+→ Time: late and out-of-order events
+→ Event flows that keep working when parts fail
+
+It's a field playbook written by a practitioner, for systems that are already in production.
+
+https://www.amazon.com.mx/dp/B0HFTBY42R
+
+Which one bites your team more often: contracts, state, or time?
+
+#EventDrivenArchitecture #Telemetry #IoT #SoftwareArchitecture #StreamProcessing
+
+—
+Geminislabs: https://geminislabs.com/
+Clash of Egos: https://clashofegos.lol/
+My books: search "Jesús Cabrera Reveles" on Amazon

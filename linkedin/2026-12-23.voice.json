@@ -1,0 +1,8 @@
+{
+  "voice": "am_michael",
+  "segments": [
+    {"at": 0.4, "say": "A scan crashed the health agent. The servers went offline too."},
+    {"at": 6.45, "say": "The fix: verify first. Drain one at a time."},
+    {"at": 11.2, "say": "A dead agent isn't a dead server."}
+  ]
+}
