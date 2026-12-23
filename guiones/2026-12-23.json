@@ -1,0 +1,15 @@
+{
+  "lang": "es",
+  "tag": "ARQUITECTURA · MIÉRCOLES",
+  "brand": "geminislabs.com",
+  "caption": "Wise pasó de un monolito a más de 900 microservicios sin reescribirlo todo. Tres lecciones de su arquitectura.",
+  "hashtags": ["#tecnologia", "#programacion", "#arquitecturadesoftware", "#techtok"],
+  "slides": [
+    {"screen": "¿Reescribir todo para poder crecer?", "say": "¿Crees que para crecer tienes que reescribir todo tu sistema? Wise demostró lo contrario.", "photo": "construction crane city"},
+    {"screen": "Wise: del monolito a 900 servicios", "say": "Wise empezó con un monolito. Hoy tiene más de novecientos microservicios, y llegó ahí poco a poco, sin una gran reescritura.", "photo": "city skyline aerial"},
+    {"screen": "1. El acoplamiento frena todo", "say": "Cuando pasaron de transferencias a una cuenta global, sus sistemas tan acoplados volvían lento cada cambio nuevo.", "photo": "tangled cables"},
+    {"screen": "2. Módulos como productos externos", "say": "Su solución: diseñar cada módulo interno como si fuera el producto de un proveedor externo, con un contrato claro para otros equipos.", "photo": "shipping containers port"},
+    {"screen": "3. Reutiliza antes de abstraer", "say": "Rediseñan por partes y reutilizan lo que ya existe. Abstraer antes de tiempo solo agrega complejidad.", "photo": "building blocks toy"},
+    {"screen": "Evoluciona, no reescribas", "say": "Tu arquitectura no se reescribe, evoluciona. Sígueme para más.", "photo": "plant sprout growing"}
+  ]
+}

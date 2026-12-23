@@ -1,0 +1,15 @@
+{
+  "lang": "es",
+  "tag": "LIBRO · MIÉRCOLES",
+  "brand": "geminislabs.com",
+  "cover": "portadas/B0HFTBY42R.jpg",
+  "caption": "Mi libro Event-Driven Architecture for Real-Time Telemetry está en Amazon (en inglés). Búscalo como \"Jesús Cabrera Reveles\".",
+  "hashtags": ["#booktok", "#libros", "#programacion", "#techtok"],
+  "slides": [
+    {"screen": "Tus eventos llegan tarde y desordenados", "say": "¿Tus eventos de telemetría llegan tarde, duplicados o desordenados, y tu sistema termina tomando malas decisiones?"},
+    {"screen": "Escribí un libro sobre esto", "say": "Escribí un libro sobre arquitectura basada en eventos para telemetría en tiempo real."},
+    {"screen": "Contratos, estado y tiempo", "say": "Es una guía de campo sobre contratos de eventos, manejo del estado y del tiempo en tus flujos de datos."},
+    {"screen": "Flujos que resisten fallas", "say": "Es para quienes construyen sistemas de sensores o telemetría y necesitan flujos de eventos que aguanten fallas."},
+    {"screen": "Está en Amazon", "say": "Está en Amazon, en inglés. Búscalo con mi nombre completo: Jesús Cabrera Reveles. Sígueme para más."}
+  ]
+}
