@@ -1,0 +1,14 @@
+{
+  "lang": "es",
+  "tag": "FOUNDERS · JUEVES",
+  "brand": "geminislabs.com",
+  "caption": "Mujin anunció 168 millones de dólares, pero 98 son deuda. El titular de una ronda no cuenta toda la historia.",
+  "hashtags": ["#tecnologia", "#emprendimiento", "#startups", "#techtok"],
+  "slides": [
+    {"screen": "168 millones… pero no como crees", "say": "Mujin, una empresa japonesa de robots industriales, anunció ciento sesenta y ocho millones de dólares. Pero más de la mitad no es inversión.", "photo": "factory robot arm"},
+    {"screen": "1. 70 millones son capital", "say": "Primero: setenta millones son capital. Los inversionistas compran una parte de la empresa y asumen el riesgo contigo.", "photo": "business meeting handshake"},
+    {"screen": "2. 98 millones son deuda", "say": "Segundo: noventa y ocho millones son deuda con bancos japoneses. Esa se paga, con intereses, te vaya bien o mal.", "photo": "bank building city"},
+    {"screen": "3. Lee la letra chica", "say": "Tercero: cuando veas un titular de ronda gigante, pregunta cuánto es capital, cuánto es deuda y con qué condiciones.", "photo": "reading newspaper coffee"},
+    {"screen": "La cifra no es la caja", "say": "La deuda no es mala si tienes ingresos estables. Pero no compares tu ronda con un titular. Sígueme para más.", "photo": "warehouse logistics"}
+  ]
+}
