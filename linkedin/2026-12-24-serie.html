@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="format" content="gif">
+<meta name="duration" content="3">
+<meta name="size" content="1080x1350">
+<title>Serie 2026-12-24: One Token's Full Trip (2/2)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;background:#fbfaf7;font-family:Inter,sans-serif;color:#111827;position:relative;overflow:hidden}
+.tag{position:absolute;left:40px;top:30px;font-size:20px;font-weight:800;letter-spacing:3px;color:#ea580c}
+h1{position:absolute;left:0;right:0;top:62px;text-align:center;font-size:60px;font-weight:900;letter-spacing:-1.5px}
+h1 .hl{background:#2563eb;color:#fff;padding:0 14px;border-radius:6px}
+.chip{position:absolute;left:50%;transform:translateX(-50%);top:150px;display:flex;align-items:center;gap:10px;background:#1e3a8a;color:#fff;border-radius:30px;padding:5px 18px 5px 5px}
+.chip img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#dbeafe}
+.chip b{font-size:18px;display:block;line-height:1.1}
+.chip span{font-size:14px;color:#bfdbfe}
+.panel{position:absolute;left:40px;top:215px;width:1000px;height:700px;border:2px solid #e5e7eb;border-radius:16px;background:#fff}
+svg.d{position:absolute;left:0;top:0;width:996px;height:696px}
+svg text{font-family:Inter,sans-serif}
+.lbl{font-size:18px;font-weight:700;fill:#111827}
+.sm{font-size:16px;font-weight:600;fill:#4b5563}
+.mono{font-family:"DejaVu Sans Mono",monospace;font-size:16px;fill:#111827}
+.box{fill:#fff;stroke:#111827;stroke-width:2.5}
+.badge{fill:#111827}
+.bn{font-size:17px;font-weight:800;fill:#fff;text-anchor:middle}
+.flow{fill:none;stroke:#9ca3af;stroke-width:2.5;stroke-dasharray:7 7;animation:dash 3s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-42}}
+.dot{offset-rotate:0deg;animation:move 3s linear infinite}
+@keyframes move{0%{offset-distance:0%}100%{offset-distance:100%}}
+.blink{animation:blink 3s steps(1) infinite}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.25}}
+.card{position:absolute;top:935px;height:295px;border:2px solid #e5e7eb;border-radius:16px;background:#fff;padding:18px 22px}
+.watch{left:40px;width:600px}
+.watch h3{font-size:22px;font-weight:800}
+.watch ul{list-style:none;margin-top:10px}
+.watch li{position:relative;padding-left:26px;margin-top:16px;font-size:19px;line-height:1.3;color:#374151}
+.watch li:before{content:"";position:absolute;left:2px;top:7px;width:12px;height:12px;border-radius:50%;background:#dc2626}
+.rule{left:660px;width:380px;background:#f6fbf7}
+.best{font-size:20px;font-weight:800}
+.pill{display:inline-block;margin-top:8px;background:#111827;color:#fff;font-size:19px;font-weight:800;padding:5px 14px;border-radius:8px}
+.formula{margin-top:10px;font-family:"DejaVu Sans Mono",monospace;font-size:17px;border:2px solid #d1d5db;background:#fff;border-radius:8px;padding:8px 8px;text-align:center;line-height:1.45}
+.note{margin-top:10px;font-size:17px;line-height:1.25;color:#374151}
+.foot{position:absolute;left:40px;right:40px;bottom:26px;display:flex;justify-content:space-between;font-size:18px;color:#6b7280;font-weight:600}
+.cell{stroke-width:2}
+</style>
+</head><body>
+<div class="tag">SERIES · LLM SAMPLING · 2/2</div>
+<h1>One Token's <span class="hl">Full Trip</span></h1>
+<div class="chip"><img src="../avatar/panda_saluda.png" alt=""><div><b>Jesús Cabrera</b><span>geminislabs.com</span></div></div>
+
+<div class="panel">
+  <svg class="d" viewBox="0 0 996 696">
+    <!-- prompt -->
+    <rect x="24" y="30" width="200" height="110" rx="8" class="box"/>
+    <text class="lbl" x="44" y="68">Prompt</text>
+    <text class="mono" x="44" y="100">"The cat sat"</text>
+    <text class="sm" x="44" y="126">N tokens in</text>
+    <path class="flow" d="M224 85 H330"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M224 85 H330')"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M224 85 H330');animation-delay:-1.5s"/>
+
+    <!-- 1 prefill -->
+    <rect x="330" y="30" width="280" height="110" rx="8" class="box"/>
+    <circle cx="356" cy="62" r="15" class="badge"/><text class="bn" x="356" y="68">1</text>
+    <text class="lbl" x="380" y="68">Prefill</text>
+    <text class="sm" x="346" y="100">all N tokens in 1 pass</text>
+    <text class="sm" x="346" y="126" style="fill:#b45309">compute-bound</text>
+    <path class="flow" d="M610 85 H700"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M610 85 H700')"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M610 85 H700');animation-delay:-1.5s"/>
+
+    <!-- first token -->
+    <rect x="700" y="30" width="272" height="110" rx="8" fill="#f0fdf4" stroke="#111827" stroke-width="2.5"/>
+    <text class="lbl" x="718" y="68">1st token out</text>
+    <text class="sm" x="718" y="100">time to first token</text>
+    <text class="sm" x="718" y="126">≈ prefill time</text>
+
+    <!-- prefill writes cache -->
+    <path class="flow" d="M470 140 V210"/>
+    <circle r="7" fill="#f59e0b" class="dot" style="offset-path:path('M470 140 V210')"/>
+    <circle r="7" fill="#f59e0b" class="dot" style="offset-path:path('M470 140 V210');animation-delay:-1s"/>
+    <circle r="7" fill="#f59e0b" class="dot" style="offset-path:path('M470 140 V210');animation-delay:-2s"/>
+    <text class="sm" x="484" y="182">K,V for all N tokens</text>
+
+    <!-- 2 KV cache -->
+    <rect x="24" y="210" width="700" height="120" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2.5"/>
+    <circle cx="50" cy="240" r="15" class="badge"/><text class="bn" x="50" y="246">2</text>
+    <text class="lbl" x="74" y="247">KV cache</text>
+    <text class="sm" x="166" y="247">K + V per token, per layer</text>
+    <rect x="452" y="234" width="16" height="16" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><text class="sm" x="474" y="248">prompt</text>
+    <rect x="548" y="234" width="16" height="16" rx="3" fill="#fde68a" stroke="#d97706" stroke-width="2"/><text class="sm" x="570" y="248">generated</text>
+    <rect class="cell" x="44" y="270" width="32" height="40" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+    <rect class="cell" x="82" y="270" width="32" height="40" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+    <rect class="cell" x="120" y="270" width="32" height="40" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+    <rect class="cell" x="158" y="270" width="32" height="40" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+    <rect class="cell" x="196" y="270" width="32" height="40" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+    <rect class="cell" x="234" y="270" width="32" height="40" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+    <rect class="cell" x="272" y="270" width="32" height="40" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+    <rect class="cell" x="310" y="270" width="32" height="40" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+    <rect class="cell" x="348" y="270" width="32" height="40" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+    <rect class="cell" x="386" y="270" width="32" height="40" rx="4" fill="#dbeafe" stroke="#2563eb"/>
+    <rect class="cell" x="424" y="270" width="32" height="40" rx="4" fill="#fde68a" stroke="#d97706"/>
+    <rect class="cell" x="462" y="270" width="32" height="40" rx="4" fill="#fde68a" stroke="#d97706"/>
+    <rect class="cell" x="500" y="270" width="32" height="40" rx="4" fill="#fde68a" stroke="#d97706"/>
+    <rect class="cell" x="538" y="270" width="32" height="40" rx="4" fill="#fde68a" stroke="#d97706"/>
+    <rect class="cell" x="576" y="270" width="32" height="40" rx="4" fill="#fde68a" stroke="#d97706"/>
+    <rect class="cell" x="614" y="270" width="32" height="40" rx="4" fill="#fde68a" stroke="#d97706"/>
+    <rect class="cell blink" x="652" y="270" width="32" height="40" rx="4" fill="#fff" stroke="#f59e0b" stroke-dasharray="5 4" stroke-width="2.5"/>
+
+    <!-- output -->
+    <rect x="760" y="210" width="212" height="120" rx="8" fill="#f0fdf4" stroke="#111827" stroke-width="2.5"/>
+    <text class="lbl" x="778" y="248" style="fill:#15803d">✓ Done</text>
+    <text class="sm" x="778" y="280">answer complete,</text>
+    <text class="sm" x="778" y="304">cache freed</text>
+
+    <!-- cache read -->
+    <path class="flow" d="M130 330 V430"/>
+    <circle r="7" fill="#f59e0b" class="dot" style="offset-path:path('M130 330 V430')"/>
+    <circle r="7" fill="#f59e0b" class="dot" style="offset-path:path('M130 330 V430');animation-delay:-1.5s"/>
+    <text class="sm" x="144" y="386">read all cached K,V</text>
+
+    <!-- cache write -->
+    <path class="flow" d="M668 430 V330"/>
+    <circle r="7" fill="#f59e0b" class="dot" style="offset-path:path('M668 430 V330')"/>
+    <circle r="7" fill="#f59e0b" class="dot" style="offset-path:path('M668 430 V330');animation-delay:-1.5s"/>
+    <text class="sm" x="682" y="386">write 1 new K,V</text>
+
+    <!-- yes path -->
+    <path class="flow" d="M892 430 V330"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M892 430 V330')"/>
+    <circle r="7" fill="#16a34a" class="dot" style="offset-path:path('M892 430 V330');animation-delay:-1.5s"/>
+    <text class="lbl" x="910" y="386" style="fill:#15803d">yes</text>
+
+    <!-- 3 decode -->
+    <rect x="24" y="430" width="210" height="100" rx="8" class="box"/>
+    <circle cx="48" cy="458" r="15" class="badge"/><text class="bn" x="48" y="464">3</text>
+    <text class="lbl" x="72" y="465">Decode</text>
+    <text class="sm" x="40" y="494">newest token only</text>
+    <text class="sm" x="40" y="518" style="fill:#b45309">memory-bound</text>
+    <path class="flow" d="M234 480 H300"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M234 480 H300')"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M234 480 H300');animation-delay:-1.5s"/>
+
+    <!-- 4 sample -->
+    <rect x="300" y="430" width="210" height="100" rx="8" class="box"/>
+    <circle cx="324" cy="458" r="15" class="badge"/><text class="bn" x="324" y="464">4</text>
+    <text class="lbl" x="348" y="465">Sample</text>
+    <text class="sm" x="316" y="494">logits → T, top-p</text>
+    <text class="sm" x="316" y="518">→ one token id</text>
+    <path class="flow" d="M510 480 H576"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M510 480 H576')"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M510 480 H576');animation-delay:-1.5s"/>
+
+    <!-- 5 append -->
+    <rect x="576" y="430" width="180" height="100" rx="8" class="box"/>
+    <circle cx="600" cy="458" r="15" class="badge"/><text class="bn" x="600" y="464">5</text>
+    <text class="lbl" x="624" y="465">Append</text>
+    <text class="sm" x="592" y="494">K,V → cache</text>
+    <text class="sm" x="592" y="518">token → user</text>
+    <path class="flow" d="M756 480 H812"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M756 480 H812')"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M756 480 H812');animation-delay:-1.5s"/>
+
+    <!-- 6 stop -->
+    <rect x="812" y="430" width="160" height="100" rx="8" class="box"/>
+    <circle cx="836" cy="458" r="15" class="badge"/><text class="bn" x="836" y="464">6</text>
+    <text class="lbl" x="860" y="465">Stop?</text>
+    <text class="mono" x="828" y="494">EOS / stop</text>
+    <text class="mono" x="828" y="518">max_tokens</text>
+
+    <!-- loop -->
+    <path class="flow" d="M892 530 V600 H129 V530"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M892 530 V600 H129 V530')"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M892 530 V600 H129 V530');animation-delay:-1s"/>
+    <circle r="7" fill="#2563eb" class="dot" style="offset-path:path('M892 530 V600 H129 V530');animation-delay:-2s"/>
+    <text class="lbl" x="350" y="640">no → next token: back to step 3</text>
+  </svg>
+</div>
+
+<div class="card watch">
+  <h3>Watch out for:</h3>
+  <ul>
+    <li>A long prompt's prefill stalls everyone's decode. Chunked prefill mixes the two.</li>
+    <li>Cache full: vLLM preempts requests and recomputes them. Latency spikes, no error.</li>
+    <li>Every step reads the whole cache, so long contexts make each token slower.</li>
+  </ul>
+</div>
+
+<div class="card rule">
+  <div class="best">Size the cache first:</div>
+  <div class="pill">Llama 3 8B · 16-bit</div>
+  <div class="formula">KV per token =<br>2·L·H_kv·d·bytes<br>= 128 KiB</div>
+  <div class="note">One 8K-token context = 1 GiB. The cache, not the weights, caps users.</div>
+</div>
+
+<div class="foot"><span>geminislabs.com</span><span>Part 2 of 2 · Sampling &amp; the KV cache</span></div>
+</body></html>

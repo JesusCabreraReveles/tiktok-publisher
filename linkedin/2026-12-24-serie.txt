@@ -1,0 +1,18 @@
+Your LLM doesn't re-read your prompt for every token it writes. It reads it once, caches it, and lives off that cache.
+
+One token's full trip:
+
+→ 1. Prefill: the whole prompt goes through the model in one parallel pass. Compute-bound; it sets your time to first token.
+→ 2. KV cache: every layer stores a key and a value vector for every prompt token.
+→ 3. Decode: only the newest token runs through the model. Attention reads the cached keys and values instead of recomputing them. Memory-bound.
+→ 4. Sample: the logits go through Tuesday's sampler (temperature, top-k, top-p) and one token comes out.
+→ 5. Append: that token's K/V is written to the cache and the token streams to you.
+→ 6. Stop check: end-of-sequence token, stop sequence or max_tokens. Otherwise, back to step 3.
+
+The non-obvious part: the cache, not the weights, caps how many users one GPU serves. Llama 3 8B in 16-bit: 2 × 32 layers × 8 KV heads × 128 dims × 2 bytes = 128 KiB per token, so one full 8K context holds 1 GiB. The PagedAttention paper behind vLLM measured older servers wasting 60–80% of that memory on reservation and fragmentation. And when vLLM does run out, it preempts requests and recomputes them later: you see latency spikes, not errors.
+
+Part 2 of 2 — if you missed Tuesday, it covered the four ways a sampler picks the next token.
+
+Where does your inference latency actually go: prefill or decode? How did you find out?
+
+#LLMInference #KVCache #vLLM #MachineLearning
