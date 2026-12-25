@@ -1,0 +1,14 @@
+{
+  "lang": "es",
+  "tag": "TENDENCIAS · VIERNES",
+  "brand": "geminislabs.com",
+  "caption": "Amazon abrió su catálogo a un agente de IA externo por primera vez, pero el pago sigue siendo suyo.",
+  "hashtags": ["#ia", "#tecnologia", "#ecommerce", "#techtok"],
+  "slides": [
+    {"screen": "Amazon abre la puerta a agentes externos", "say": "Amazon, que bloqueaba a los agentes de compras de otras empresas, acaba de cerrar su primer trato con uno externo: Instinct.", "photo": "warehouse packages boxes"},
+    {"screen": "1. Recomienda, pero no cobra", "say": "Instinct es un asistente personal que funciona por mensajes. Ahora muestra recomendaciones de Alexa para compras, sin que ligues tu cuenta.", "photo": "smartphone messaging hand"},
+    {"screen": "2. El pago se queda en Amazon", "say": "Cuando decides comprar, te manda a la aplicación o al sitio de Amazon. Ahí se cierra la venta.", "photo": "credit card payment laptop"},
+    {"screen": "3. A otros los sigue frenando", "say": "Amazon bloqueó a Muse, de Meta, y demandó a Perplexity para que su agente no comprara en su tienda.", "photo": "closed gate fence"},
+    {"screen": "Abre el catálogo, cuida la caja", "say": "La lección: deja que los agentes encuentren tus productos, pero cuida dónde se cobra y quién se queda con el cliente. Sígueme para más.", "photo": "shop cashier counter"}
+  ]
+}
