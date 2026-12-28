@@ -1,0 +1,15 @@
+{
+  "lang": "es",
+  "tag": "LIDERAZGO · LUNES",
+  "brand": "geminislabs.com",
+  "caption": "El 95% de los CEOs espera que la IA transforme su empresa; solo el 7% dice que ya pasó. Tres pasos para cerrar la brecha.",
+  "hashtags": ["#ia", "#liderazgo", "#negocios", "#techtok"],
+  "slides": [
+    {"screen": "95% lo espera. Solo 7% lo logró", "say": "El noventa y cinco por ciento de los CEOs espera que la IA transforme su empresa. Solo el siete por ciento dice que ya pasó.", "photo": "boardroom executive meeting"},
+    {"screen": "Mito: más pilotos, más avance", "say": "Mito: más proyectos piloto es más avance. Realidad: según Teneo, tres de cada cuatro proyectos de IA ya dan resultados medibles. Falta escalarlos.", "photo": "laboratory experiment test"},
+    {"screen": "1. Elige un proceso completo", "say": "Uno: en vez de diez pilotos sueltos, elige un proceso completo y rediséñalo de principio a fin.", "photo": "factory production line"},
+    {"screen": "2. El dueño es de negocio", "say": "Dos: que el responsable sea quien vive el resultado, no solo el área de sistemas.", "photo": "manager leading team"},
+    {"screen": "3. Mide en pesos, no en demos", "say": "Tres: mide ahorro o ingreso real cada mes. Una demostración bonita no es transformación.", "photo": "financial charts desk"},
+    {"screen": "Transformar es cambiar cómo trabajas", "say": "Transformar no es comprar más IA, es cambiar cómo trabaja tu empresa. Sígueme para más.", "photo": "busy modern office"}
+  ]
+}
