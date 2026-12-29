@@ -1,0 +1,44 @@
+{
+  "lang": "es",
+  "tag": "TÉCNICO · MARTES",
+  "brand": "geminislabs.com",
+  "caption": "Así convierte OpenGL triángulos en píxeles: vértices, shaders, rasterización y color, paso a paso.",
+  "hashtags": [
+    "#programacion",
+    "#graficos",
+    "#videojuegos",
+    "#techtok"
+  ],
+  "slides": [
+    {
+      "screen": "¿Cómo dibuja tu GPU en 3D?",
+      "say": "¿Cómo convierte tu tarjeta gráfica simples puntos en un mundo 3D? Así funciona OpenGL por dentro.",
+      "photo": "graphics card"
+    },
+    {
+      "screen": "1. Todo son triángulos",
+      "say": "Uno. Le mandas vértices: puntos en 3D que forman triángulos. Todo objeto es un montón de triángulos.",
+      "photo": "wireframe 3d model"
+    },
+    {
+      "screen": "2. Cada vértice, a su lugar",
+      "say": "Dos. El vertex shader, un programita que corre en la GPU, calcula dónde cae cada vértice en tu pantalla.",
+      "photo": "computer code screen"
+    },
+    {
+      "screen": "3. Triángulos a píxeles",
+      "say": "Tres. La rasterización revisa qué píxeles cubre cada triángulo y los convierte en fragmentos, candidatos a píxel.",
+      "photo": "pixel art mosaic"
+    },
+    {
+      "screen": "4. Se pinta cada fragmento",
+      "say": "Cuatro. El fragment shader calcula el color de cada fragmento con luz y texturas. Una prueba de profundidad decide qué se ve.",
+      "photo": "colorful light painting"
+    },
+    {
+      "screen": "Todo en paralelo",
+      "say": "La clave: la GPU procesa miles de vértices y píxeles a la vez. Sígueme para más.",
+      "photo": "video game controller"
+    }
+  ]
+}
