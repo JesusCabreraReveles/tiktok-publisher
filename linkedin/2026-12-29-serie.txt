@@ -1,0 +1,19 @@
+Every database index is a bet on which query you'll run most. Bet wrong and you pay on every write, or on every read.
+
+Four structures you'll meet in real databases:
+
+→ B-tree: sorted keys in a balanced tree of pages. Handles equality, ranges and ORDER BY. It's what PostgreSQL creates when you don't ask for anything else.
+
+→ Hash index: hashes the key straight to a bucket. PostgreSQL's stores a 32-bit hash code, so it only answers "=". No ranges, no sorting.
+
+→ LSM tree: writes land in an in-memory memtable, get flushed to sorted files on disk, and background compaction merges those files. RocksDB is built this way. Writes are fast; a read may have to check several files.
+
+→ Inverted index: maps each element (a word, an array item, a JSON key) to the list of rows that contain it. PostgreSQL's GIN is one.
+
+The non-obvious part: inverted indexes are cheap to read and expensive to write. One inserted row can mean one index insert per word it contains. GIN softens that with a pending list (fastupdate) that buffers new entries, but every search must scan that list too, so query latency can creep up until it gets merged.
+
+Part 1 of 2 — Thursday: what really happens on an LSM tree's write and read paths.
+
+Which index type surprised you in production, and how?
+
+#Databases #PostgreSQL #RocksDB #DatabaseInternals #SystemDesign
