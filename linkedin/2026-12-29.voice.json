@@ -1,0 +1,17 @@
+{
+  "voice": "am_michael",
+  "segments": [
+    {
+      "at": 0.4,
+      "say": "One draw call becomes millions of pixels. How?"
+    },
+    {
+      "at": 6.05,
+      "say": "Vertices are shaded, rasterized into fragments, shaded again, tested, then written."
+    },
+    {
+      "at": 11.6,
+      "say": "Bind, draw, and the pipeline does the rest."
+    }
+  ]
+}

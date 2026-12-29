@@ -1,0 +1,23 @@
+Every OpenGL frame comes down to calls like glDrawArrays(GL_TRIANGLES, 0, 3). Here's what that one call sets in motion.
+
+OpenGL is defined as a state machine. glBind* and glEnable don't draw anything: they change the context's current state, meaning which vertex array, shader program and textures are bound and whether depth testing is on. A draw call then runs the pipeline with whatever is bound at that moment.
+
+The pipeline:
+→ Vertex data: buffers in GPU memory, described by a vertex array object (VAO).
+→ Vertex shader (your GLSL): runs once per vertex and outputs its position.
+→ Rasterization: triangles are clipped and broken into fragments, with vertex outputs interpolated across them.
+→ Fragment shader (your GLSL): runs per fragment and outputs a color.
+→ Per-sample tests: scissor, stencil, depth, then blending.
+→ Framebuffer: the screen, or a texture you render into.
+
+The non-obvious part: the depth test can run before the fragment shader ("early-Z"), so hidden fragments are never shaded. Write gl_FragDepth and that optimization is off; use discard and some hardware turns it off too, even when the discard is conditional. An alpha-cutout shader on dense foliage can quietly eat your fill rate.
+
+And the classic GL bug is a state bug: something still bound from the previous draw.
+
+What's the OpenGL state bug that cost you the most hours?
+
+#OpenGL #GraphicsProgramming #GPU #GLSL #ComputerGraphics
+—
+Geminislabs: https://geminislabs.com/
+Clash of Egos: https://clashofegos.lol/
+My books: search "Jesús Cabrera Reveles" on Amazon
