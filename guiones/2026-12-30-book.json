@@ -1,0 +1,15 @@
+{
+  "lang": "es",
+  "tag": "LIBRO · MIÉRCOLES",
+  "brand": "geminislabs.com",
+  "cover": "portadas/B0HFC397XX.jpg",
+  "caption": "Mi libro Diagnosing and Preventing Alert Fatigue in IoT & Telemetry Systems está en Amazon (en inglés). Búscalo como \"Jesús Cabrera Reveles\".",
+  "hashtags": ["#booktok", "#libros", "#programacion", "#techtok"],
+  "slides": [
+    {"screen": "¿Tu equipo ya ignora las alertas?", "say": "¿Tu equipo recibe tantas alertas que ya ni las mira, y la importante se pierde entre el ruido?"},
+    {"screen": "Escribí un libro sobre esto", "say": "Escribí un libro sobre cómo diagnosticar y prevenir la fatiga de alertas en sistemas de sensores y telemetría."},
+    {"screen": "Encuentra el origen del ruido", "say": "Es una guía de campo para sistemas en producción: entender por qué tus alertas generan ruido y cómo evitarlo."},
+    {"screen": "Para quien está de guardia", "say": "Es para quienes operan sistemas de telemetría y están cansados de despertarse por alertas que no importan."},
+    {"screen": "Está en Amazon", "say": "Está en Amazon, en inglés. Búscalo con mi nombre completo: Jesús Cabrera Reveles. Sígueme para más."}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "lang": "es",
+  "tag": "ARQUITECTURA · MIÉRCOLES",
+  "brand": "geminislabs.com",
+  "caption": "Escalar hacia abajo también rompe cosas si apagas servidores de golpe. Tres pasos para un apagado ordenado.",
+  "hashtags": ["#tecnologia", "#programacion", "#arquitecturadesoftware", "#techtok"],
+  "slides": [
+    {"screen": "Escalar hacia abajo también rompe cosas", "say": "Todos se preocupan por escalar hacia arriba. Pero cuando tu sistema apaga servidores para ahorrar, puedes perder peticiones a medias.", "photo": "server room lights"},
+    {"screen": "Mito: apagar un servidor es inofensivo", "say": "Si ese servidor atendía pagos o conexiones abiertas, cortarlo de golpe deja operaciones incompletas o duplicadas.", "photo": "power switch off"},
+    {"screen": "1. Sigue atendiendo al principio", "say": "Cuando llega la señal de apagado, sigue atendiendo. Al balanceador le toma unos segundos dejar de enviarte tráfico.", "photo": "highway traffic night"},
+    {"screen": "2. Termina lo que ya aceptaste", "say": "Luego rechaza trabajo nuevo y termina lo que ya está en curso. Kubernetes da treinta segundos por defecto antes de forzar el cierre.", "photo": "shop closing sign"},
+    {"screen": "3. Diseña reintentos seguros", "say": "Si se acaba el tiempo, el cliente reintentará. Haz que cada operación se reconozca para no cobrar dos veces.", "photo": "credit card payment terminal"},
+    {"screen": "Apagar bien también es arquitectura", "say": "Apagar bien también es diseño. Sígueme para más.", "photo": "city skyline sunset"}
+  ]
+}
