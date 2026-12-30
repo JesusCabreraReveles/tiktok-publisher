@@ -1,0 +1,20 @@
+Ansible Galaxy has been offline since December 26. The weak point wasn't a server. It was a worker that ran what it was asked to read.
+
+On December 28 the Ansible community confirmed a security incident, rotated credentials and invalidated all Galaxy sessions. According to Lava Security's report, uploaded collections had been running code in Galaxy's import worker since December 7. The importer ran ansible-doc on each upload to extract documentation, which executes Python from the collection, on a worker that could reach production credentials.
+
+I won't speculate past the published reports. The pattern is what matters, and most of us have it somewhere: a thumbnailer, a PDF parser, a CI step that "just reads" user files.
+
+→ The code that touches untrusted input holds no secrets and no network.
+→ It returns plain data, never actions.
+→ A separate, trusted step validates that data and does the privileged write.
+
+If the parser gets owned, the attacker lands in a sandbox with nothing worth stealing.
+
+Where in your system does untrusted input meet a process that holds credentials?
+
+#SoftwareArchitecture #SupplyChainSecurity #AppSec #DevSecOps #Ansible
+
+—
+Geminislabs: https://geminislabs.com/
+Clash of Egos: https://clashofegos.lol/
+My books: search "Jesús Cabrera Reveles" on Amazon

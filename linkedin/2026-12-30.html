@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="duration" content="15">
+<meta name="size" content="1080x1350">
+<title>Parse untrusted input with nothing worth stealing</title>
+<style>
+  :root {
+    --bg: #0c1a13; --panel: #13281d; --line: #2c5a40;
+    --green: #2ecc71; --lime: #c6f432; --text: #eaf5ee; --muted: #8fb5a0; --red: #ff5a5f;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1350px; background: var(--bg); overflow: hidden; }
+  body { font-family: "Inter", "DejaVu Sans", sans-serif; color: var(--text); position: relative; }
+  .grid { position: absolute; inset: 0;
+    background-image: radial-gradient(circle, #1d3a2a 2px, transparent 2.5px);
+    background-size: 44px 44px; opacity: .55; }
+  .tag { position: absolute; left: 80px; top: 70px; font-size: 28px; font-weight: 700;
+    letter-spacing: 4px; color: var(--lime); animation: in .5s ease-out 0s both; }
+  .title { position: absolute; left: 80px; top: 120px; width: 920px; font-size: 72px;
+    font-weight: 800; line-height: 1.05; letter-spacing: -1px; }
+  .t1 { animation: in .5s ease-out .1s both, out .4s ease-in 5.6s forwards; }
+  .t2 { animation: in .5s ease-out 6.05s both; }
+  .t2 span, .t1 span { color: var(--lime); }
+  .bottom { position: absolute; left: 80px; right: 80px; top: 1215px; font-size: 40px;
+    font-weight: 700; text-align: center; animation: in .6s ease-out 11.2s both; }
+  .bottom span { color: var(--lime); }
+  .brand { position: absolute; left: 80px; bottom: 34px; font-size: 22px; color: var(--muted);
+    animation: in .5s 0s both; }
+  .step { position: absolute; right: 80px; bottom: 34px; font-size: 22px; color: var(--muted); }
+  .s1 { animation: in .3s 0s both, out .3s 5.6s forwards; }
+  .s2 { animation: in .3s 6.05s both; }
+  svg { position: absolute; left: 0; top: 0; }
+  svg text { font-family: "Inter", "DejaVu Sans", sans-serif; fill: var(--text); }
+
+  .box rect { fill: var(--panel); stroke: var(--line); stroke-width: 3; }
+  .box .name { font-size: 36px; font-weight: 700; }
+  .box .sub { font-size: 24px; fill: var(--muted); }
+
+  .draw { fill: none; stroke: var(--green); stroke-width: 6; stroke-linecap: round;
+    stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .flow { fill: none; stroke: var(--lime); stroke-width: 6; stroke-linecap: round;
+    stroke-dasharray: .03 .05; opacity: 0; }
+
+  /* 1 / 2 · the problem */
+  .b-up   { animation: pop .5s ease-out .5s both; }
+  .b-wrk  { animation: pop .5s ease-out .9s both, out .3s 5.6s forwards; }
+  .c1     { animation: pop .4s ease-out 1.3s both; }
+  .c2     { animation: pop .4s ease-out 1.5s both; }
+  .c3     { animation: pop .4s ease-out 1.7s both; }
+  .chips  { animation: out .3s 5.6s forwards; }
+  .a-wrk  { animation: draw .4s ease-in-out 2.0s forwards, out .3s 5.6s forwards; }
+  .crash  { animation: pop .3s ease-out 3.0s both, shake .4s 3.0s, out .3s 5.6s forwards; }
+  .hot    { animation: in .3s 3.0s both, out .3s 5.6s forwards; }
+  .lost   { animation: in .4s 3.3s both, out .3s 5.6s forwards; }
+
+  /* 2 / 2 · the fix */
+  .b-sb   { animation: pop .5s ease-out 6.3s both; }
+  .a-sb   { animation: draw .6s ease-in-out 6.8s forwards; }
+  .b-pub  { animation: pop .5s ease-out 7.5s both; }
+  .a-json { animation: draw .5s ease-in-out 8.0s forwards; }
+  .l-json { animation: in .4s 8.3s both; }
+  .a-db   { animation: draw .5s ease-in-out 8.9s forwards; }
+  .b-db   { animation: pop .5s ease-out 9.3s both; }
+  .flow   { animation: in .3s 10.0s forwards, dash 1s linear 10.0s infinite; }
+
+  .pkt { offset-rotate: 0deg; opacity: 0; }
+  .p0 { offset-path: path("M 540 463 L 540 547");
+        animation: in .1s 2.2s forwards, move .6s ease-in-out 2.2s forwards, out .1s 2.8s forwards; }
+  .p1 { offset-path: path("M 540 463 L 540 520 L 280 520 L 280 587");
+        animation: in .2s 10.2s forwards, move 1.6s ease-in-out 10.2s infinite; }
+  .p2 { offset-path: path("M 483 700 L 597 700");
+        animation: in .2s 10.4s forwards, move 1.6s ease-in-out 10.4s infinite; }
+  .p3 { offset-path: path("M 800 813 L 800 927");
+        animation: in .2s 10.6s forwards, move 1.6s ease-in-out 10.6s infinite; }
+
+  @keyframes in   { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes out  { to { opacity: 0; } }
+  @keyframes pop  { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes dash { to { stroke-dashoffset: -.08; } }
+  @keyframes move { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  @keyframes shake { 0%,100% { translate: 0 0; } 25% { translate: -8px 0; } 75% { translate: 8px 0; } }
+  g { transform-box: fill-box; transform-origin: center; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="tag">ARCHITECTURE · WEDNESDAY</div>
+  <div class="title t1">Untrusted uploads ran<br><span>next to prod secrets.</span></div>
+  <div class="title t2">The fix: parse in a<br><span>sandbox with no keys.</span></div>
+
+  <svg width="1080" height="1350" viewBox="0 0 1080 1350">
+    <!-- arrows (under the boxes) -->
+    <path class="draw a-wrk" pathLength="1" d="M 540 450 L 540 560"/>
+    <path class="draw a-sb" pathLength="1" d="M 540 450 L 540 520 L 280 520 L 280 600"/>
+    <path class="draw a-json" pathLength="1" d="M 470 700 L 610 700"/>
+    <path class="draw a-db" pathLength="1" d="M 800 800 L 800 940"/>
+    <path class="flow" pathLength="1" d="M 540 450 L 540 520 L 280 520 L 280 600"/>
+    <path class="flow" pathLength="1" d="M 470 700 L 610 700"/>
+    <path class="flow" pathLength="1" d="M 800 800 L 800 940"/>
+
+    <!-- Upload (stays for the whole video) -->
+    <g class="box b-up">
+      <rect x="370" y="330" width="340" height="120" rx="18"/>
+      <text class="name" x="540" y="385" text-anchor="middle">Upload</text>
+      <text class="sub" x="540" y="422" text-anchor="middle">anyone's collection</text>
+    </g>
+
+    <!-- PROBLEM: one worker parses untrusted code AND holds the keys -->
+    <g class="box b-wrk">
+      <rect x="140" y="560" width="800" height="320" rx="18"/>
+      <text class="name" x="540" y="620" text-anchor="middle">Import Worker</text>
+      <text class="sub" x="540" y="658" text-anchor="middle">runs ansible-doc on every upload</text>
+    </g>
+    <g class="chips">
+      <g class="c1">
+        <rect x="185" y="705" width="220" height="64" rx="10" fill="#1b3a29"/>
+        <text x="295" y="746" text-anchor="middle" font-size="26" font-weight="600">DB password</text>
+      </g>
+      <g class="c2">
+        <rect x="430" y="705" width="220" height="64" rx="10" fill="#1b3a29"/>
+        <text x="540" y="746" text-anchor="middle" font-size="26" font-weight="600">cloud keys</text>
+      </g>
+      <g class="c3">
+        <rect x="675" y="705" width="220" height="64" rx="10" fill="#1b3a29"/>
+        <text x="785" y="746" text-anchor="middle" font-size="26" font-weight="600">k8s token</text>
+      </g>
+    </g>
+    <g class="hot">
+      <rect x="185" y="705" width="220" height="64" rx="10" fill="none" stroke="var(--red)" stroke-width="3"/>
+      <rect x="430" y="705" width="220" height="64" rx="10" fill="none" stroke="var(--red)" stroke-width="3"/>
+      <rect x="675" y="705" width="220" height="64" rx="10" fill="none" stroke="var(--red)" stroke-width="3"/>
+      <text x="540" y="830" text-anchor="middle" font-size="24" font-weight="700" style="fill: #ffb3b5">SECRETS IN REACH</text>
+    </g>
+    <g class="crash">
+      <circle cx="900" cy="560" r="40" fill="var(--red)"/>
+      <path d="M 882 542 L 918 578 M 918 542 L 882 578" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <g class="lost">
+      <rect x="200" y="925" width="680" height="60" rx="12" fill="#3a1416" stroke="var(--red)" stroke-width="2"/>
+      <text x="540" y="965" text-anchor="middle" font-size="26" font-weight="700" style="fill: #ffb3b5">upload code runs here = secrets exposed</text>
+    </g>
+
+    <!-- FIX: keyless sandbox -> data only -> publisher that holds the keys -->
+    <g class="box b-sb">
+      <rect x="90" y="600" width="380" height="200" rx="18" style="stroke: var(--lime)"/>
+      <text class="name" x="280" y="662" text-anchor="middle">Sandbox Parser</text>
+      <text class="sub" x="280" y="705" text-anchor="middle">runs ansible-doc</text>
+      <text class="sub" x="280" y="745" text-anchor="middle" style="fill: var(--lime)">no keys · no network</text>
+    </g>
+    <text class="l-json" x="540" y="672" text-anchor="middle" font-size="22" font-weight="700" style="fill: var(--lime)">JSON</text>
+
+    <g class="box b-pub">
+      <rect x="610" y="600" width="380" height="200" rx="18"/>
+      <text class="name" x="800" y="662" text-anchor="middle">Publisher</text>
+      <text class="sub" x="800" y="705" text-anchor="middle">validates the data</text>
+      <text class="sub" x="800" y="745" text-anchor="middle">holds the keys</text>
+    </g>
+
+    <g class="box b-db">
+      <rect x="610" y="940" width="380" height="120" rx="18"/>
+      <text class="name" x="800" y="995" text-anchor="middle">Registry DB</text>
+      <text class="sub" x="800" y="1032" text-anchor="middle">docs · metadata</text>
+    </g>
+
+    <!-- moving packets (paths end at box borders, never over text) -->
+    <circle class="pkt p0" r="13" fill="var(--red)"/>
+    <circle class="pkt p1" r="13" fill="var(--lime)"/>
+    <circle class="pkt p2" r="13" fill="var(--lime)"/>
+    <circle class="pkt p3" r="13" fill="var(--lime)"/>
+  </svg>
+
+  <div class="bottom">Parse with <span>nothing worth stealing.</span></div>
+  <div class="brand">geminislabs.com</div>
+  <div class="step s1">1 / 2 · the problem</div>
+  <div class="step s2">2 / 2 · the fix</div>
+</body>
+</html>

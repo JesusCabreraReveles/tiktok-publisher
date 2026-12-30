@@ -1,0 +1,20 @@
+An alert nobody acts on isn't harmless. It teaches the on-call engineer to ignore the next one.
+
+In IoT and telemetry systems that lesson comes fast. Fleets of devices and sensors turn one reasonable rule into a stream of pages, and the alert that matters lands in a pile nobody reads anymore.
+
+I wrote "Diagnosing and Preventing Alert Fatigue in IoT & Telemetry Systems: A Field Playbook for Production Systems" for the engineers who carry those pagers. It covers both halves of the job:
+→ Diagnosing alert fatigue in a system that already has it
+→ Preventing it in the systems you build next
+
+It's written by a practitioner, for systems already in production, not for whiteboards.
+
+https://www.amazon.com.mx/dp/B0HFC397XX
+
+What's the last alert your team deleted, and did anyone miss it?
+
+#AlertFatigue #IoT #Telemetry #SRE #Observability
+
+—
+Geminislabs: https://geminislabs.com/
+Clash of Egos: https://clashofegos.lol/
+My books: search "Jesús Cabrera Reveles" on Amazon
