@@ -1,0 +1,20 @@
+An LSM tree makes writes cheap by postponing the work. Someone pays later: compaction, or your reads.
+
+Part 2 of 2 — if you missed Tuesday, it compared B-tree, hash, LSM and inverted indexes.
+
+Here is one key's trip through RocksDB:
+
+→ 1. Append to the write-ahead log, so a crash can't lose it.
+→ 2. Insert into the memtable, a sorted skiplist in RAM. The write is done.
+→ 3. Memtable full (64 MB by default): it turns immutable and a fresh one takes new writes.
+→ 4. Flush: it lands on disk as a sorted file in L0. L0 files can overlap each other.
+→ 5. Compaction: at 4 L0 files, they get merged into L1, then down the levels. Below L0, files in a level never overlap.
+→ 6. Read: active memtable, immutable memtables, every L0 file newest first, then one file per level. The first version found wins.
+
+The non-obvious part: when compaction falls behind, RocksDB protects your reads by slowing your writes. At 20 L0 files it throttles them; at 36 it stops them until compaction catches up. The "write-optimized" engine can stall on writes.
+
+And Bloom filters, which let a read skip files that can't hold the key, are not enabled by default. They also don't help range scans.
+
+Have you hit a write stall in production? What was behind it?
+
+#RocksDB #LSMTree #DatabaseInternals #StorageEngines #Databases
