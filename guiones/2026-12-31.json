@@ -1,0 +1,14 @@
+{
+  "lang": "es",
+  "tag": "FOUNDERS · JUEVES",
+  "brand": "geminislabs.com",
+  "caption": "Antes de que acabe el año, tres cuentas que todo fundador debería hacer: caja, clientes que pagan y qué dejar de hacer.",
+  "hashtags": ["#tecnologia", "#emprendimiento", "#startups", "#techtok"],
+  "slides": [
+    {"screen": "Tres cuentas antes del año nuevo", "say": "Hoy cierra el año. Antes de brindar, si tienes una empresa, haz estas tres cuentas. Te toman una hora y te ahorran sustos.", "photo": "new year fireworks city"},
+    {"screen": "1. ¿Cuántos meses de caja tienes?", "say": "Primero: divide el dinero que tienes en el banco entre lo que gastas al mes. Ese es tu plazo real, no el de tu plan.", "photo": "calculator desk money"},
+    {"screen": "2. ¿Quién te pagó de verdad?", "say": "Segundo: haz la lista de los clientes que te pagaron este año. No los interesados ni las pruebas gratis. Ahí está tu negocio real.", "photo": "shop customer payment"},
+    {"screen": "3. ¿Qué vas a dejar de hacer?", "say": "Tercero: elige algo que vas a dejar. Un producto, un cliente que no paga o una junta que nadie necesita.", "photo": "clean empty desk"},
+    {"screen": "Enero empieza con datos", "say": "Con esos tres números, tu plan de enero casi se escribe solo. Feliz año nuevo. Sígueme para más.", "photo": "sunrise city skyline"}
+  ]
+}
