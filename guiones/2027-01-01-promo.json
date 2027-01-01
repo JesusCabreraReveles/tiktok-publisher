@@ -1,0 +1,14 @@
+{
+  "lang": "es",
+  "tag": "GEMINIS LABS · VIERNES",
+  "brand": "geminislabs.com",
+  "caption": "Lo que aprendí construyendo IA, IoT y tecnología geoespacial desde Querétaro. Búscalo en geminislabs.com",
+  "hashtags": ["#tecnologia", "#emprendimiento", "#hechoenmexico", "#iot", "#techtok"],
+  "slides": [
+    {"screen": "Tecnología para el mundo real", "say": "Construir tecnología para el mundo real desde México te enseña algo rápido: la calle no perdona."},
+    {"screen": "La conectividad falla. Diseña para eso.", "say": "La señal celular, el GPS y el hardware fallan. El sistema tiene que seguir funcionando aunque algo se caiga."},
+    {"screen": "Productos pequeños, problemas concretos", "say": "Cada producto resuelve una sola cosa: Nexus rastrea vehículos, Orion ubica equipos sin GPS y Signum lleva tu perfil médico en el casco."},
+    {"screen": "La IA ayuda, no reemplaza", "say": "Primero datos limpios en tiempo real, después inteligencia artificial. La meta es ayudarte a decidir mejor, no reemplazarte."},
+    {"screen": "Hecho en Querétaro, México", "say": "Conócelo en geminislabs punto com. Sígueme para más."}
+  ]
+}
