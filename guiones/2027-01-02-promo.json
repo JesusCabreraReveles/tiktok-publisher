@@ -1,0 +1,14 @@
+{
+  "lang": "es",
+  "tag": "NEXUS · SÁBADO",
+  "brand": "geminislabs.com",
+  "caption": "¿Le avisarías a tu familia que rastreas su auto? Nexus te deja elegir. Búscalo en geminislabs.com",
+  "hashtags": ["#tecnologia", "#gps", "#familia", "#privacidad", "#techtok"],
+  "slides": [
+    {"screen": "¿Le avisas o no?", "say": "Si rastreas el auto de tu familia, ¿le avisas o no? Esa pregunta importa más que la tecnología."},
+    {"screen": "Dos modos, tú decides", "say": "En Nexus hay dos modos. En el transparente, la persona recibe una notificación. En el discreto, el seguimiento es silencioso."},
+    {"screen": "Mi consejo: transparente", "say": "Mi consejo: si tu hijo apenas aprendió a manejar, usa el transparente. La seguridad que él conoce genera confianza."},
+    {"screen": "Funciona en casi cualquier auto", "say": "Se conecta al puerto de diagnóstico de casi cualquier auto del dos mil en adelante. Una cuenta, varios vehículos, sin contratos forzosos."},
+    {"screen": "Nexus, de Geminis Labs", "say": "Conócelo en geminislabs punto com. Sígueme para más."}
+  ]
+}
